@@ -49,7 +49,7 @@ final class ApiDocumentationControllerTest extends TestCase
 
         self::assertSame(200, $response->statusCode());
         self::assertTrue($payload['ok']);
-        self::assertCount(71, $payload['data']['endpoints']);
+        self::assertCount(72, $payload['data']['endpoints']);
         $paths = array_map(
             static fn (array $endpoint): string => $endpoint['method'] . ' ' . $endpoint['path'],
             $payload['data']['endpoints'],
@@ -63,6 +63,7 @@ final class ApiDocumentationControllerTest extends TestCase
         self::assertContains('GET /api/staff/circulation/borrower', $paths);
         self::assertContains('POST /api/staff/circulation/borrow', $paths);
         self::assertContains('POST /api/staff/circulation/return', $paths);
+        self::assertContains('GET /api/staff/book-report', $paths);
     }
 
     private function controller(ApiDocumentationSessionStore $store): ApiDocumentationController

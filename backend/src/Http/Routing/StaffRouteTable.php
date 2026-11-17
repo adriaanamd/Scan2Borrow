@@ -21,6 +21,7 @@ final class StaffRouteTable
             Route::create('POST', '/api/staff/notify', [$controller, 'notifyBorrower']),
             Route::create('GET', '/api/staff/overdue', [$controller, 'overdue']),
             Route::create('GET', '/api/staff/reports', [$controller, 'report']),
+            Route::create('GET', '/api/staff/book-report', [$controller, 'bookReport']),
             Route::create('GET', '/api/staff/reports/export', [$controller, 'exportReport']),
             Route::create('GET', '/api/staff/guest-requests', [$controller, 'guestRequests']),
             Route::create('GET', '/api/admin/staff', [$controller, 'adminStaff']),

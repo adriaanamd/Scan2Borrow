@@ -143,6 +143,7 @@ final class StaffCirculationControllerTest extends TestCase
         $routes = (new \App\Http\Routing\StaffRouteTable())->routes($controller);
 
         foreach ([
+            ['GET', '/api/staff/book-report'],
             ['GET', '/api/staff/circulation/borrower'],
             ['POST', '/api/staff/circulation/borrow'],
             ['POST', '/api/staff/circulation/return'],

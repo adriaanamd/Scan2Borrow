@@ -181,6 +181,25 @@ final readonly class StaffController
         ), 'categories' => $this->staff->reportCategories()]);
     }
 
+    public function bookReport(ServerRequest $request): JsonResponse
+    {
+        if (!$this->isStaff()) {
+            return $this->unauthorized();
+        }
+
+        $titleId = $this->positiveInt($request->query()['title_id'] ?? null);
+        if ($titleId < 1) {
+            return new JsonResponse(422, ['ok' => false, 'errors' => ['A valid title ID is required.']]);
+        }
+
+        $report = $this->staff->bookReport($titleId);
+        if ($report === null) {
+            return new JsonResponse(404, ['ok' => false, 'errors' => ['Book not found.']]);
+        }
+
+        return new JsonResponse(200, ['ok' => true, 'data' => ['report' => $report]]);
+    }
+
     public function exportReport(ServerRequest $request): ResponseInterface
     {
         if (!$this->isStaff()) {

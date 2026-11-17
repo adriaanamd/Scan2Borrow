@@ -50,6 +50,7 @@ final class StaffDashboardContractTest extends TestCase
             public function updateBorrowerPhoto(int $userId, string $photoPath): void {}
             public function overdue(): array { return []; }
             public function report(string $type, string $from, string $to, string $category): array { return []; }
+            public function bookReport(int $titleId): ?array { return null; }
             public function reportCategories(): array { return []; }
             public function guestRequests(): array { return []; }
             public function staffAccounts(): array { return []; }

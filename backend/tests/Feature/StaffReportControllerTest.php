@@ -61,6 +61,58 @@ final class StaffReportControllerTest extends TestCase
         self::assertSame('text/csv; charset=utf-8', $response->headers()['Content-Type']);
     }
 
+    public function testBookReportForwardsTitleIdAndReturnsReport(): void
+    {
+        /** @var StaffRepositoryInterface&MockObject $repository */
+        $repository = $this->createMock(StaffRepositoryInterface::class);
+        $report = [
+            'book' => ['title_id' => 7, 'title' => 'Clean Code', 'author' => 'Martin', 'category_name' => 'Computer Science', 'cover' => ''],
+            'summary' => ['total_copies' => 1, 'available_copies' => 1, 'reserved_copies' => 0, 'borrowed_copies' => 0, 'active_loans' => 0, 'returned_loans' => 0, 'overdue_loans' => 0],
+            'recent_activity' => [],
+            'history' => [],
+        ];
+        $repository->expects(self::once())->method('bookReport')->with(7)->willReturn($report);
+
+        $response = $this->controller($repository)->bookReport($this->request('GET', '/api/staff/book-report?title_id=7'));
+        $payload = json_decode($response->toString(), true, 512, JSON_THROW_ON_ERROR);
+
+        self::assertSame(200, $response->statusCode());
+        self::assertSame($report, $payload['data']['report']);
+    }
+
+    public function testBookReportRejectsInvalidTitleIdAndDoesNotCallRepository(): void
+    {
+        /** @var StaffRepositoryInterface&MockObject $repository */
+        $repository = $this->createMock(StaffRepositoryInterface::class);
+        $repository->expects(self::never())->method('bookReport');
+
+        $response = $this->controller($repository)->bookReport($this->request('GET', '/api/staff/book-report?title_id=0'));
+
+        self::assertSame(422, $response->statusCode());
+    }
+
+    public function testBookReportReturnsNotFoundForUnknownTitle(): void
+    {
+        /** @var StaffRepositoryInterface&MockObject $repository */
+        $repository = $this->createMock(StaffRepositoryInterface::class);
+        $repository->expects(self::once())->method('bookReport')->with(99)->willReturn(null);
+
+        $response = $this->controller($repository)->bookReport($this->request('GET', '/api/staff/book-report?title_id=99'));
+
+        self::assertSame(404, $response->statusCode());
+    }
+
+    public function testBookReportRemainsStaffProtected(): void
+    {
+        /** @var StaffRepositoryInterface&MockObject $repository */
+        $repository = $this->createMock(StaffRepositoryInterface::class);
+        $repository->expects(self::never())->method('bookReport');
+
+        $response = $this->controller($repository, false)->bookReport($this->request('GET', '/api/staff/book-report?title_id=7'));
+
+        self::assertSame(401, $response->statusCode());
+    }
+
     public function testReportRemainsStaffProtected(): void
     {
         /** @var StaffRepositoryInterface&MockObject $repository */

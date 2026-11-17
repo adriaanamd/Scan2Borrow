@@ -401,6 +401,207 @@ final class PdoStaffRepository implements StaffRepositoryInterface
         return ['label' => $labels[$type], 'headers' => ['Code', 'Borrower', 'ID', 'Book', 'Quantity', 'Borrowed', 'Due', 'Returned', 'Status', 'Fine'], 'data' => $data];
     }
 
+    /**
+     * @return array{
+     *   book: array{title_id: int, title: string, author: string, category_name: string, cover: string},
+     *   summary: array{total_copies: int, available_copies: int, reserved_copies: int, borrowed_copies: int, active_loans: int, returned_loans: int, overdue_loans: int},
+     *   recent_activity: list<array{borrower: string, copy_barcode: string, borrow_date: string, due_date: string, return_date: string, status: string, fine_amount: string}>,
+     *   history: list<array{borrower: string, copy_barcode: string, borrow_date: string, due_date: string, return_date: string, status: string, fine_amount: string}>
+     * }|null
+     */
+    public function bookReport(int $titleId): ?array
+    {
+        if ($titleId < 1) {
+            return null;
+        }
+
+        return $this->hasTable('book_copies')
+            ? $this->normalizedBookReport($titleId)
+            : $this->legacyBookReport($titleId);
+    }
+
+    /**
+     * @return array{
+     *   book: array{title_id: int, title: string, author: string, category_name: string, cover: string},
+     *   summary: array{total_copies: int, available_copies: int, reserved_copies: int, borrowed_copies: int, active_loans: int, returned_loans: int, overdue_loans: int},
+     *   recent_activity: list<array{borrower: string, copy_barcode: string, borrow_date: string, due_date: string, return_date: string, status: string, fine_amount: string}>,
+     *   history: list<array{borrower: string, copy_barcode: string, borrow_date: string, due_date: string, return_date: string, status: string, fine_amount: string}>
+     * }|null
+     */
+    private function normalizedBookReport(int $titleId): ?array
+    {
+        $bookStatement = $this->pdo->prepare(
+            'SELECT t.id AS title_id, t.title, t.author, t.category_name, t.cover_file
+             FROM book_titles t
+             WHERE t.id = :title_id
+               AND EXISTS (
+                   SELECT 1 FROM book_copies c
+                   WHERE c.title_id = t.id AND c.deleted_at IS NULL
+               )
+             LIMIT 1'
+        );
+        if ($bookStatement === false) {
+            return null;
+        }
+        $bookStatement->execute(['title_id' => $titleId]);
+        $book = $bookStatement->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($book)) {
+            return null;
+        }
+
+        $summaryStatement = $this->pdo->prepare(
+            "SELECT COUNT(*) AS total_copies,
+                    SUM(CASE WHEN c.status = 'Available' THEN 1 ELSE 0 END) AS available_copies,
+                    SUM(CASE WHEN c.status = 'Reserved' THEN 1 ELSE 0 END) AS reserved_copies,
+                    SUM(CASE WHEN c.status = 'Borrowed' THEN 1 ELSE 0 END) AS borrowed_copies
+             FROM book_copies c
+             WHERE c.title_id = :title_id AND c.deleted_at IS NULL"
+        );
+        if ($summaryStatement === false) {
+            return null;
+        }
+        $summaryStatement->execute(['title_id' => $titleId]);
+        $copySummary = $summaryStatement->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($copySummary)) {
+            $copySummary = [];
+        }
+
+        $historyStatement = $this->pdo->prepare(
+            "SELECT u.firstname, u.lastname, c.barcode AS copy_barcode,
+                    bt.borrow_date, bt.due_date, bi.return_date,
+                    CASE WHEN bi.return_date IS NOT NULL THEN 'Returned' ELSE bt.status END AS status,
+                    bi.fine_amount
+             FROM borrowing_items bi
+             JOIN borrowing_transactions bt ON bt.id = bi.transaction_id
+             JOIN book_copies c ON c.id = bi.copy_id
+             JOIN users u ON u.id = bt.user_id
+             WHERE c.title_id = :title_id AND c.deleted_at IS NULL
+             ORDER BY bt.id DESC, bi.id DESC"
+        );
+        if ($historyStatement === false) {
+            return null;
+        }
+        $historyStatement->execute(['title_id' => $titleId]);
+
+        /** @var list<array<string, mixed>> $historyRows */
+        $historyRows = $historyStatement->fetchAll(PDO::FETCH_ASSOC);
+
+        return $this->buildBookReport($book, $copySummary, $historyRows);
+    }
+
+    /**
+     * @return array{
+     *   book: array{title_id: int, title: string, author: string, category_name: string, cover: string},
+     *   summary: array{total_copies: int, available_copies: int, reserved_copies: int, borrowed_copies: int, active_loans: int, returned_loans: int, overdue_loans: int},
+     *   recent_activity: list<array{borrower: string, copy_barcode: string, borrow_date: string, due_date: string, return_date: string, status: string, fine_amount: string}>,
+     *   history: list<array{borrower: string, copy_barcode: string, borrow_date: string, due_date: string, return_date: string, status: string, fine_amount: string}>
+     * }|null
+     */
+    private function legacyBookReport(int $titleId): ?array
+    {
+        $bookStatement = $this->pdo->prepare(
+            'SELECT b.id AS title_id, b.title, b.author, b.category_name, b.cover_file, b.status
+             FROM books b
+             WHERE b.id = :title_id AND b.deleted_at IS NULL
+             LIMIT 1'
+        );
+        if ($bookStatement === false) {
+            return null;
+        }
+        $bookStatement->execute(['title_id' => $titleId]);
+        $book = $bookStatement->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($book)) {
+            return null;
+        }
+
+        $historyStatement = $this->pdo->prepare(
+            'SELECT u.firstname, u.lastname, b.barcode AS copy_barcode,
+                    br.borrow_date, br.due_date, br.return_date, br.status, br.fine_amount
+             FROM borrowing br
+             JOIN books b ON b.id = br.book_id
+             JOIN users u ON u.id = br.user_id
+             WHERE br.book_id = :title_id AND b.deleted_at IS NULL
+             ORDER BY br.id DESC'
+        );
+        if ($historyStatement === false) {
+            return null;
+        }
+        $historyStatement->execute(['title_id' => $titleId]);
+
+        /** @var list<array<string, mixed>> $historyRows */
+        $historyRows = $historyStatement->fetchAll(PDO::FETCH_ASSOC);
+        $copySummary = [
+            'total_copies' => 1,
+            'available_copies' => $this->string($book['status'] ?? null) === 'Available' ? 1 : 0,
+            'reserved_copies' => $this->string($book['status'] ?? null) === 'Reserved' ? 1 : 0,
+            'borrowed_copies' => $this->string($book['status'] ?? null) === 'Borrowed' ? 1 : 0,
+        ];
+
+        return $this->buildBookReport($book, $copySummary, $historyRows);
+    }
+
+    /**
+     * @param array<string, mixed> $book
+     * @param array<string, mixed> $copySummary
+     * @param list<array<string, mixed>> $historyRows
+     * @return array{
+     *   book: array{title_id: int, title: string, author: string, category_name: string, cover: string},
+     *   summary: array{total_copies: int, available_copies: int, reserved_copies: int, borrowed_copies: int, active_loans: int, returned_loans: int, overdue_loans: int},
+     *   recent_activity: list<array{borrower: string, copy_barcode: string, borrow_date: string, due_date: string, return_date: string, status: string, fine_amount: string}>,
+     *   history: list<array{borrower: string, copy_barcode: string, borrow_date: string, due_date: string, return_date: string, status: string, fine_amount: string}>
+     * }
+     */
+    private function buildBookReport(array $book, array $copySummary, array $historyRows): array
+    {
+        $history = [];
+        $activeLoans = 0;
+        $returnedLoans = 0;
+        $overdueLoans = 0;
+        foreach ($historyRows as $row) {
+            $returnDate = $this->date($row['return_date'] ?? null);
+            $status = $this->string($row['status'] ?? null);
+            if ($returnDate !== '') {
+                $status = 'Returned';
+                $returnedLoans++;
+            } else {
+                $activeLoans++;
+                if (strtolower($status) === 'overdue') {
+                    $overdueLoans++;
+                }
+            }
+            $history[] = [
+                'borrower' => trim($this->string($row['firstname'] ?? null) . ' ' . $this->string($row['lastname'] ?? null)),
+                'copy_barcode' => $this->string($row['copy_barcode'] ?? null),
+                'borrow_date' => $this->date($row['borrow_date'] ?? null),
+                'due_date' => $this->date($row['due_date'] ?? null),
+                'return_date' => $returnDate,
+                'status' => $status,
+                'fine_amount' => number_format($this->number($row['fine_amount'] ?? null), 2),
+            ];
+        }
+
+        return [
+            'book' => [
+                'title_id' => (int) ($book['title_id'] ?? 0),
+                'title' => $this->string($book['title'] ?? null),
+                'author' => $this->string($book['author'] ?? null),
+                'category_name' => $this->string($book['category_name'] ?? null),
+                'cover' => $this->string($book['cover_file'] ?? null),
+            ],
+            'summary' => [
+                'total_copies' => (int) ($copySummary['total_copies'] ?? 0),
+                'available_copies' => (int) ($copySummary['available_copies'] ?? 0),
+                'reserved_copies' => (int) ($copySummary['reserved_copies'] ?? 0),
+                'borrowed_copies' => (int) ($copySummary['borrowed_copies'] ?? 0),
+                'active_loans' => $activeLoans,
+                'returned_loans' => $returnedLoans,
+                'overdue_loans' => $overdueLoans,
+            ],
+            'recent_activity' => array_slice($history, 0, 5),
+            'history' => $history,
+        ];
+    }
+
     /** @return list<string> */
     public function reportCategories(): array
     {

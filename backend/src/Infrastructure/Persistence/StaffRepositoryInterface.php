@@ -23,6 +23,16 @@ interface StaffRepositoryInterface
     /** @return array<string, mixed> */
     public function report(string $type, string $from, string $to, string $category): array;
 
+    /**
+     * @return array{
+     *   book: array{title_id: int, title: string, author: string, category_name: string, cover: string},
+     *   summary: array{total_copies: int, available_copies: int, reserved_copies: int, borrowed_copies: int, active_loans: int, returned_loans: int, overdue_loans: int},
+     *   recent_activity: list<array{borrower: string, copy_barcode: string, borrow_date: string, due_date: string, return_date: string, status: string, fine_amount: string}>,
+     *   history: list<array{borrower: string, copy_barcode: string, borrow_date: string, due_date: string, return_date: string, status: string, fine_amount: string}>
+     * }|null
+     */
+    public function bookReport(int $titleId): ?array;
+
     /** @return list<string> */
     public function reportCategories(): array;
 

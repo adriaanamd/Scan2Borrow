@@ -489,6 +489,111 @@ final class PdoStaffRepositoryTest extends TestCase
         $invalidCategory = $repository->report('inventory', '', '', 'Mathematics');
         self::assertSame([], $invalidCategory['data']);
     }
+
+    public function testLegacyBookReportReturnsSummaryAndHistoryForOneBook(): void
+    {
+        $this->pdo->exec("INSERT INTO borrowing (id, transaction_code, user_id, book_id, approval_status, borrow_date, due_date, return_date, status, fine_amount) VALUES
+            (2, 'TX-2', 2, 1, 'approved', '2026-08-01', '2026-08-08', '2026-08-09', 'Returned', 12.5)");
+
+        $report = (new PdoStaffRepository($this->pdo))->bookReport(1);
+
+        self::assertIsArray($report);
+        self::assertSame([
+            'title_id' => 1,
+            'title' => 'Clean Code',
+            'author' => 'Martin',
+            'category_name' => 'Computer Science',
+            'cover' => '',
+        ], $report['book']);
+        self::assertSame([
+            'total_copies' => 1,
+            'available_copies' => 1,
+            'reserved_copies' => 0,
+            'borrowed_copies' => 0,
+            'active_loans' => 1,
+            'returned_loans' => 1,
+            'overdue_loans' => 0,
+        ], $report['summary']);
+        self::assertCount(2, $report['history']);
+        self::assertSame('Grace Hopper', $report['history'][0]['borrower']);
+        self::assertSame('BK-1', $report['history'][0]['copy_barcode']);
+        self::assertSame('2026-08-01', $report['history'][0]['borrow_date']);
+        self::assertSame('2026-08-08', $report['history'][0]['due_date']);
+        self::assertSame('2026-08-09', $report['history'][0]['return_date']);
+        self::assertSame('Returned', $report['history'][0]['status']);
+        self::assertSame('12.50', $report['history'][0]['fine_amount']);
+        self::assertSame('2026-08-20', $report['history'][1]['borrow_date']);
+        self::assertSame('Pending', $report['history'][1]['status']);
+        self::assertSame($report['history'], $report['recent_activity']);
+    }
+
+    public function testBookReportReturnsNullForMissingOrDeletedLegacyBook(): void
+    {
+        self::assertNull((new PdoStaffRepository($this->pdo))->bookReport(999));
+
+        $this->pdo->exec("UPDATE books SET deleted_at = '2026-11-17' WHERE id = 1");
+
+        self::assertNull((new PdoStaffRepository($this->pdo))->bookReport(1));
+    }
+
+    public function testNormalizedBookReportAggregatesCopiesAndHistoryByTitle(): void
+    {
+        $pdo = $this->normalizedBookReportFixture();
+        $report = (new PdoStaffRepository($pdo))->bookReport(1);
+
+        self::assertIsArray($report);
+        self::assertSame('Clean Code', $report['book']['title']);
+        self::assertSame('uploads/photos/clean-code.jpg', $report['book']['cover']);
+        self::assertSame([
+            'total_copies' => 2,
+            'available_copies' => 1,
+            'reserved_copies' => 0,
+            'borrowed_copies' => 1,
+            'active_loans' => 1,
+            'returned_loans' => 1,
+            'overdue_loans' => 0,
+        ], $report['summary']);
+        self::assertCount(2, $report['history']);
+        self::assertSame(['COPY-2', 'COPY-1'], array_column($report['history'], 'copy_barcode'));
+        self::assertSame('Returned', $report['history'][0]['status']);
+        self::assertSame('Borrowed', $report['history'][1]['status']);
+    }
+
+    public function testBookReportUsesOnlyNonDeletedNormalizedCopies(): void
+    {
+        $pdo = $this->normalizedBookReportFixture();
+        $pdo->exec("INSERT INTO book_copies (id, title_id, barcode, status, deleted_at) VALUES (3, 1, 'COPY-DELETED', 'Borrowed', '2026-11-17')");
+
+        $report = (new PdoStaffRepository($pdo))->bookReport(1);
+
+        self::assertIsArray($report);
+        self::assertSame(2, $report['summary']['total_copies']);
+        self::assertNotContains('COPY-DELETED', array_column($report['history'], 'copy_barcode'));
+    }
+
+    private function normalizedBookReportFixture(): PDO
+    {
+        $pdo = new PDO('sqlite::memory:');
+        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $pdo->exec('CREATE TABLE users (id INTEGER PRIMARY KEY, firstname TEXT, lastname TEXT, barcode TEXT)');
+        $pdo->exec('CREATE TABLE book_titles (id INTEGER PRIMARY KEY, title TEXT, author TEXT, category_name TEXT, cover_file TEXT)');
+        $pdo->exec('CREATE TABLE book_copies (id INTEGER PRIMARY KEY, title_id INTEGER, barcode TEXT, status TEXT, deleted_at TEXT)');
+        $pdo->exec('CREATE TABLE borrowing_transactions (id INTEGER PRIMARY KEY, transaction_code TEXT, user_id INTEGER, borrow_date TEXT, due_date TEXT, status TEXT)');
+        $pdo->exec('CREATE TABLE borrowing_items (id INTEGER PRIMARY KEY, transaction_id INTEGER, copy_id INTEGER, return_date TEXT, status TEXT, fine_amount NUMERIC)');
+        $pdo->exec("INSERT INTO users VALUES (1, 'Grace', 'Hopper', 'STU-1')");
+        $pdo->exec("INSERT INTO book_titles VALUES (1, 'Clean Code', 'Martin', 'Computer Science', 'uploads/photos/clean-code.jpg')");
+        $pdo->exec("INSERT INTO book_copies VALUES
+            (1, 1, 'COPY-1', 'Borrowed', NULL),
+            (2, 1, 'COPY-2', 'Available', NULL)");
+        $pdo->exec("INSERT INTO borrowing_transactions VALUES
+            (1, 'TX-1', 1, '2026-08-01 10:00:00', '2026-08-08', 'Borrowed'),
+            (2, 'TX-2', 1, '2026-08-10 10:00:00', '2026-08-17', 'Returned')");
+        $pdo->exec("INSERT INTO borrowing_items VALUES
+            (1, 1, 1, NULL, 'Borrowed', 0),
+            (2, 2, 2, '2026-08-18', 'Returned', 12.5)");
+
+        return $pdo;
+    }
 }
 
 final class RecordingBorrowerContactNotifications implements BorrowerContactNotificationInterface

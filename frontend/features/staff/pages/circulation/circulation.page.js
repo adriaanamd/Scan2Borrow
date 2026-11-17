@@ -5,11 +5,12 @@ import {
 } from '../../services/circulation-handoff.service.js';
 
 export class CirculationPage {
-  constructor(root = globalThis.document, { service, document = root, window = globalThis.window } = {}) {
+  constructor(root = globalThis.document, { service, reportService, document = root, window = globalThis.window } = {}) {
     this.root = root;
     this.document = document;
     this.window = window;
     this.service = service;
+    this.reportService = reportService;
     this.mode = 'borrow';
     this.borrower = null;
     this.returnLoans = [];
@@ -31,6 +32,8 @@ export class CirculationPage {
     this.staticActionButtons = [];
     this.bound = false;
     this.handoffPromise = Promise.resolve(null);
+    this.bookReport = null;
+    this.bookReportPromise = Promise.resolve(null);
   }
 
   start() {
@@ -48,6 +51,7 @@ export class CirculationPage {
     this.renderBorrowCopies();
     this.renderReturnLoans();
     this.handoffPromise = this.applyCirculationHandoff();
+    this.bookReportPromise = this.applyBookReportQuery();
     return this;
   }
 
@@ -68,6 +72,78 @@ export class CirculationPage {
       'success',
     );
     return data;
+  }
+
+  applyBookReportQuery() {
+    const rawId = new URLSearchParams(this.window?.location?.search || '').get('title_id');
+    const titleId = Number(rawId);
+    if (!Number.isInteger(titleId) || titleId < 1 || !this.reportService) {
+      this.renderBookReportState('hidden');
+      return Promise.resolve(null);
+    }
+
+    this.renderBookReportState('loading');
+    return this.reportService.load(titleId)
+      .then((response) => {
+        const report = response?.data?.report || response?.report || null;
+        if (!report) throw new Error('Book report could not be loaded.');
+        this.bookReport = report;
+        this.renderBookReport(report);
+        this.document.getElementById('circulation-book-report-section')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+        return report;
+      })
+      .catch((error) => {
+        this.bookReport = null;
+        this.renderBookReportState('error', error?.message || 'Book report could not be loaded.');
+        return null;
+      });
+  }
+
+  renderBookReportState(state, message = '') {
+    const section = this.document.getElementById('circulation-book-report-section');
+    const loading = this.document.getElementById('circulation-book-report-loading');
+    const error = this.document.getElementById('circulation-book-report-error');
+    const content = this.document.getElementById('circulation-book-report-content');
+    if (!section) return;
+
+    section.hidden = state === 'hidden';
+    if (loading) loading.hidden = state !== 'loading';
+    if (error) {
+      error.hidden = state !== 'error';
+      error.textContent = state === 'error' ? String(message || 'Book report could not be loaded.') : '';
+    }
+    if (content) content.hidden = state !== 'ready';
+  }
+
+  renderBookReport(report) {
+    this.renderBookReportState('ready');
+    const book = report?.book || {};
+    const author = String(book.author || '').trim();
+    const category = String(book.category_name || '').trim();
+    this.text('circulation-book-report-title', book.title || 'Book report');
+    this.text('circulation-book-report-meta', [author, category].filter(Boolean).join(' · '));
+    this.text('circulation-book-report-total', report?.summary?.total_copies ?? 0);
+    this.text('circulation-book-report-available', report?.summary?.available_copies ?? 0);
+    this.text('circulation-book-report-borrowed', report?.summary?.borrowed_copies ?? 0);
+    this.text('circulation-book-report-reserved', report?.summary?.reserved_copies ?? 0);
+    this.renderBookReportHistory(Array.isArray(report?.history) ? report.history : []);
+  }
+
+  renderBookReportHistory(rows) {
+    const list = this.document.getElementById('circulation-book-report-history');
+    if (!list) return;
+    list.innerHTML = rows.length
+      ? rows.map((row) => {
+        const borrower = this.escape(row.borrower || 'Unknown borrower');
+        const barcode = this.escape(row.copy_barcode || 'Copy barcode unavailable');
+        const borrowed = this.escape(row.borrow_date || '—');
+        const due = this.escape(row.due_date || '—');
+        const returned = this.escape(row.return_date || 'Not returned');
+        const status = this.escape(row.status || 'Recorded');
+        const fine = this.money(row.fine_amount);
+        return `<article class="circulation-history-card"><div class="circulation-history-card__body"><h3>${borrower}</h3><p>Copy: ${barcode}</p><small>Borrowed: ${borrowed} · Due: ${due} · Returned: ${returned} · Fine: ${this.escape(fine)}</small></div><span class="circulation-badge circulation-badge--${this.statusClass(row.status)}">${status}</span></article>`;
+      }).join('')
+      : '<p class="circulation-empty">No circulation history recorded.</p>';
   }
 
   createScanners() {
@@ -121,6 +197,14 @@ export class CirculationPage {
   }
 
   onClick(event) {
+    const closeBookReport = event.target?.closest?.('[data-circulation-book-report-close]');
+    if (closeBookReport) {
+      event.preventDefault();
+      const section = this.document.getElementById('circulation-book-report-section');
+      if (section) section.hidden = true;
+      this.bookReport = null;
+      return;
+    }
     const modeButton = event.target?.closest?.('[data-circulation-mode]');
     if (modeButton) {
       event.preventDefault();

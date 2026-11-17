@@ -51,8 +51,9 @@
 #circulation-requested-section { order: 5; }
 #circulation-history-section { order: 6; }
 #circulation-summary-section { order: 7; }
-.circulation-mode { order: 8; }
-.circulation-transaction { order: 9; }
+#circulation-book-report-section { order: 8; }
+.circulation-mode { order: 9; }
+.circulation-transaction { order: 10; }
 
 .circulation-id-form,
 .circulation-panel,
@@ -250,6 +251,10 @@
 .circulation-summary__grid strong { color: var(--circulation-ink); font-size: 1.1rem; }
 .circulation-summary__grid strong[id="circulation-summary-fine"],
 #circulation-borrower-fine { color: var(--circulation-ink); }
+.circulation-book-report__identity { border-left: 4px solid var(--circulation-blue); margin-top: 0.85rem; padding-left: 0.9rem; }
+.circulation-book-report__identity h3 { color: var(--circulation-ink); font-size: 1.15rem; margin: 0; }
+.circulation-book-report__identity p { color: var(--circulation-muted); margin: 0.25rem 0 0; }
+.circulation-book-report__metrics { border-bottom: 1px solid var(--circulation-rule); padding-bottom: 1rem; }
 
 .circulation-mode { border-bottom: 2px solid var(--circulation-ink); display: flex; gap: 0.25rem; margin-top: 1.75rem; }
 .circulation-mode__button { background: transparent; border: 0; color: var(--circulation-muted); cursor: pointer; font: inherit; font-weight: 800; padding: 0.75rem 0.9rem; }

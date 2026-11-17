@@ -86,8 +86,27 @@
             <div class="circulation-summary"><div class="circulation-section__heading"><div><span class="circulation-section__number">05.</span><h2 id="circulation-summary-heading">Transaction Summary</h2></div></div><div class="circulation-summary__grid"><div><span>Active</span><strong id="circulation-summary-active">0</strong></div><div><span>Returned</span><strong id="circulation-summary-returned">0</strong></div><div><span>Overdue</span><strong id="circulation-summary-overdue">0</strong></div><div><span>Outstanding fines</span><strong id="circulation-summary-fine">₱0.00</strong></div></div></div>
           </section>
 
+          <section id="circulation-book-report-section" class="circulation-section circulation-book-report" hidden aria-labelledby="circulation-book-report-heading">
+            <div class="circulation-section__heading">
+              <div><span class="circulation-section__number">06.</span><h2 id="circulation-book-report-heading">Book Circulation Report</h2></div>
+              <button type="button" class="circulation-link" data-circulation-book-report-close>Close report</button>
+            </div>
+            <div id="circulation-book-report-loading" class="circulation-empty">Loading book report...</div>
+            <div id="circulation-book-report-error" class="circulation-empty" hidden></div>
+            <div id="circulation-book-report-content" hidden>
+              <div class="circulation-book-report__identity"><h3 id="circulation-book-report-title"></h3><p id="circulation-book-report-meta"></p></div>
+              <div class="circulation-summary__grid circulation-book-report__metrics">
+                <div><span>Total copies</span><strong id="circulation-book-report-total">0</strong></div>
+                <div><span>Available</span><strong id="circulation-book-report-available">0</strong></div>
+                <div><span>Borrowed</span><strong id="circulation-book-report-borrowed">0</strong></div>
+                <div><span>Reserved</span><strong id="circulation-book-report-reserved">0</strong></div>
+              </div>
+              <div id="circulation-book-report-history" class="circulation-history-list"></div>
+            </div>
+          </section>
+
           <section class="circulation-transaction" aria-labelledby="circulation-transaction-heading">
-            <div class="circulation-section__heading"><div><span class="circulation-section__number">06.</span><h2 id="circulation-transaction-heading">Circulation Actions</h2></div></div>
+            <div class="circulation-section__heading"><div><span class="circulation-section__number">07.</span><h2 id="circulation-transaction-heading">Circulation Actions</h2></div></div>
 
           <section id="circulation-borrow-panel" class="circulation-panel" data-mode-panel="borrow" aria-labelledby="circulation-borrow-heading">
             <div class="circulation-panel__heading">

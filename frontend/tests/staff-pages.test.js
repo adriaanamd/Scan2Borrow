@@ -251,6 +251,10 @@ test('staff circulation page exposes the borrower profile workflow in the app sh
     'circulation-requested-section',
     'circulation-history-section',
     'circulation-summary-section',
+    'circulation-book-report-section',
+    'circulation-book-report-title',
+    'circulation-book-report-total',
+    'circulation-book-report-history',
   ]) assert.match(template, new RegExp(`id="${id}"`), id);
   assert.match(template, /Scan barcode/);
   assert.match(template, /Verify Borrower ID/);

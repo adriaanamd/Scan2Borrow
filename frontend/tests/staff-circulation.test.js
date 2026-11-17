@@ -59,6 +59,17 @@ function circulationDocument() {
     'circulation-summary-returned',
     'circulation-summary-overdue',
     'circulation-summary-fine',
+    'circulation-book-report-section',
+    'circulation-book-report-loading',
+    'circulation-book-report-error',
+    'circulation-book-report-content',
+    'circulation-book-report-title',
+    'circulation-book-report-meta',
+    'circulation-book-report-total',
+    'circulation-book-report-available',
+    'circulation-book-report-borrowed',
+    'circulation-book-report-reserved',
+    'circulation-book-report-history',
     'circulation-review-modal',
     'circulation-review-items',
     'circulation-approve-borrow',
@@ -111,6 +122,48 @@ test('StaffCirculationService sends repeated barcode fields through FormData', a
     path: '/scan2borrow/api/staff/return-action',
     body: { action: 'approve', type: 'borrower_item', id: 31, note: '' },
   });
+});
+
+test('CirculationPage opens the requested title report from the title_id query', async () => {
+  const document = circulationDocument();
+  const calls = [];
+  const reportService = {
+    load: async (titleId) => {
+      calls.push(titleId);
+      return { data: { report: {
+        book: { title_id: 7, title: 'Clean Code', author: 'Martin', category_name: 'Computer Science', cover: '' },
+        summary: { total_copies: 2, available_copies: 1, reserved_copies: 0, borrowed_copies: 1, active_loans: 1, returned_loans: 3, overdue_loans: 0 },
+        history: [{ borrower: 'Grace Hopper', copy_barcode: 'COPY-2', borrow_date: '2026-08-01', due_date: '2026-08-08', return_date: '', status: 'Borrowed', fine_amount: '0.00' }],
+        recent_activity: [],
+      } } };
+    },
+  };
+  const page = new CirculationPage(document, { service: {}, reportService, document, window: { location: { search: '?title_id=7' } } });
+
+  page.start();
+  await page.bookReportPromise;
+
+  assert.deepEqual(calls, [7]);
+  assert.equal(document.getElementById('circulation-book-report-section').hidden, false);
+  assert.match(document.getElementById('circulation-book-report-title').textContent, /Clean Code/);
+  assert.match(document.getElementById('circulation-book-report-history').innerHTML, /Grace Hopper/);
+});
+
+test('CirculationPage leaves the title report hidden without a title_id query', async () => {
+  const document = circulationDocument();
+  let calls = 0;
+  const page = new CirculationPage(document, {
+    service: {},
+    reportService: { load: async () => { calls += 1; } },
+    document,
+    window: { location: { search: '' } },
+  });
+
+  page.start();
+  await page.bookReportPromise;
+
+  assert.equal(calls, 0);
+  assert.equal(document.getElementById('circulation-book-report-section').hidden, true);
 });
 
 test('CirculationPage keeps scanned and manually entered borrow copies in one review flow', async () => {

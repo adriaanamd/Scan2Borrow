@@ -9,3 +9,4 @@ export { StaffReportService } from './report.service.js';
 export { StaffReservationService } from './reservation.service.js';
 export { StaffRenewalService } from './renewal.service.js';
 export { StaffCirculationService } from './staff-circulation.service.js';
+export { StaffBookReportService } from './book-report.service.js';

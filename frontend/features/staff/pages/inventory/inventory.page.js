@@ -1,4 +1,5 @@
 import { CopyPanelComponent } from "../../components/copy-panel/copy-panel.component.js";
+import { StaffBookReportService } from "../../services/book-report.service.js";
 
 export class InventoryPage {
   constructor() {
@@ -27,6 +28,11 @@ export class InventoryPage {
     this.bulkCount = this.$("inv-bulkcount");
     this.offcanvasEl = this.$("bookDrawer");
     this.drawer = new bootstrap.Offcanvas(this.offcanvasEl);
+    this.bookReportModalEl = this.$("bookReportModal");
+    this.bookReportModal = this.bookReportModalEl ? new bootstrap.Modal(this.bookReportModalEl) : null;
+    this.bookReportService = new StaffBookReportService({
+      api: { get: (path, params) => this.apiGet(path, params) },
+    });
     this.copyPanel = new CopyPanelComponent({
       modal: this.$("copyModal"),
       body: this.$("copy-body"),
@@ -149,9 +155,11 @@ export class InventoryPage {
     );
   }
 
-  apiGet(params) {
+  apiGet(pathOrParams, maybeParams = null) {
+    const path = typeof pathOrParams === "string" ? pathOrParams : this.api;
+    const params = maybeParams || pathOrParams || {};
     const query = new URLSearchParams(params).toString();
-    return fetch(this.api + "?" + query, {
+    return fetch(path + (query ? "?" + query : ""), {
       headers: { "X-Requested-With": "fetch" },
     }).then((response) => response.json());
   }
@@ -214,6 +222,9 @@ export class InventoryPage {
         : '<button class="btn btn-outline-primary btn-sm" data-act="edit" data-id="' +
           titleId +
           '">Edit</button> ' +
+          '<button class="btn btn-outline-info btn-sm" data-act="report" data-id="' +
+          this.escapeHtml(titleId) +
+          '">View Report</button> ' +
           '<button class="btn btn-outline-secondary btn-sm" data-act="copies" data-id="' +
           titleId +
           '">Copies</button> ' +
@@ -439,6 +450,84 @@ export class InventoryPage {
     this.drawer.show();
   }
 
+  bookReportUrl(titleId) {
+    return "/scan2borrow/staff/circulation?title_id=" + encodeURIComponent(String(titleId));
+  }
+
+  async openBookReport(titleId) {
+    const loading = this.$("book-report-loading");
+    const error = this.$("book-report-error");
+    const content = this.$("book-report-content");
+    const viewMore = this.$("book-report-view-more");
+    if (loading) loading.hidden = false;
+    if (error) {
+      error.classList.add("d-none");
+      error.textContent = "";
+    }
+    if (content) content.hidden = true;
+    if (viewMore) viewMore.href = "#";
+    this.bookReportModal?.show();
+
+    try {
+      const response = await this.bookReportService.load(titleId);
+      this.renderBookReport(response?.data?.report || response?.report || null);
+    } catch (reportError) {
+      if (loading) loading.hidden = true;
+      if (error) {
+        error.textContent = reportError?.message || "Unable to load book report.";
+        error.classList.remove("d-none");
+      }
+    }
+  }
+
+  renderBookReport(report) {
+    const loading = this.$("book-report-loading");
+    const error = this.$("book-report-error");
+    const content = this.$("book-report-content");
+    if (!report || !content) throw new Error("Book report could not be loaded.");
+    if (loading) loading.hidden = true;
+    if (error) {
+      error.classList.add("d-none");
+      error.textContent = "";
+    }
+    content.hidden = false;
+    const book = report.book || {};
+    const summary = report.summary || {};
+    const setText = (id, value) => {
+      const node = this.$(id);
+      if (node) node.textContent = String(value ?? "");
+    };
+    setText("book-report-title", book.title || "Untitled book");
+    setText("book-report-author", book.author || "Author not provided");
+    setText("book-report-category", book.category_name || "Uncategorized");
+    setText("book-report-catalog", book.title_id ? `Catalog ID: T-${book.title_id}` : "");
+    setText("book-report-total", summary.total_copies ?? 0);
+    setText("book-report-available", summary.available_copies ?? 0);
+    setText("book-report-borrowed", summary.borrowed_copies ?? 0);
+    setText("book-report-reserved", summary.reserved_copies ?? 0);
+
+    const cover = this.$("book-report-cover");
+    const coverUrl = this.resolveCoverUrl(book.cover || "");
+    if (cover) {
+      cover.hidden = !coverUrl;
+      cover.src = coverUrl;
+      cover.alt = book.title ? `${book.title} cover` : "Book cover";
+    }
+
+    const activity = this.$("book-report-activity");
+    const rows = Array.isArray(report.recent_activity) ? report.recent_activity : [];
+    if (activity) {
+      activity.innerHTML = rows.length
+        ? rows.map((row) => {
+          const returned = row.return_date ? `Returned: ${row.return_date}` : row.due_date ? `Due: ${row.due_date}` : "No due date";
+          return `<div class="list-group-item"><div class="d-flex justify-content-between gap-2"><strong>${this.escapeHtml(row.borrower || "Unknown borrower")}</strong><span>${this.escapeHtml(row.status || "Recorded")}</span></div><small class="text-muted">${this.escapeHtml(row.copy_barcode || "Copy not provided")} · Borrowed: ${this.escapeHtml(row.borrow_date || "Date not provided")} · ${this.escapeHtml(returned)}</small></div>`;
+        }).join("")
+        : '<p class="text-muted mb-0">No circulation activity recorded.</p>';
+    }
+    const viewMore = this.$("book-report-view-more");
+    if (viewMore && book.title_id) viewMore.href = this.bookReportUrl(book.title_id);
+  }
+
   bindEvents() {
     if (this.coverFileInput)
       this.coverFileInput.addEventListener("change", () =>
@@ -495,7 +584,9 @@ export class InventoryPage {
       if (!button) return;
       const id = button.dataset.id;
       const action = button.dataset.act;
-      if (action === "edit")
+      if (action === "report")
+        this.openBookReport(id);
+      else if (action === "edit")
         this.openDrawer(JSON.parse(button.closest("tr").dataset.book));
       else if (action === "copies")
         this.copyPanel.open(id, JSON.parse(button.closest("tr").dataset.book).title);

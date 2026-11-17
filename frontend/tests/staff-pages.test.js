@@ -183,6 +183,12 @@ test('inventory boundaries preserve list, bulk action, drawer, and page contract
   assert.equal(InventoryPage.name, 'InventoryPage');
 });
 
+test('inventory page exposes the per-book report boundaries', () => {
+  for (const method of ['openBookReport', 'renderBookReport', 'bookReportUrl']) {
+    assert.equal(typeof InventoryPage.prototype[method], 'function', method);
+  }
+});
+
 test('inventory controllers use the shared confirmation service for destructive actions', () => {
   for (const sourcePath of inventorySources) {
     const source = fs.readFileSync(sourcePath, 'utf8');

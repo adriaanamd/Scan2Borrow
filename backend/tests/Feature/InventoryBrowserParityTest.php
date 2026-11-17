@@ -22,6 +22,11 @@ final class InventoryBrowserParityTest extends TestCase
         'toast(',
         'renderPager',
         'renderSortIndicators',
+        'StaffBookReportService',
+        'data-act="report"',
+        'openBookReport',
+        'book-report-view-more',
+        '/staff/circulation?title_id=',
     ];
 
     public function testInventoryControllerKeepsBrowserInteractionHooks(): void

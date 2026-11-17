@@ -23,6 +23,12 @@ final class InventoryMarkupParityTest extends TestCase
         'name="cover_file"',
         'id="cover-preview-wrap"',
         'data-scan-target="barcode"',
+        'id="bookReportModal"',
+        'id="book-report-title"',
+        'id="book-report-catalog"',
+        'id="book-report-total"',
+        'id="book-report-activity"',
+        'id="book-report-view-more"',
     ];
 
     public function testInventoryPagePreservesDomContract(): void

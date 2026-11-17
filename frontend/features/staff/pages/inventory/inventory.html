@@ -361,6 +361,42 @@
               </div>
             </div>
           </div>
+          <div class="modal fade" id="bookReportModal" tabindex="-1" aria-hidden="true" aria-labelledby="book-report-heading">
+            <div class="modal-dialog modal-lg modal-dialog-scrollable">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="book-report-heading">Book Summary Report</h5>
+                  <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                  <div id="book-report-loading" class="text-center text-muted py-4">Loading report...</div>
+                  <div id="book-report-error" class="alert alert-danger d-none" role="alert"></div>
+                  <section id="book-report-content" hidden>
+                    <div class="d-flex gap-3 align-items-start mb-3">
+                      <img id="book-report-cover" class="rounded border" alt="" hidden style="width: 72px; height: 96px; object-fit: cover;" />
+                      <div>
+                        <h6 id="book-report-title" class="mb-1"></h6>
+                        <p id="book-report-author" class="text-muted mb-1"></p>
+                        <small id="book-report-category" class="text-muted"></small>
+                        <small id="book-report-catalog" class="text-muted d-block"></small>
+                      </div>
+                    </div>
+                    <div class="row row-cols-2 row-cols-md-4 g-2 mb-4">
+                      <div class="col"><div class="border rounded p-2"><small>Total copies</small><strong id="book-report-total" class="d-block"></strong></div></div>
+                      <div class="col"><div class="border rounded p-2"><small>Available</small><strong id="book-report-available" class="d-block"></strong></div></div>
+                      <div class="col"><div class="border rounded p-2"><small>Borrowed</small><strong id="book-report-borrowed" class="d-block"></strong></div></div>
+                      <div class="col"><div class="border rounded p-2"><small>Reserved</small><strong id="book-report-reserved" class="d-block"></strong></div></div>
+                    </div>
+                    <h6>Recent circulation</h6>
+                    <div id="book-report-activity" class="list-group small"></div>
+                  </section>
+                </div>
+                <div class="modal-footer">
+                  <a id="book-report-view-more" class="btn btn-primary" href="#">View More in Circulation</a>
+                </div>
+              </div>
+            </div>
+          </div>
           <div
             id="toast-host"
             class="toast-container position-fixed bottom-0 end-0 p-3"

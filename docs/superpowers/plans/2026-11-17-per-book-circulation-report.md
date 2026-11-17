@@ -79,11 +79,13 @@ public function testLegacyBookReportReturnsSummaryAndHistoryForOneBook(): void
     self::assertCount(2, $report['history']);
     self::assertSame('Grace Hopper', $report['history'][0]['borrower']);
     self::assertSame('BK-1', $report['history'][0]['copy_barcode']);
-    self::assertSame('2026-08-20', $report['history'][0]['borrow_date']);
-    self::assertSame('2026-08-27', $report['history'][0]['due_date']);
-    self::assertSame('', $report['history'][0]['return_date']);
-    self::assertSame('Pending', $report['history'][0]['status']);
-    self::assertSame('0.00', $report['history'][0]['fine_amount']);
+    self::assertSame('2026-08-01', $report['history'][0]['borrow_date']);
+    self::assertSame('2026-08-08', $report['history'][0]['due_date']);
+    self::assertSame('2026-08-09', $report['history'][0]['return_date']);
+    self::assertSame('Returned', $report['history'][0]['status']);
+    self::assertSame('12.50', $report['history'][0]['fine_amount']);
+    self::assertSame('2026-08-20', $report['history'][1]['borrow_date']);
+    self::assertSame('Pending', $report['history'][1]['status']);
     self::assertSame($report['history'], $report['recent_activity']);
 }
 

@@ -444,8 +444,8 @@ final class PdoStaffRepository implements StaffRepositoryInterface
             return null;
         }
         $bookStatement->execute(['title_id' => $titleId]);
-        $book = $bookStatement->fetch(PDO::FETCH_ASSOC);
-        if (!is_array($book)) {
+        $book = $this->associativeRow($bookStatement->fetch(PDO::FETCH_ASSOC));
+        if ($book === null) {
             return null;
         }
 
@@ -461,10 +461,7 @@ final class PdoStaffRepository implements StaffRepositoryInterface
             return null;
         }
         $summaryStatement->execute(['title_id' => $titleId]);
-        $copySummary = $summaryStatement->fetch(PDO::FETCH_ASSOC);
-        if (!is_array($copySummary)) {
-            $copySummary = [];
-        }
+        $copySummary = $this->associativeRow($summaryStatement->fetch(PDO::FETCH_ASSOC)) ?? [];
 
         $historyStatement = $this->pdo->prepare(
             "SELECT u.firstname, u.lastname, c.barcode AS copy_barcode,
@@ -509,8 +506,8 @@ final class PdoStaffRepository implements StaffRepositoryInterface
             return null;
         }
         $bookStatement->execute(['title_id' => $titleId]);
-        $book = $bookStatement->fetch(PDO::FETCH_ASSOC);
-        if (!is_array($book)) {
+        $book = $this->associativeRow($bookStatement->fetch(PDO::FETCH_ASSOC));
+        if ($book === null) {
             return null;
         }
 
@@ -582,17 +579,17 @@ final class PdoStaffRepository implements StaffRepositoryInterface
 
         return [
             'book' => [
-                'title_id' => (int) ($book['title_id'] ?? 0),
+                'title_id' => $this->integer($book['title_id'] ?? null),
                 'title' => $this->string($book['title'] ?? null),
                 'author' => $this->string($book['author'] ?? null),
                 'category_name' => $this->string($book['category_name'] ?? null),
                 'cover' => $this->string($book['cover_file'] ?? null),
             ],
             'summary' => [
-                'total_copies' => (int) ($copySummary['total_copies'] ?? 0),
-                'available_copies' => (int) ($copySummary['available_copies'] ?? 0),
-                'reserved_copies' => (int) ($copySummary['reserved_copies'] ?? 0),
-                'borrowed_copies' => (int) ($copySummary['borrowed_copies'] ?? 0),
+                'total_copies' => $this->integer($copySummary['total_copies'] ?? null),
+                'available_copies' => $this->integer($copySummary['available_copies'] ?? null),
+                'reserved_copies' => $this->integer($copySummary['reserved_copies'] ?? null),
+                'borrowed_copies' => $this->integer($copySummary['borrowed_copies'] ?? null),
                 'active_loans' => $activeLoans,
                 'returned_loans' => $returnedLoans,
                 'overdue_loans' => $overdueLoans,
@@ -1407,6 +1404,29 @@ final class PdoStaffRepository implements StaffRepositoryInterface
     private function string(mixed $value): string
     {
         return is_string($value) ? $value : '';
+    }
+
+    /** @return array<string, mixed>|null */
+    private function associativeRow(mixed $row): ?array
+    {
+        if (!is_array($row)) {
+            return null;
+        }
+
+        $normalized = [];
+        foreach ($row as $key => $value) {
+            if (!is_string($key)) {
+                return null;
+            }
+            $normalized[$key] = $value;
+        }
+
+        return $normalized;
+    }
+
+    private function integer(mixed $value): int
+    {
+        return is_numeric($value) ? (int) $value : 0;
     }
 
     private function number(mixed $value): float

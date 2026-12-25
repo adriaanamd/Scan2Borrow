@@ -68,4 +68,37 @@ describe('StudentDashboardComponent', () => {
     await fixture.componentInstance.submitReturn();
     expect(dashboardMock.returnBook).toHaveBeenCalledWith('TXN-55');
   });
+
+  it('maps live backend dashboard payload shape (user.name, stats.active/overdue/fines, current_loans)', async () => {
+    dashboardMock.load.mockResolvedValueOnce({
+      ok: true,
+      data: {
+        user: {
+          name: 'Claire Isabella Abad',
+          barcode: '230418',
+          role: 'Student',
+          course: 'Bachelor of Science in Information Technology',
+          year_level: '3',
+          photo: '',
+        },
+        stats: { active: 3, overdue: 1, fines: 15, on_time_rate: 85 },
+        current_loans: [{ id: 99, title: 'Database Systems', due_date: '2026-12-29', status: 'Borrowed' }],
+      },
+    });
+
+    const fixture = TestBed.createComponent(StudentDashboardComponent);
+    await fixture.componentInstance.load();
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+
+    expect(el.querySelector('#borrower-name')?.textContent?.trim()).toBe('Claire Isabella Abad');
+    expect(el.querySelector('.user-name')?.textContent?.trim()).toBe('Claire Isabella Abad');
+    expect(el.querySelector('#borrower-avatar')?.textContent?.trim()).toBe('CI');
+    expect(el.querySelector('#active-count')?.textContent?.trim()).toBe('3');
+    expect(el.querySelector('#overdue-count')?.textContent?.trim()).toBe('1');
+    expect(el.querySelector('#fine-total')?.textContent?.trim()).toBe('\u20B115.00');
+    expect(el.querySelector('#on-time-rate')?.textContent?.trim()).toBe('85%');
+    expect(el.textContent).toContain('Database Systems');
+    expect(el.querySelector('a.hero-secondary-btn')?.textContent).toContain('Browse Catalog');
+  });
 });

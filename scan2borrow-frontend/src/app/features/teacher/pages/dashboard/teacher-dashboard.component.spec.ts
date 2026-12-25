@@ -50,4 +50,39 @@ describe('TeacherDashboardComponent', () => {
     await fixture.componentInstance.submitReturn();
     expect(dashMock.returnBook).toHaveBeenCalledWith('TXN-T1');
   });
+
+  it('maps live backend teacher dashboard payload shape (user.name, stats.active/overdue/fines, current_loans)', async () => {
+    const dashMock = {
+      load: vi.fn().mockResolvedValue({
+        ok: true,
+        data: {
+          user: { name: 'Prof. Ada Lovelace', department: 'CABAIT', position: 'College Dean', barcode: 'TCH-02' },
+          stats: { active: 2, overdue: 1, fines: 20, on_time_rate: 75 },
+          current_loans: [{ id: 31, title: 'Compiler Design', due_date: '2026-12-30', status: 'Borrowed' }],
+        },
+      }),
+      borrowBulk: vi.fn(),
+      returnBook: vi.fn(),
+    };
+    await TestBed.configureTestingModule({
+      imports: [TeacherDashboardComponent],
+      providers: [
+        provideRouter([]),
+        { provide: TeacherDashboardService, useValue: dashMock },
+        { provide: ApiClient, useValue: { get: vi.fn().mockResolvedValue({ ok: true, data: {} }), post: vi.fn() } },
+        { provide: SessionService, useValue: { identity: () => ({ role: 'teacher', name: 'Prof. Ada Lovelace' }) } },
+        { provide: ReservationService, useValue: { list: vi.fn().mockResolvedValue({ ok: true, data: { holds: [] } }) } },
+        { provide: RenewalService, useValue: { request: vi.fn().mockResolvedValue({ ok: true }) } },
+      ],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(TeacherDashboardComponent);
+    await fixture.componentInstance.load();
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+
+    expect(el.textContent).toContain('Prof. Ada Lovelace');
+    expect(el.textContent).toContain('Compiler Design');
+    expect(el.textContent).toContain('\u20B120.00');
+  });
 });

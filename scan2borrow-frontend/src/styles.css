@@ -1,1 +1,23 @@
-/* You can add global styles to this file, and also import other style files */
+@import './styles/style.css';
+@import './styles/borrower-dashboards.css';
+@import './styles/borrower-activity.css';
+@import './styles/student-activity.css';
+@import './styles/student-history.css';
+@import './styles/student-library-surfaces.css';
+@import './styles/student-search.css';
+@import './styles/student-settings.css';
+@import './styles/teacher-history.css';
+@import './styles/teacher-library-surfaces.css';
+@import './styles/teacher-search.css';
+@import './styles/teacher-settings.css';
+@import './styles/reservations.css';
+@import './styles/admin-overview.css';
+@import './styles/aide-dashboard.css';
+@import './styles/api-docs.css';
+@import './styles/barcodes.css';
+@import './styles/borrowers.css';
+@import './styles/circulation.css';
+@import './styles/copy-history.css';
+@import './styles/guest-requests.css';
+@import './styles/staff-management.css';
+@import './styles/staff-reports.css';

@@ -1,0 +1,48 @@
+export const ICON_PATHS: Record<string, string> = {
+  dashboard: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
+  books: '<path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v16H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 5.5v16M8 7h7M8 11h7"/>',
+  users: '<path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="7" r="3"/><path d="M17 11a3 3 0 1 0 0-6M16 15h1.5a3.5 3.5 0 0 1 3.5 3.5V20"/>',
+  warning: '<path d="m12 4 8 15H4z"/><path d="M12 9v4M12 16.5h.01"/>',
+  report: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h4M9 12h6M9 16h6"/>',
+  request: '<path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  staff: '<path d="M12 3 20 6v5c0 5-3.4 8.8-8 10-4.6-1.2-8-5-8-10V6z"/><circle cx="12" cy="10" r="2"/><path d="M8.5 16a3.5 3.5 0 0 1 7 0"/>',
+  logout: '<path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9"/>',
+  settings: '<path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19 13 .1-1-.1-1 2-1.5-2-3.5-2.3.9a8 8 0 0 0-1.7-1L14.7 3h-4l-.3 2.9a8 8 0 0 0-1.7 1L6.4 6 4.4 9.5l2 1.5-.1 1 .1 1-2 1.5L6.4 18l2.3-.9a8 8 0 0 0 1.7 1l.3 2.9h4l.3-2.9a8 8 0 0 0 1.7-1l2.3.9 2-3.5z"/>',
+  search: '<circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.5 4.5"/>',
+  history: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2M3.5 8.5V4m0 0h4.5"/>',
+  pass: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M13 10h5M13 14h4"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  filter: '<path d="M4 6h16M7 12h10M10 18h4"/>',
+  download: '<path d="M12 4v11M8 11l4 4 4-4M5 20h14"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  borrow: '<path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v16H7.5A2.5 2.5 0 0 0 5 21.5zM5 5.5v16M9 8h6"/>',
+  return: '<path d="M19 7v5H7M11 17l-4-5 4-5M7 12h12"/>',
+  login: '<path d="M14 5h5v14h-5M10 8l4 4-4 4M14 12H4"/>',
+  trash: '<path d="M5 7h14M10 11v6M14 11v6M8 7l1-3h6l1 3M7 7l1 14h8l1-14"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2M14 9l2 2"/>',
+};
+
+export function iconForHref(href: string): string {
+  if (href.includes('logout')) return 'logout';
+  if (href.includes('settings') || href.includes('profile')) return 'settings';
+  if (href.includes('books') || href.includes('borrowed')) return 'books';
+  if (href.includes('search') || href.includes('browse')) return 'search';
+  if (href.includes('history')) return 'history';
+  if (href.includes('pass')) return 'pass';
+  if (href.includes('students') || href.includes('borrower')) return 'users';
+  if (href.includes('overdue')) return 'warning';
+  if (href.includes('reports')) return 'report';
+  if (href.includes('guest-requests')) return 'request';
+  if (href.includes('admin/staff')) return 'staff';
+  return 'dashboard';
+}
+
+export function iconForLabel(label: string): string {
+  const lower = label.toLowerCase();
+  if (lower.includes('borrower') || lower.includes('student')) return 'users';
+  if (lower.includes('overdue')) return 'warning';
+  if (lower.includes('available')) return 'check';
+  if (lower.includes('returned')) return 'return';
+  if (lower.includes('fine') || lower.includes('fee')) return 'key';
+  return 'books';
+}

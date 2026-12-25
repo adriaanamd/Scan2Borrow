@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Application\Services\GuestPortalService;
-use App\Infrastructure\Persistence\GuestPortalRepositoryInterface;
+use App\Modules\Guests\Application\Services\GuestPortalService;
+use App\Modules\Guests\Domain\Ports\GuestPortalRepositoryInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 

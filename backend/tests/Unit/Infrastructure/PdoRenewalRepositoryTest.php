@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Infrastructure;
 
-use App\Domain\Renewal\RenewalStatus;
-use App\Infrastructure\Persistence\PdoRenewalRepository;
+use App\Modules\Renewals\Domain\RenewalStatus;
+use App\Modules\Renewals\Infrastructure\Persistence\PdoRenewalRepository;
 use DateTimeImmutable;
 use PDO;
 use PHPUnit\Framework\TestCase;

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Infrastructure;
 
-use App\Infrastructure\Persistence\PdoRecommendationRepository;
+use App\Modules\Recommendations\Infrastructure\Persistence\PdoRecommendationRepository;
 use PDO;
 use PHPUnit\Framework\TestCase;
 

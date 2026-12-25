@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Profile;
 
-use App\Domain\Profile\ProfileFieldPolicy;
+use App\Modules\Profiles\Domain\ProfileFieldPolicy;
 use PHPUnit\Framework\TestCase;
 
 final class ProfileFieldPolicyTest extends TestCase

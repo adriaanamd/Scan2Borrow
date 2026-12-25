@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Registration;
 
-use App\Application\DTO\RegistrationRequest;
-use App\Application\Validators\RegistrationValidator;
+use App\Modules\Registration\Application\DTO\RegistrationRequest;
+use App\Modules\Registration\Application\Validators\RegistrationValidator;
 use PHPUnit\Framework\TestCase;
 
 final class RegistrationValidatorTest extends TestCase

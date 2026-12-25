@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Http\Routing\PageRouteTable;
-use App\Domain\Auth\StaffAccessProfile;
+use App\Shared\Presentation\Routing\PageRouteTable;
+use App\Modules\Identity\Domain\StaffAccessProfile;
 use PHPUnit\Framework\TestCase;
 
 final class PageRouteTableTest extends TestCase

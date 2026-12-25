@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Renewal;
 
-use App\Infrastructure\Persistence\RenewalRepositoryInterface;
+use App\Modules\Renewals\Domain\Ports\RenewalRepositoryInterface;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;

@@ -4,20 +4,20 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Application\Services\BorrowingService;
-use App\Application\Services\ClockInterface;
-use App\Application\Services\CsrfService;
-use App\Application\Services\ReturnResult;
-use App\Application\Services\ReturnService;
-use App\Application\Services\SessionService;
-use App\Domain\Auth\Role;
-use App\Domain\Borrowing\BorrowingPolicy;
-use App\Infrastructure\Persistence\BorrowerPortalRepositoryInterface;
-use App\Infrastructure\Persistence\BorrowingRepositoryInterface;
-use App\Infrastructure\Persistence\ReturnRepositoryInterface;
-use App\Infrastructure\Session\SessionStoreInterface;
-use App\Http\Controllers\BorrowerController;
-use App\Http\Requests\ServerRequest;
+use App\Modules\Circulation\Application\Services\BorrowingService;
+use App\Shared\Application\Ports\ClockInterface;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Circulation\Application\Services\ReturnResult;
+use App\Modules\Circulation\Application\Services\ReturnService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Circulation\Domain\BorrowingPolicy;
+use App\Modules\Circulation\Domain\Ports\BorrowerPortalRepositoryInterface;
+use App\Modules\Circulation\Domain\Ports\BorrowingRepositoryInterface;
+use App\Modules\Circulation\Domain\Ports\ReturnRepositoryInterface;
+use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
+use App\Modules\Circulation\Presentation\Controllers\BorrowerController;
+use App\Shared\Presentation\Requests\ServerRequest;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 
@@ -66,7 +66,7 @@ final class BulkBorrowingSessionStore implements SessionStoreInterface
     public function get(string $key): mixed
     {
         return match ($key) {
-            'scan2borrow.identity' => new \App\Domain\Auth\SessionIdentity(7, Role::STUDENT, 'bulk-test'),
+            'scan2borrow.identity' => new \App\Modules\Identity\Domain\SessionIdentity(7, Role::STUDENT, 'bulk-test'),
             'scan2borrow.csrf' => str_repeat('a', 64),
             default => null,
         };
@@ -88,13 +88,13 @@ final class BulkBorrowingControllerRepository implements BorrowingRepositoryInte
     public function findBook(string $barcode): ?array { return null; }
     public function activeApprovedCount(int $userId): int { return 0; }
     public function createLoan(int $userId, int $bookId, string $transactionCode, DateTimeImmutable $dueDate, string $status, string $approvalStatus): int { return 0; }
-    public function createBulkTransaction(\App\Application\DTO\BulkBorrowRequest $request, DateTimeImmutable $dueDate, string $transactionCode, string $status, string $approvalStatus): array
+    public function createBulkTransaction(\App\Modules\Circulation\Application\DTO\BulkBorrowRequest $request, DateTimeImmutable $dueDate, string $transactionCode, string $status, string $approvalStatus): array
     {
         return ['transaction_code' => $transactionCode, 'copy_count' => 3, 'title_count' => 2, 'titles' => []];
     }
     public function activeByTransaction(int $userId, string $transactionCode): array { return []; }
     public function findBookByBarcode(string $barcode): ?array { return null; }
-    public function activeByBook(int $userId, int $bookId): ?\App\Domain\Borrowing\LoanRecord { return null; }
+    public function activeByBook(int $userId, int $bookId): ?\App\Modules\Circulation\Domain\LoanRecord { return null; }
     public function requestReturn(int $loanId): bool { return true; }
     public function titleIdForBook(int $bookId): ?int { return null; }
 }

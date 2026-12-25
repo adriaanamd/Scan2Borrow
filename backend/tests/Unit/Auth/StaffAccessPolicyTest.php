@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Auth;
 
-use App\Domain\Auth\Role;
-use App\Domain\Auth\SessionIdentity;
-use App\Domain\Auth\StaffAccessPolicy;
-use App\Domain\Auth\StaffAccessProfile;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Identity\Domain\SessionIdentity;
+use App\Modules\Identity\Domain\StaffAccessPolicy;
+use App\Modules\Identity\Domain\StaffAccessProfile;
 use PHPUnit\Framework\TestCase;
 
 final class StaffAccessPolicyTest extends TestCase

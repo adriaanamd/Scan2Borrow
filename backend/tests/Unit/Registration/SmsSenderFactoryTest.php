@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Registration;
 
-use App\Application\Services\NullSmsSender;
-use App\Application\Services\SmsSenderFactory;
-use App\Application\Services\TextBeeSmsSender;
+use App\Modules\Registration\Application\Services\NullSmsSender;
+use App\Modules\Registration\Application\Services\SmsSenderFactory;
+use App\Modules\Registration\Application\Services\TextBeeSmsSender;
 use PHPUnit\Framework\TestCase;
 
 final class SmsSenderFactoryTest extends TestCase

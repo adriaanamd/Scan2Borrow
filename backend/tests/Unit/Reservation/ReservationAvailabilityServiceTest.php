@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Reservation;
 
-use App\Application\Services\ReservationAvailabilityService;
-use App\Domain\Reservation\HoldRecord;
-use App\Infrastructure\Persistence\CirculationNotificationRepositoryInterface;
-use App\Infrastructure\Persistence\HoldRepositoryInterface;
+use App\Modules\Reservations\Application\Services\ReservationAvailabilityService;
+use App\Modules\Reservations\Domain\HoldRecord;
+use App\Modules\Notifications\Domain\Ports\CirculationNotificationRepositoryInterface;
+use App\Modules\Reservations\Domain\Ports\HoldRepositoryInterface;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 

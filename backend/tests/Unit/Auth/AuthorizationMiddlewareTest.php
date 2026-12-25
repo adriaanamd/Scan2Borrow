@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Auth;
 
-use App\Domain\Auth\AuthorizationPolicy;
-use App\Domain\Auth\Principal;
-use App\Domain\Auth\Role;
-use App\Http\Middleware\AuthorizationMiddleware;
-use App\Http\RequestContext;
-use App\Http\Requests\ServerRequest;
+use App\Modules\Identity\Domain\AuthorizationPolicy;
+use App\Modules\Identity\Domain\Principal;
+use App\Modules\Identity\Domain\Role;
+use App\Shared\Presentation\Middleware\AuthorizationMiddleware;
+use App\Shared\Presentation\RequestContext;
+use App\Shared\Presentation\Requests\ServerRequest;
 use PHPUnit\Framework\TestCase;
 
 final class AuthorizationMiddlewareTest extends TestCase

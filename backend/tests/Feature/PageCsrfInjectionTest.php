@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Application\Services\CsrfService;
-use App\Http\Controllers\PageController;
-use App\Http\Requests\ServerRequest;
-use App\Http\Routing\PageRoute;
-use App\Infrastructure\Session\SessionStoreInterface;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Shared\Presentation\Controllers\PageController;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Shared\Presentation\Routing\PageRoute;
+use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 

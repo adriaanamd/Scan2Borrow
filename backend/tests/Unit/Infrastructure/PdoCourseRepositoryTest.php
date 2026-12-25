@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Infrastructure;
 
-use App\Domain\Course\Course;
-use App\Infrastructure\Persistence\PdoCourseRepository;
+use App\Modules\Courses\Domain\Course;
+use App\Modules\Courses\Infrastructure\Persistence\PdoCourseRepository;
 use PDO;
 use PHPUnit\Framework\TestCase;
 

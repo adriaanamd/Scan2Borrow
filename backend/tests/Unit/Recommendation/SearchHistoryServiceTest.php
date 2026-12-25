@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Recommendation;
 
-use App\Application\Services\SearchHistoryService;
-use App\Infrastructure\Persistence\SearchHistoryRepositoryInterface;
+use App\Modules\Recommendations\Application\Services\SearchHistoryService;
+use App\Modules\Recommendations\Domain\Ports\SearchHistoryRepositoryInterface;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Infrastructure;
 
-use App\Infrastructure\Persistence\PdoProfileChangeRequestRepository;
+use App\Modules\Profiles\Infrastructure\Persistence\PdoProfileChangeRequestRepository;
 use PDO;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Reservation;
 
-use App\Application\DTO\HoldActionRequest;
-use App\Application\DTO\JoinHoldRequest;
+use App\Modules\Reservations\Application\DTO\HoldActionRequest;
+use App\Modules\Reservations\Application\DTO\JoinHoldRequest;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 

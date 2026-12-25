@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Course;
 
-use App\Application\DTO\CreateCourseRequest;
-use App\Application\Services\CourseService;
-use App\Domain\Course\Course;
-use App\Infrastructure\Persistence\CourseRepositoryInterface;
+use App\Modules\Courses\Application\DTO\CreateCourseRequest;
+use App\Modules\Courses\Application\Services\CourseService;
+use App\Modules\Courses\Domain\Course;
+use App\Modules\Courses\Domain\Ports\CourseRepositoryInterface;
 use InvalidArgumentException;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;

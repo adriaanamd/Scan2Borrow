@@ -4,23 +4,23 @@ declare(strict_types=1);
 
 namespace Tests\Unit\StaffCirculation;
 
-use App\Application\Services\ClockInterface;
-use App\Application\Services\CsrfService;
-use App\Application\Services\ReturnApprovalService;
-use App\Application\Services\SessionService;
-use App\Application\StaffCirculation\StaffCirculationBorrowRequest;
-use App\Application\StaffCirculation\StaffCirculationRepositoryInterface;
-use App\Application\StaffCirculation\StaffCirculationReturnRequest;
-use App\Application\StaffCirculation\StaffCirculationService;
-use App\Domain\Auth\Principal;
-use App\Domain\Auth\Role;
-use App\Domain\Auth\SessionIdentity;
-use App\Domain\Borrowing\BorrowingPolicy;
-use App\Http\Controllers\StaffController;
-use App\Http\Requests\ServerRequest;
-use App\Infrastructure\Persistence\ReturnApprovalRepositoryInterface;
-use App\Infrastructure\Persistence\StaffRepositoryInterface;
-use App\Infrastructure\Session\SessionStoreInterface;
+use App\Shared\Application\Ports\ClockInterface;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Circulation\Application\Services\ReturnApprovalService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Circulation\Application\StaffCirculationBorrowRequest;
+use App\Modules\Circulation\Application\StaffCirculationRepositoryInterface;
+use App\Modules\Circulation\Application\StaffCirculationReturnRequest;
+use App\Modules\Circulation\Application\StaffCirculationService;
+use App\Modules\Identity\Domain\Principal;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Identity\Domain\SessionIdentity;
+use App\Modules\Circulation\Domain\BorrowingPolicy;
+use App\Modules\Staff\Presentation\Controllers\StaffController;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Modules\Circulation\Domain\Ports\ReturnApprovalRepositoryInterface;
+use App\Modules\Staff\Domain\Ports\StaffRepositoryInterface;
+use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
 use DateTimeImmutable;
 use PDO;
 use PHPUnit\Framework\TestCase;
@@ -140,7 +140,7 @@ final class StaffCirculationControllerTest extends TestCase
     {
         $store = new StaffCirculationControllerStore(self::CSRF, new Principal(7, Role::STUDENT));
         $controller = $this->controller($store, new StaffCirculationControllerRepository());
-        $routes = (new \App\Http\Routing\StaffRouteTable())->routes($controller);
+        $routes = (new \App\Modules\Staff\Presentation\Routing\StaffRouteTable())->routes($controller);
 
         foreach ([
             ['GET', '/api/staff/book-report'],
@@ -149,7 +149,7 @@ final class StaffCirculationControllerTest extends TestCase
             ['POST', '/api/staff/circulation/return'],
         ] as [$method, $path]) {
             $request = $this->request($method, $path);
-            $matched = array_filter($routes, static fn (\App\Http\Routing\Route $route): bool => $route->matches($request));
+            $matched = array_filter($routes, static fn (\App\Shared\Presentation\Routing\Route $route): bool => $route->matches($request));
             self::assertCount(1, $matched, $method . ' ' . $path);
         }
     }

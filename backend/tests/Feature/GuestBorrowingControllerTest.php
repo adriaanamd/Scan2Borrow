@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Application\DTO\GuestBorrowRequest;
-use App\Application\Services\CsrfService;
-use App\Application\Services\GuestBorrowingService;
-use App\Application\Services\GuestPortalService;
-use App\Domain\Guest\VisitorAccount;
-use App\Http\Controllers\GuestBorrowingController;
-use App\Http\Requests\ServerRequest;
-use App\Infrastructure\Persistence\GuestBorrowingRepositoryInterface;
-use App\Infrastructure\Persistence\GuestPortalRepositoryInterface;
-use App\Infrastructure\Persistence\VisitorNotificationRepositoryInterface;
-use App\Infrastructure\Session\SessionStoreInterface;
+use App\Modules\Guests\Application\DTO\GuestBorrowRequest;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Guests\Application\Services\GuestBorrowingService;
+use App\Modules\Guests\Application\Services\GuestPortalService;
+use App\Modules\Guests\Domain\VisitorAccount;
+use App\Modules\Guests\Presentation\Controllers\GuestBorrowingController;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Modules\Guests\Domain\Ports\GuestBorrowingRepositoryInterface;
+use App\Modules\Guests\Domain\Ports\GuestPortalRepositoryInterface;
+use App\Modules\Guests\Domain\Ports\VisitorNotificationRepositoryInterface;
+use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -88,7 +88,7 @@ final class GuestBorrowingControllerTest extends TestCase
     {
         $store = $this->sessionStore;
         $csrf = new CsrfService($store);
-        $identity = new class($visitor) implements \App\Infrastructure\Session\GuestIdentityProviderInterface {
+        $identity = new class($visitor) implements \App\Modules\Guests\Domain\Ports\GuestIdentityProviderInterface {
             public function __construct(private readonly ?VisitorAccount $visitor) {}
             public function current(): ?VisitorAccount { return $this->visitor; }
         };

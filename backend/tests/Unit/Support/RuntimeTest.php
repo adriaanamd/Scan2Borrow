@@ -6,7 +6,7 @@ namespace Tests\Unit\Support;
 
 use App\Bootstrap\Application;
 use App\Bootstrap\ApplicationFactory;
-use App\Support\Runtime;
+use App\Shared\Support\Runtime;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 

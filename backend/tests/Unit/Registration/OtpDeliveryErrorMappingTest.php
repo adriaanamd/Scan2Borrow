@@ -4,24 +4,24 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Registration;
 
-use App\Application\DTO\RegistrationRequest;
-use App\Application\Services\CsrfService;
-use App\Application\Services\EmailSenderInterface;
-use App\Application\Services\OtpService;
-use App\Application\Services\PhotoStorageInterface;
-use App\Application\Services\RegistrationCompletionService;
-use App\Application\Services\RegistrationService;
-use App\Application\Services\SmsSenderInterface;
-use App\Application\Services\ClockInterface;
-use App\Application\Validators\RegistrationValidator;
-use App\Domain\Registration\OtpRecord;
-use App\Http\Controllers\RegistrationController;
-use App\Http\Requests\ServerRequest;
-use App\Infrastructure\Persistence\OtpRepositoryInterface;
-use App\Infrastructure\Persistence\CourseRepositoryInterface;
-use App\Infrastructure\Persistence\RegistrationAccountRepositoryInterface;
-use App\Domain\Course\Course;
-use App\Infrastructure\Session\SessionStoreInterface;
+use App\Modules\Registration\Application\DTO\RegistrationRequest;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Registration\Application\Ports\EmailSenderInterface;
+use App\Modules\Registration\Application\Services\OtpService;
+use App\Modules\Profiles\Application\Ports\PhotoStorageInterface;
+use App\Modules\Registration\Application\Services\RegistrationCompletionService;
+use App\Modules\Registration\Application\Services\RegistrationService;
+use App\Modules\Registration\Application\Ports\SmsSenderInterface;
+use App\Shared\Application\Ports\ClockInterface;
+use App\Modules\Registration\Application\Validators\RegistrationValidator;
+use App\Modules\Registration\Domain\OtpRecord;
+use App\Modules\Registration\Presentation\Controllers\RegistrationController;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Modules\Registration\Domain\Ports\OtpRepositoryInterface;
+use App\Modules\Courses\Domain\Ports\CourseRepositoryInterface;
+use App\Modules\Registration\Domain\Ports\RegistrationAccountRepositoryInterface;
+use App\Modules\Courses\Domain\Course;
+use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 
@@ -78,7 +78,7 @@ final class OtpDeliveryErrorMappingTest extends TestCase
             new RegistrationService(new RegistrationValidator(), new ErrorMappingAccountRepository(), $otp, new ErrorMappingCourseRepository()),
             new RegistrationCompletionService($otp, new ErrorMappingAccountRepository(), new ErrorMappingPhotoStorage()),
             $otp,
-            new \App\Application\Services\SessionService($store),
+            new \App\Modules\Identity\Application\Services\SessionService($store),
             new CsrfService($store),
         );
 
@@ -104,7 +104,7 @@ final class OtpDeliveryErrorMappingTest extends TestCase
             new RegistrationService(new RegistrationValidator(), $accounts, $otp, new ErrorMappingCourseRepository()),
             new RegistrationCompletionService($otp, $accounts, new ErrorMappingPhotoStorage()),
             $otp,
-            new \App\Application\Services\SessionService($store),
+            new \App\Modules\Identity\Application\Services\SessionService($store),
             new CsrfService($store),
         );
     }

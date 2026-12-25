@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Tests\Unit\StaffCirculation;
 
-use App\Application\DTO\BorrowerContactNotification;
-use App\Application\Services\ClockInterface;
-use App\Application\Services\BorrowerContactNotificationInterface;
-use App\Application\StaffCirculation\StaffCirculationBorrowRequest;
-use App\Application\StaffCirculation\StaffCirculationRepositoryInterface;
-use App\Application\StaffCirculation\StaffCirculationReturnRequest;
-use App\Application\StaffCirculation\StaffCirculationService;
+use App\Modules\Notifications\Application\DTO\BorrowerContactNotification;
+use App\Shared\Application\Ports\ClockInterface;
+use App\Modules\Notifications\Application\Ports\BorrowerContactNotificationInterface;
+use App\Modules\Circulation\Application\StaffCirculationBorrowRequest;
+use App\Modules\Circulation\Application\StaffCirculationRepositoryInterface;
+use App\Modules\Circulation\Application\StaffCirculationReturnRequest;
+use App\Modules\Circulation\Application\StaffCirculationService;
 use DateTimeImmutable;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
@@ -181,7 +181,7 @@ final class StaffCirculationServiceTest extends TestCase
     {
         return new StaffCirculationService(
             $repository,
-            new \App\Domain\Borrowing\BorrowingPolicy(3, 7, 30, false),
+            new \App\Modules\Circulation\Domain\BorrowingPolicy(3, 7, 30, false),
             new StaffCirculationFixedClock(),
             20.0,
             $notifications,

@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Registration;
 
-use App\Application\DTO\RegistrationRequest;
-use App\Application\Services\RegistrationService;
-use App\Application\Services\RegistrationOtpInterface;
-use App\Application\Validators\RegistrationValidator;
-use App\Domain\Course\Course;
-use App\Infrastructure\Persistence\CourseRepositoryInterface;
-use App\Infrastructure\Persistence\RegistrationUserRepositoryInterface;
+use App\Modules\Registration\Application\DTO\RegistrationRequest;
+use App\Modules\Registration\Application\Services\RegistrationService;
+use App\Modules\Registration\Application\Ports\RegistrationOtpInterface;
+use App\Modules\Registration\Application\Validators\RegistrationValidator;
+use App\Modules\Courses\Domain\Course;
+use App\Modules\Courses\Domain\Ports\CourseRepositoryInterface;
+use App\Modules\Registration\Domain\Ports\RegistrationUserRepositoryInterface;
 use PHPUnit\Framework\TestCase;
 
 final class RegistrationServiceTest extends TestCase

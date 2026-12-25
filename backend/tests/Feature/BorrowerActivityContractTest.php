@@ -4,22 +4,22 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Application\DTO\BulkBorrowRequest;
-use App\Application\Services\ClockInterface;
-use App\Application\Services\BorrowingService;
-use App\Application\Services\CsrfService;
-use App\Application\Services\ReturnService;
-use App\Application\Services\SessionService;
-use App\Domain\Auth\Role;
-use App\Domain\Auth\SessionIdentity;
-use App\Http\Controllers\BorrowerController;
-use App\Http\Requests\ServerRequest;
-use App\Infrastructure\Persistence\BorrowerPortalRepositoryInterface;
-use App\Domain\Borrowing\BorrowingPolicy;
-use App\Domain\Borrowing\LoanRecord;
-use App\Infrastructure\Persistence\BorrowingRepositoryInterface;
-use App\Infrastructure\Persistence\ReturnRepositoryInterface;
-use App\Infrastructure\Session\SessionStoreInterface;
+use App\Modules\Circulation\Application\DTO\BulkBorrowRequest;
+use App\Shared\Application\Ports\ClockInterface;
+use App\Modules\Circulation\Application\Services\BorrowingService;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Circulation\Application\Services\ReturnService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Identity\Domain\SessionIdentity;
+use App\Modules\Circulation\Presentation\Controllers\BorrowerController;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Modules\Circulation\Domain\Ports\BorrowerPortalRepositoryInterface;
+use App\Modules\Circulation\Domain\BorrowingPolicy;
+use App\Modules\Circulation\Domain\LoanRecord;
+use App\Modules\Circulation\Domain\Ports\BorrowingRepositoryInterface;
+use App\Modules\Circulation\Domain\Ports\ReturnRepositoryInterface;
+use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 

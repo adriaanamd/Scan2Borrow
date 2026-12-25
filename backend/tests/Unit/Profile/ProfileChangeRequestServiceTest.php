@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Profile;
 
-use App\Application\Services\PhotoStorageInterface;
-use App\Application\Services\ProfileChangeRequestService;
-use App\Application\Validators\ProfileChangeRequestValidator;
-use App\Infrastructure\Persistence\ProfileChangeNotificationInterface;
-use App\Infrastructure\Persistence\ProfileChangeRequestRepositoryInterface;
+use App\Modules\Profiles\Application\Ports\PhotoStorageInterface;
+use App\Modules\Profiles\Application\Services\ProfileChangeRequestService;
+use App\Modules\Profiles\Application\Validators\ProfileChangeRequestValidator;
+use App\Modules\Profiles\Domain\Ports\ProfileChangeNotificationInterface;
+use App\Modules\Profiles\Domain\Ports\ProfileChangeRequestRepositoryInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;

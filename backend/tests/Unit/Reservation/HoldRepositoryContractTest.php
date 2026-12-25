@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Reservation;
 
-use App\Infrastructure\Persistence\HoldRepositoryInterface;
+use App\Modules\Reservations\Domain\Ports\HoldRepositoryInterface;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;

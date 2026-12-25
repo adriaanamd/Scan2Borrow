@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Profile;
 
-use App\Application\Services\LocalPhotoStorage;
+use App\Modules\Profiles\Application\Services\LocalPhotoStorage;
 use PHPUnit\Framework\TestCase;
 
 final class LocalPhotoStorageTest extends TestCase

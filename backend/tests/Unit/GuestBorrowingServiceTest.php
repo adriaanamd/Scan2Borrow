@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Tests\Unit;
 
-use App\Application\DTO\GuestBorrowRequest;
-use App\Application\DTO\GuestReturnVerificationRequest;
-use App\Application\DTO\BorrowerContactNotification;
-use App\Application\Services\BorrowerContactNotificationInterface;
-use App\Application\Services\GuestBorrowingService;
-use App\Domain\Guest\GuestBorrowingStatus;
-use App\Domain\Guest\VisitorAccount;
-use App\Infrastructure\Persistence\GuestBorrowingRepositoryInterface;
-use App\Infrastructure\Persistence\VisitorNotificationRepositoryInterface;
+use App\Modules\Guests\Application\DTO\GuestBorrowRequest;
+use App\Modules\Circulation\Application\DTO\GuestReturnVerificationRequest;
+use App\Modules\Notifications\Application\DTO\BorrowerContactNotification;
+use App\Modules\Notifications\Application\Ports\BorrowerContactNotificationInterface;
+use App\Modules\Guests\Application\Services\GuestBorrowingService;
+use App\Modules\Guests\Domain\GuestBorrowingStatus;
+use App\Modules\Guests\Domain\VisitorAccount;
+use App\Modules\Guests\Domain\Ports\GuestBorrowingRepositoryInterface;
+use App\Modules\Guests\Domain\Ports\VisitorNotificationRepositoryInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 

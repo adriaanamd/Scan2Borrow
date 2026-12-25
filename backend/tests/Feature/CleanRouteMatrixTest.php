@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Http\Routing\PageRouteTable;
+use App\Shared\Presentation\Routing\PageRouteTable;
 use PHPUnit\Framework\TestCase;
 
 final class CleanRouteMatrixTest extends TestCase

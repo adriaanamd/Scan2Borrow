@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Application\Services\CourseService;
-use App\Application\Services\CsrfService;
-use App\Domain\Auth\Principal;
-use App\Domain\Auth\Role;
-use App\Domain\Course\Course;
-use App\Http\Controllers\CourseController;
-use App\Http\Requests\ServerRequest;
-use App\Infrastructure\Persistence\CourseRepositoryInterface;
-use App\Infrastructure\Session\SessionStoreInterface;
-use App\Application\Services\SessionService;
+use App\Modules\Courses\Application\Services\CourseService;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Identity\Domain\Principal;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Courses\Domain\Course;
+use App\Modules\Courses\Presentation\Controllers\CourseController;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Modules\Courses\Domain\Ports\CourseRepositoryInterface;
+use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
+use App\Modules\Identity\Application\Services\SessionService;
 use PHPUnit\Framework\TestCase;
 
 final class CourseControllerTest extends TestCase

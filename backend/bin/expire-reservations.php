@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-use App\Application\Services\HoldExpiryService;
-use App\Application\Services\ReservationAvailabilityService;
-use App\Application\Services\SystemClock;
-use App\Infrastructure\Database\DatabaseConfig;
-use App\Infrastructure\Database\PdoConnectionFactory;
-use App\Infrastructure\Persistence\PdoCirculationNotificationRepository;
-use App\Infrastructure\Persistence\PdoHoldRepository;
-use App\Infrastructure\Persistence\PdoReservationCopyRepository;
+use App\Modules\Reservations\Application\Services\HoldExpiryService;
+use App\Modules\Reservations\Application\Services\ReservationAvailabilityService;
+use App\Shared\Application\Services\SystemClock;
+use App\Shared\Infrastructure\Database\DatabaseConfig;
+use App\Shared\Infrastructure\Database\PdoConnectionFactory;
+use App\Modules\Notifications\Infrastructure\Persistence\PdoCirculationNotificationRepository;
+use App\Modules\Reservations\Infrastructure\Persistence\PdoHoldRepository;
+use App\Modules\Reservations\Infrastructure\Persistence\PdoReservationCopyRepository;
 
 require dirname(__DIR__) . DIRECTORY_SEPARATOR . 'vendor' . DIRECTORY_SEPARATOR . 'autoload.php';
 

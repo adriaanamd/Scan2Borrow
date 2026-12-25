@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Infrastructure;
 
-use App\Infrastructure\Persistence\PdoContactNotificationDeliveryRepository;
+use App\Modules\Notifications\Infrastructure\Persistence\PdoContactNotificationDeliveryRepository;
 use DateTimeImmutable;
 use PDO;
 use PHPUnit\Framework\TestCase;

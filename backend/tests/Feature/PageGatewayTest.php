@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Http\Controllers\PageController;
-use App\Http\Requests\ServerRequest;
-use App\Http\Routing\PageAccessAuthorizerInterface;
-use App\Http\Routing\PageRoute;
+use App\Shared\Presentation\Controllers\PageController;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Shared\Presentation\Routing\PageAccessAuthorizerInterface;
+use App\Shared\Presentation\Routing\PageRoute;
 use PHPUnit\Framework\TestCase;
 
 final class PageGatewayTest extends TestCase

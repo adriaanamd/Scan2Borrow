@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Renewal;
 
-use App\Application\DTO\RenewalDecisionRequest;
-use App\Application\Services\ClockInterface;
-use App\Application\Services\RenewalApprovalService;
-use App\Domain\Renewal\RenewalRecord;
-use App\Infrastructure\Persistence\CirculationNotificationRepositoryInterface;
-use App\Infrastructure\Persistence\RenewalRepositoryInterface;
+use App\Modules\Renewals\Application\DTO\RenewalDecisionRequest;
+use App\Shared\Application\Ports\ClockInterface;
+use App\Modules\Renewals\Application\Services\RenewalApprovalService;
+use App\Modules\Renewals\Domain\RenewalRecord;
+use App\Modules\Notifications\Domain\Ports\CirculationNotificationRepositoryInterface;
+use App\Modules\Renewals\Domain\Ports\RenewalRepositoryInterface;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 

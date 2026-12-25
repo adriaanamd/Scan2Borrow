@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Reservation;
 
-use App\Application\DTO\HoldActionRequest;
-use App\Application\DTO\JoinHoldRequest;
-use App\Application\Services\ReservationService;
-use App\Domain\Reservation\HoldRecord;
-use App\Domain\Reservation\HoldStatus;
-use App\Infrastructure\Persistence\HoldRepositoryInterface;
+use App\Modules\Reservations\Application\DTO\HoldActionRequest;
+use App\Modules\Reservations\Application\DTO\JoinHoldRequest;
+use App\Modules\Reservations\Application\Services\ReservationService;
+use App\Modules\Reservations\Domain\HoldRecord;
+use App\Modules\Reservations\Domain\HoldStatus;
+use App\Modules\Reservations\Domain\Ports\HoldRepositoryInterface;
 use PHPUnit\Framework\TestCase;
 
 final class ReservationServiceTest extends TestCase

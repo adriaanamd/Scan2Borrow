@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Mail;
 
-use App\Application\Services\BorrowerNotificationService;
-use App\Application\Services\EmailSenderInterface;
-use App\Application\Services\OtpDeliveryException;
-use App\Application\Services\SmsSenderInterface;
-use App\Infrastructure\Persistence\StaffRepositoryInterface;
+use App\Modules\Notifications\Application\Services\BorrowerNotificationService;
+use App\Modules\Registration\Application\Ports\EmailSenderInterface;
+use App\Modules\Registration\Application\Services\OtpDeliveryException;
+use App\Modules\Registration\Application\Ports\SmsSenderInterface;
+use App\Modules\Staff\Domain\Ports\StaffRepositoryInterface;
 use PHPUnit\Framework\TestCase;
 
 final class BorrowerNotificationServiceTest extends TestCase

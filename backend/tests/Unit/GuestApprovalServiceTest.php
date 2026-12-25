@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Tests\Unit;
 
-use App\Application\DTO\BorrowerContactNotification;
-use App\Application\Services\GuestApprovalService;
-use App\Application\Services\BorrowerContactNotificationInterface;
-use App\Infrastructure\Persistence\GuestApprovalRepositoryInterface;
-use App\Infrastructure\Persistence\VisitorNotificationRepositoryInterface;
+use App\Modules\Notifications\Application\DTO\BorrowerContactNotification;
+use App\Modules\Guests\Application\Services\GuestApprovalService;
+use App\Modules\Notifications\Application\Ports\BorrowerContactNotificationInterface;
+use App\Modules\Guests\Domain\Ports\GuestApprovalRepositoryInterface;
+use App\Modules\Guests\Domain\Ports\VisitorNotificationRepositoryInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 

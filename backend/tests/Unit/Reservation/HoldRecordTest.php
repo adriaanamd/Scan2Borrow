@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Reservation;
 
-use App\Domain\Reservation\HoldRecord;
-use App\Domain\Reservation\HoldStatus;
+use App\Modules\Reservations\Domain\HoldRecord;
+use App\Modules\Reservations\Domain\HoldStatus;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 

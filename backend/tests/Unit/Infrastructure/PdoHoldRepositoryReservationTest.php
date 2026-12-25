@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Infrastructure;
 
-use App\Domain\Reservation\HoldStatus;
-use App\Infrastructure\Persistence\PdoHoldRepository;
+use App\Modules\Reservations\Domain\HoldStatus;
+use App\Modules\Reservations\Infrastructure\Persistence\PdoHoldRepository;
 use DateTimeImmutable;
 use PDO;
 use PHPUnit\Framework\TestCase;

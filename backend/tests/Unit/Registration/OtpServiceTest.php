@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Registration;
 
-use App\Application\Services\ClockInterface;
-use App\Application\Services\EmailSenderInterface;
-use App\Application\Services\OtpService;
-use App\Application\Services\OtpDeliveryException;
-use App\Application\Services\SmsSenderInterface;
-use App\Domain\Registration\OtpRecord;
-use App\Infrastructure\Persistence\OtpRepositoryInterface;
+use App\Shared\Application\Ports\ClockInterface;
+use App\Modules\Registration\Application\Ports\EmailSenderInterface;
+use App\Modules\Registration\Application\Services\OtpService;
+use App\Modules\Registration\Application\Services\OtpDeliveryException;
+use App\Modules\Registration\Application\Ports\SmsSenderInterface;
+use App\Modules\Registration\Domain\OtpRecord;
+use App\Modules\Registration\Domain\Ports\OtpRepositoryInterface;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 

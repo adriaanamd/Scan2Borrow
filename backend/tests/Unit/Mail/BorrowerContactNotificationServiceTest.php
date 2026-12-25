@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Mail;
 
-use App\Application\DTO\BorrowerContactNotification;
-use App\Application\Services\BorrowerContactNotificationInterface;
-use App\Application\Services\BorrowerContactNotificationService;
-use App\Application\Services\EmailSenderInterface;
-use App\Application\Services\SmsSenderInterface;
-use App\Infrastructure\Persistence\ContactNotificationDeliveryRepositoryInterface;
+use App\Modules\Notifications\Application\DTO\BorrowerContactNotification;
+use App\Modules\Notifications\Application\Ports\BorrowerContactNotificationInterface;
+use App\Modules\Notifications\Application\Services\BorrowerContactNotificationService;
+use App\Modules\Registration\Application\Ports\EmailSenderInterface;
+use App\Modules\Registration\Application\Ports\SmsSenderInterface;
+use App\Modules\Notifications\Domain\Ports\ContactNotificationDeliveryRepositoryInterface;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Infrastructure;
 
-use App\Application\DTO\BulkBorrowItem;
-use App\Application\DTO\BulkBorrowRequest;
-use App\Domain\Auth\Role;
-use App\Infrastructure\Persistence\PdoBorrowingRepository;
-use App\Infrastructure\Persistence\PdoReturnApprovalRepository;
+use App\Modules\Circulation\Application\DTO\BulkBorrowItem;
+use App\Modules\Circulation\Application\DTO\BulkBorrowRequest;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Circulation\Infrastructure\Persistence\PdoBorrowingRepository;
+use App\Modules\Circulation\Infrastructure\Persistence\PdoReturnApprovalRepository;
 use DateTimeImmutable;
 use PDO;
 use PHPUnit\Framework\TestCase;

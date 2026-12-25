@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Book;
 
-use App\Application\Services\BookQueryService;
-use App\Domain\Book\BookSearchCriteria;
-use App\Domain\Book\BookStatus;
-use App\Infrastructure\Persistence\BookRepositoryInterface;
+use App\Modules\Catalog\Application\Services\BookQueryService;
+use App\Modules\Catalog\Domain\BookSearchCriteria;
+use App\Modules\Catalog\Domain\BookStatus;
+use App\Modules\Catalog\Domain\Ports\BookRepositoryInterface;
 use PHPUnit\Framework\TestCase;
 
 final class BookQueryServiceTest extends TestCase
@@ -54,11 +54,11 @@ final class FakeBookRepository implements BookRepositoryInterface
 {
     public ?BookSearchCriteria $criteria = null;
 
-    public function search(BookSearchCriteria $criteria): \App\Domain\Book\BookSearchResult
+    public function search(BookSearchCriteria $criteria): \App\Modules\Catalog\Domain\BookSearchResult
     {
         $this->criteria = $criteria;
 
-        return new \App\Domain\Book\BookSearchResult([], 0);
+        return new \App\Modules\Catalog\Domain\BookSearchResult([], 0);
     }
 
     public function lookupCopyByBarcode(string $barcode): ?array

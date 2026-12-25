@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Infrastructure;
 
-use App\Application\DTO\BookMutationRequest;
-use App\Domain\Book\BookSearchCriteria;
-use App\Infrastructure\Persistence\PdoBookRepository;
+use App\Modules\Catalog\Application\DTO\BookMutationRequest;
+use App\Modules\Catalog\Domain\BookSearchCriteria;
+use App\Modules\Catalog\Infrastructure\Persistence\PdoBookRepository;
 use PDO;
 use PHPUnit\Framework\TestCase;
 
@@ -236,7 +236,7 @@ final class PdoBookRepositoryTest extends TestCase
         $copies = $repository->copies(1);
 
         self::assertCount(2, $copies);
-        $repository->updateCopy(new \App\Application\DTO\BookCopyMutationRequest(12, 'COPY-2-UPDATED', 'ACC-2', status: 'Available'));
+        $repository->updateCopy(new \App\Modules\Catalog\Application\DTO\BookCopyMutationRequest(12, 'COPY-2-UPDATED', 'ACC-2', status: 'Available'));
 
         self::assertSame('COPY-2-UPDATED', $this->pdo->query('SELECT barcode FROM book_copies WHERE id = 12')->fetchColumn());
         self::assertSame('COPY-1', $this->pdo->query('SELECT barcode FROM book_copies WHERE id = 11')->fetchColumn());
@@ -253,7 +253,7 @@ final class PdoBookRepositoryTest extends TestCase
         $this->expectExceptionMessage('Another copy already uses this barcode.');
 
         (new PdoBookRepository($this->pdo))->updateCopy(
-            new \App\Application\DTO\BookCopyMutationRequest(12, 'COPY-1'),
+            new \App\Modules\Catalog\Application\DTO\BookCopyMutationRequest(12, 'COPY-1'),
         );
     }
 
@@ -268,7 +268,7 @@ final class PdoBookRepositoryTest extends TestCase
         $this->expectExceptionMessage('Copy status is managed by the borrowing workflow.');
 
         (new PdoBookRepository($this->pdo))->updateCopy(
-            new \App\Application\DTO\BookCopyMutationRequest(11, 'COPY-1', status: 'Borrowed'),
+            new \App\Modules\Catalog\Application\DTO\BookCopyMutationRequest(11, 'COPY-1', status: 'Borrowed'),
         );
     }
 

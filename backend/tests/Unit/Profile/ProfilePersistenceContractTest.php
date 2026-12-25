@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Profile;
 
-use App\Infrastructure\Persistence\ProfileChangeNotificationInterface;
-use App\Infrastructure\Persistence\ProfileChangeRequestRepositoryInterface;
+use App\Modules\Profiles\Domain\Ports\ProfileChangeNotificationInterface;
+use App\Modules\Profiles\Domain\Ports\ProfileChangeRequestRepositoryInterface;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 

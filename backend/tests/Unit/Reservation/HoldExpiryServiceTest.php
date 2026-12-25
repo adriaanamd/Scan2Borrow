@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Reservation;
 
-use App\Application\Services\ClockInterface;
-use App\Application\Services\HoldExpiryService;
-use App\Application\Services\ReservationAvailabilityInterface;
-use App\Domain\Reservation\HoldRecord;
-use App\Infrastructure\Persistence\HoldRepositoryInterface;
-use App\Infrastructure\Persistence\ReservationCopyRepositoryInterface;
+use App\Shared\Application\Ports\ClockInterface;
+use App\Modules\Reservations\Application\Services\HoldExpiryService;
+use App\Modules\Reservations\Application\Ports\ReservationAvailabilityInterface;
+use App\Modules\Reservations\Domain\HoldRecord;
+use App\Modules\Reservations\Domain\Ports\HoldRepositoryInterface;
+use App\Modules\Reservations\Domain\Ports\ReservationCopyRepositoryInterface;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 

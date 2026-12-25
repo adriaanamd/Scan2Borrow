@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Guest;
 
-use App\Application\DTO\GuestProfileUpdateRequest;
-use App\Application\Services\GuestProfileService;
-use App\Application\Services\RegistrationOtpInterface;
-use App\Domain\Guest\VisitorProfile;
-use App\Infrastructure\Persistence\VisitorProfileRepositoryInterface;
+use App\Modules\Guests\Application\DTO\GuestProfileUpdateRequest;
+use App\Modules\Guests\Application\Services\GuestProfileService;
+use App\Modules\Registration\Application\Ports\RegistrationOtpInterface;
+use App\Modules\Guests\Domain\VisitorProfile;
+use App\Modules\Guests\Domain\Ports\VisitorProfileRepositoryInterface;
 use PHPUnit\Framework\TestCase;
 
 final class GuestProfileServiceTest extends TestCase

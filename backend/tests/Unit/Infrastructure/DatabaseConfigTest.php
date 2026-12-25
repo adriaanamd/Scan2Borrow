@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Infrastructure;
 
-use App\Infrastructure\Database\DatabaseConfig;
+use App\Shared\Infrastructure\Database\DatabaseConfig;
 use PHPUnit\Framework\TestCase;
 
 final class DatabaseConfigTest extends TestCase

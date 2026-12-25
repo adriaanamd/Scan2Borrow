@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Infrastructure;
 
-use App\Infrastructure\Persistence\PdoBarcodePrintRepository;
+use App\Modules\Catalog\Infrastructure\Persistence\PdoBarcodePrintRepository;
 use PDO;
 use PHPUnit\Framework\TestCase;
 

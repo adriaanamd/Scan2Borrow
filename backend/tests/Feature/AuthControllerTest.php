@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Application\Services\CsrfService;
-use App\Application\DTO\AuthenticationResult;
-use App\Application\Services\AuthenticationServiceInterface;
-use App\Application\Services\SessionService;
-use App\Domain\Auth\Principal;
-use App\Domain\Auth\Role;
-use App\Domain\Auth\StaffAccessProfile;
-use App\Http\Controllers\AuthController;
-use App\Http\Requests\ServerRequest;
-use App\Http\Responses\ResponseInterface;
-use App\Infrastructure\Session\SessionStoreInterface;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Identity\Application\DTO\AuthenticationResult;
+use App\Modules\Identity\Application\Services\AuthenticationServiceInterface;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\Principal;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Identity\Domain\StaffAccessProfile;
+use App\Modules\Identity\Presentation\Controllers\AuthController;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Shared\Presentation\Responses\ResponseInterface;
+use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
 use PHPUnit\Framework\TestCase;
 
 final class AuthControllerTest extends TestCase

@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Auth;
 
-use App\Application\Services\CsrfService;
-use App\Application\Services\SessionService;
-use App\Domain\Auth\AuthorizationPolicy;
-use App\Domain\Auth\Principal;
-use App\Domain\Auth\Role;
-use App\Domain\Auth\SessionIdentity;
-use App\Domain\Auth\StaffAccessProfile;
-use App\Infrastructure\Session\SessionStoreInterface;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\AuthorizationPolicy;
+use App\Modules\Identity\Domain\Principal;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Identity\Domain\SessionIdentity;
+use App\Modules\Identity\Domain\StaffAccessProfile;
+use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 

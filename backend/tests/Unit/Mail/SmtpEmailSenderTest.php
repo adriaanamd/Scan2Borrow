@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Mail;
 
-use App\Application\Services\SmtpEmailSender;
+use App\Modules\Registration\Application\Services\SmtpEmailSender;
 use Closure;
 use PHPUnit\Framework\TestCase;
 

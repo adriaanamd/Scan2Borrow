@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Renewal;
 
-use App\Domain\Renewal\RenewalRecord;
+use App\Modules\Renewals\Domain\RenewalRecord;
 use PHPUnit\Framework\TestCase;
 
 final class RenewalRecordTest extends TestCase

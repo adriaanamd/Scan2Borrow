@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Application\DTO\CopyHistoryResult;
-use App\Application\Services\CopyHistoryService;
-use App\Domain\Auth\Role;
-use App\Domain\Auth\SessionIdentity;
-use App\Http\Controllers\CopyHistoryController;
-use App\Http\Requests\ServerRequest;
-use App\Infrastructure\Persistence\AuditEventRepositoryInterface;
-use App\Infrastructure\Session\SessionStoreInterface;
-use App\Application\Services\SessionService;
+use App\Modules\Audit\Application\DTO\CopyHistoryResult;
+use App\Modules\Audit\Application\Services\CopyHistoryService;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Identity\Domain\SessionIdentity;
+use App\Modules\Audit\Presentation\Controllers\CopyHistoryController;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Modules\Audit\Domain\Ports\AuditEventRepositoryInterface;
+use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
+use App\Modules\Identity\Application\Services\SessionService;
 use PHPUnit\Framework\TestCase;
 
 final class CopyHistoryControllerTest extends TestCase
@@ -57,7 +57,7 @@ final class CopyHistoryControllerTest extends TestCase
                 public function remove(string $key): void {}
             }),
             new CopyHistoryService(new class implements AuditEventRepositoryInterface {
-                public function record(\App\Domain\Audit\AuditEvent $event): void {}
+                public function record(\App\Modules\Audit\Domain\AuditEvent $event): void {}
                 public function findCopyHistory(string $barcode): ?CopyHistoryResult
                 {
                     return new CopyHistoryResult(

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Domain\Book\BookSearchCriteria;
-use App\Infrastructure\Database\DatabaseConfig;
-use App\Infrastructure\Database\PdoConnectionFactory;
-use App\Infrastructure\Persistence\PdoBookRepository;
+use App\Modules\Catalog\Domain\BookSearchCriteria;
+use App\Shared\Infrastructure\Database\DatabaseConfig;
+use App\Shared\Infrastructure\Database\PdoConnectionFactory;
+use App\Modules\Catalog\Infrastructure\Persistence\PdoBookRepository;
 use PDOException;
 use PHPUnit\Framework\TestCase;
 

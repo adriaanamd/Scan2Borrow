@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Profile;
 
-use App\Domain\Profile\ProfileChangeRequest;
-use App\Domain\Profile\ProfileChangeRequestStatus;
+use App\Modules\Profiles\Domain\ProfileChangeRequest;
+use App\Modules\Profiles\Domain\ProfileChangeRequestStatus;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 

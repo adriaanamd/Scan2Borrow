@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Book;
 
-use App\Application\DTO\BookMutationRequest;
-use App\Application\Validators\BookMutationValidator;
-use App\Domain\Book\BookStatus;
+use App\Modules\Catalog\Application\DTO\BookMutationRequest;
+use App\Modules\Catalog\Application\Validators\BookMutationValidator;
+use App\Modules\Catalog\Domain\BookStatus;
 use PHPUnit\Framework\TestCase;
 
 final class BookMutationValidatorTest extends TestCase

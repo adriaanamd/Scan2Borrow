@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Application\Services\BookQueryService;
-use App\Domain\Auth\Role;
-use App\Domain\Book\BookSearchResult;
-use App\Http\Controllers\BookController;
-use App\Http\Requests\ServerRequest;
-use App\Infrastructure\Persistence\BookRepositoryInterface;
-use App\Infrastructure\Session\SessionStoreInterface;
-use App\Application\Services\SessionService;
+use App\Modules\Catalog\Application\Services\BookQueryService;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Catalog\Domain\BookSearchResult;
+use App\Modules\Catalog\Presentation\Controllers\BookController;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Modules\Catalog\Domain\Ports\BookRepositoryInterface;
+use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
+use App\Modules\Identity\Application\Services\SessionService;
 use PHPUnit\Framework\TestCase;
 
 final class BookControllerTest extends TestCase
@@ -28,12 +28,12 @@ final class BookControllerTest extends TestCase
             public function start(): void {}
             public function regenerate(): void {}
             public function id(): string { return 'test'; }
-            public function get(string $key): mixed { return $key === 'scan2borrow.identity' ? new \App\Domain\Auth\SessionIdentity(7, Role::STUDENT, 'test') : null; }
+            public function get(string $key): mixed { return $key === 'scan2borrow.identity' ? new \App\Modules\Identity\Domain\SessionIdentity(7, Role::STUDENT, 'test') : null; }
             public function set(string $key, mixed $value): void {}
             public function remove(string $key): void {}
         };
         $repository = new class implements BookRepositoryInterface {
-            public function search(\App\Domain\Book\BookSearchCriteria $criteria): BookSearchResult
+            public function search(\App\Modules\Catalog\Domain\BookSearchCriteria $criteria): BookSearchResult
             {
                 return new BookSearchResult([['id' => 1, 'title' => 'Clean Code', 'status' => 'Available']], 1);
             }
@@ -60,12 +60,12 @@ final class BookControllerTest extends TestCase
             public function start(): void {}
             public function regenerate(): void {}
             public function id(): string { return 'test'; }
-            public function get(string $key): mixed { return $key === 'scan2borrow.identity' ? new \App\Domain\Auth\SessionIdentity(7, Role::STUDENT, 'test') : null; }
+            public function get(string $key): mixed { return $key === 'scan2borrow.identity' ? new \App\Modules\Identity\Domain\SessionIdentity(7, Role::STUDENT, 'test') : null; }
             public function set(string $key, mixed $value): void {}
             public function remove(string $key): void {}
         };
         $repository = new class implements BookRepositoryInterface {
-            public function search(\App\Domain\Book\BookSearchCriteria $criteria): BookSearchResult
+            public function search(\App\Modules\Catalog\Domain\BookSearchCriteria $criteria): BookSearchResult
             {
                 return new BookSearchResult([], 0);
             }

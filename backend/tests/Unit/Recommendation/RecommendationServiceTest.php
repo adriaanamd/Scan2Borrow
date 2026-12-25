@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Recommendation;
 
-use App\Application\DTO\SearchProfile;
-use App\Application\Services\RecommendationService;
-use App\Infrastructure\Persistence\RecommendationRepositoryInterface;
-use App\Infrastructure\Persistence\SearchHistoryRepositoryInterface;
+use App\Modules\Recommendations\Application\DTO\SearchProfile;
+use App\Modules\Recommendations\Application\Services\RecommendationService;
+use App\Modules\Recommendations\Domain\Ports\RecommendationRepositoryInterface;
+use App\Modules\Recommendations\Domain\Ports\SearchHistoryRepositoryInterface;
 use PHPUnit\Framework\TestCase;
 
 final class RecommendationServiceTest extends TestCase

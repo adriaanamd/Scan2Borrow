@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Application\Services\CsrfService;
-use App\Application\Services\PhotoStorageInterface;
-use App\Application\Services\ProfileChangeRequestService;
-use App\Application\Validators\ProfileChangeRequestValidator;
-use App\Domain\Auth\Principal;
-use App\Domain\Auth\Role;
-use App\Http\Controllers\ProfileChangeRequestController;
-use App\Http\Requests\ServerRequest;
-use App\Infrastructure\Persistence\ProfileChangeNotificationInterface;
-use App\Infrastructure\Persistence\ProfileChangeRequestRepositoryInterface;
-use App\Infrastructure\Session\SessionStoreInterface;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Profiles\Application\Ports\PhotoStorageInterface;
+use App\Modules\Profiles\Application\Services\ProfileChangeRequestService;
+use App\Modules\Profiles\Application\Validators\ProfileChangeRequestValidator;
+use App\Modules\Identity\Domain\Principal;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Profiles\Presentation\Controllers\ProfileChangeRequestController;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Modules\Profiles\Domain\Ports\ProfileChangeNotificationInterface;
+use App\Modules\Profiles\Domain\Ports\ProfileChangeRequestRepositoryInterface;
+use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
 use PHPUnit\Framework\TestCase;
 
 final class ProfileChangeRequestControllerTest extends TestCase
@@ -30,7 +30,7 @@ final class ProfileChangeRequestControllerTest extends TestCase
     public function testStudentCanReadOnlyTheirStudentSettingsEndpoint(): void
     {
         $store = new ProfileControllerSessionStore(self::CSRF);
-        (new \App\Application\Services\SessionService($store))->login(new Principal(7, Role::STUDENT));
+        (new \App\Modules\Identity\Application\Services\SessionService($store))->login(new Principal(7, Role::STUDENT));
         $repository = new ProfileControllerRepository();
         $controller = $this->controller($store, $repository);
 
@@ -44,7 +44,7 @@ final class ProfileChangeRequestControllerTest extends TestCase
     public function testBorrowerSubmitRequiresCsrfAndCanCreateRequest(): void
     {
         $store = new ProfileControllerSessionStore(self::CSRF);
-        (new \App\Application\Services\SessionService($store))->login(new Principal(7, Role::STUDENT));
+        (new \App\Modules\Identity\Application\Services\SessionService($store))->login(new Principal(7, Role::STUDENT));
         $repository = new ProfileControllerRepository();
         $controller = $this->controller($store, $repository);
 
@@ -64,7 +64,7 @@ final class ProfileChangeRequestControllerTest extends TestCase
             new ProfileControllerPhotoStorage(),
         );
 
-        return new ProfileChangeRequestController(new \App\Application\Services\SessionService($store), new CsrfService($store), $service);
+        return new ProfileChangeRequestController(new \App\Modules\Identity\Application\Services\SessionService($store), new CsrfService($store), $service);
     }
 
     /** @param array<string, mixed> $body */

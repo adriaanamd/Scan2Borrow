@@ -4,23 +4,23 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Application\DTO\RenewalResult;
-use App\Application\Services\CsrfService;
-use App\Application\Services\RenewalApprovalService;
-use App\Application\Services\RenewalEligibilityInterface;
-use App\Application\Services\RenewalEligibilityResult;
-use App\Application\Services\RenewalService;
-use App\Application\Services\SessionService;
-use App\Domain\Auth\Principal;
-use App\Domain\Auth\Role;
-use App\Domain\Renewal\RenewalLoanSnapshot;
-use App\Domain\Renewal\RenewalRecord;
-use App\Http\Controllers\RenewalController;
-use App\Http\Controllers\StaffRenewalController;
-use App\Http\Requests\ServerRequest;
-use App\Infrastructure\Persistence\CirculationNotificationRepositoryInterface;
-use App\Infrastructure\Persistence\RenewalRepositoryInterface;
-use App\Infrastructure\Session\SessionStoreInterface;
+use App\Modules\Renewals\Application\DTO\RenewalResult;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Renewals\Application\Services\RenewalApprovalService;
+use App\Modules\Renewals\Application\Ports\RenewalEligibilityInterface;
+use App\Modules\Renewals\Application\Services\RenewalEligibilityResult;
+use App\Modules\Renewals\Application\Services\RenewalService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\Principal;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Renewals\Domain\RenewalLoanSnapshot;
+use App\Modules\Renewals\Domain\RenewalRecord;
+use App\Modules\Renewals\Presentation\Controllers\RenewalController;
+use App\Modules\Renewals\Presentation\Controllers\StaffRenewalController;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Modules\Notifications\Domain\Ports\CirculationNotificationRepositoryInterface;
+use App\Modules\Renewals\Domain\Ports\RenewalRepositoryInterface;
+use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 
@@ -65,7 +65,7 @@ final class RenewalControllerTest extends TestCase
         $repository = new RenewalControllerRepository($record);
         $notifications = $this->createMock(CirculationNotificationRepositoryInterface::class);
         $notifications->expects(self::once())->method('notifyBorrower');
-        $approval = new RenewalApprovalService($repository, $notifications, new class implements \App\Application\Services\ClockInterface { public function now(): DateTimeImmutable { return new DateTimeImmutable('2026-08-30 12:00:00'); } });
+        $approval = new RenewalApprovalService($repository, $notifications, new class implements \App\Shared\Application\Ports\ClockInterface { public function now(): DateTimeImmutable { return new DateTimeImmutable('2026-08-30 12:00:00'); } });
         $controller = new StaffRenewalController(new SessionService($store), new CsrfService($store), $repository, $approval);
 
         $list = $controller->index($this->request('GET', '/api/staff/renewals'));

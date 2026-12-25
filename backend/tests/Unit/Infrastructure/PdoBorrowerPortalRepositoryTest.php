@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Infrastructure;
 
-use App\Infrastructure\Persistence\PdoBorrowerPortalRepository;
+use App\Modules\Circulation\Infrastructure\Persistence\PdoBorrowerPortalRepository;
 use PDO;
 use PHPUnit\Framework\TestCase;
 

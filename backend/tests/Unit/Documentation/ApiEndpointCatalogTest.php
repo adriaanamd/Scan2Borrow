@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Documentation;
 
-use App\Http\Documentation\ApiEndpointCatalog;
+use App\Shared\Presentation\Documentation\ApiEndpointCatalog;
 use PHPUnit\Framework\TestCase;
 
 final class ApiEndpointCatalogTest extends TestCase

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Recommendation;
 
-use App\Application\DTO\SearchProfile;
+use App\Modules\Recommendations\Application\DTO\SearchProfile;
 use PHPUnit\Framework\TestCase;
 
 final class SearchProfileTest extends TestCase

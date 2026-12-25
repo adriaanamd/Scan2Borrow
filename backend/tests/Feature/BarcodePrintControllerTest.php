@@ -4,22 +4,22 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Application\DTO\BarcodePrintBatch;
-use App\Application\Services\BarcodePrintService;
-use App\Application\Services\CsrfService;
-use App\Application\Services\SessionService;
-use App\Domain\Auth\Role;
-use App\Http\Controllers\BarcodePrintController;
-use App\Http\Requests\ServerRequest;
-use App\Infrastructure\Persistence\BarcodePrintRepositoryInterface;
-use App\Infrastructure\Session\SessionStoreInterface;
+use App\Modules\Catalog\Application\DTO\BarcodePrintBatch;
+use App\Modules\Catalog\Application\Services\BarcodePrintService;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Catalog\Presentation\Controllers\BarcodePrintController;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Modules\Catalog\Domain\Ports\BarcodePrintRepositoryInterface;
+use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
 use PHPUnit\Framework\TestCase;
 
 final class BarcodePrintControllerTest extends TestCase
 {
     public function testCreateRequiresStaffAndCsrf(): void
     {
-        $store = new BarcodePrintControllerSessionStore(new \App\Domain\Auth\SessionIdentity(7, Role::STUDENT, 'student'));
+        $store = new BarcodePrintControllerSessionStore(new \App\Modules\Identity\Domain\SessionIdentity(7, Role::STUDENT, 'student'));
         $controller = $this->controller($store);
         $_SERVER['REQUEST_METHOD'] = 'POST';
         $_SERVER['REQUEST_URI'] = '/api/barcode-print-batches';
@@ -27,13 +27,13 @@ final class BarcodePrintControllerTest extends TestCase
 
         self::assertSame(401, $controller->create(ServerRequest::fromGlobals())->statusCode());
 
-        $store->identity = new \App\Domain\Auth\SessionIdentity(7, Role::LIBRARIAN, 'staff');
+        $store->identity = new \App\Modules\Identity\Domain\SessionIdentity(7, Role::LIBRARIAN, 'staff');
         self::assertSame(419, $controller->create(ServerRequest::fromGlobals())->statusCode());
     }
 
     public function testCreateReturnsCreatedBatchAndHistoryCanBeRead(): void
     {
-        $store = new BarcodePrintControllerSessionStore(new \App\Domain\Auth\SessionIdentity(7, Role::LIBRARIAN, 'staff'));
+        $store = new BarcodePrintControllerSessionStore(new \App\Modules\Identity\Domain\SessionIdentity(7, Role::LIBRARIAN, 'staff'));
         $controller = $this->controller($store);
         $csrf = (new CsrfService($store))->token();
         $_SERVER['REQUEST_METHOD'] = 'POST';
@@ -54,7 +54,7 @@ final class BarcodePrintControllerTest extends TestCase
 
     public function testBatchLookupRejectsMalformedTokenAndUnknownBatch(): void
     {
-        $store = new BarcodePrintControllerSessionStore(new \App\Domain\Auth\SessionIdentity(7, Role::ADMIN, 'staff'));
+        $store = new BarcodePrintControllerSessionStore(new \App\Modules\Identity\Domain\SessionIdentity(7, Role::ADMIN, 'staff'));
         $controller = $this->controller($store);
         $_SERVER['REQUEST_METHOD'] = 'GET';
         $_SERVER['REQUEST_URI'] = '/api/barcode-print-batches?batch_token=bad';
@@ -65,7 +65,7 @@ final class BarcodePrintControllerTest extends TestCase
 
     public function testCreateRejectsNonPositiveTitleId(): void
     {
-        $store = new BarcodePrintControllerSessionStore(new \App\Domain\Auth\SessionIdentity(7, Role::ADMIN, 'staff'));
+        $store = new BarcodePrintControllerSessionStore(new \App\Modules\Identity\Domain\SessionIdentity(7, Role::ADMIN, 'staff'));
         $controller = $this->controller($store);
         $csrf = (new CsrfService($store))->token();
         $_SERVER['REQUEST_METHOD'] = 'POST';
@@ -111,7 +111,7 @@ final class BarcodePrintControllerSessionStore implements SessionStoreInterface
     /** @var array<string, mixed> */
     private array $values = [];
 
-    public function __construct(public ?\App\Domain\Auth\SessionIdentity $identity) {}
+    public function __construct(public ?\App\Modules\Identity\Domain\SessionIdentity $identity) {}
     public function start(): void {}
     public function regenerate(): void {}
     public function id(): string { return 'barcode-print-test'; }

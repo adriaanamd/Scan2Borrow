@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Borrowing;
 
-use App\Application\DTO\BulkBorrowItem;
-use App\Application\DTO\BulkBorrowRequest;
-use App\Application\DTO\BorrowerContactNotification;
-use App\Application\Services\BorrowingService;
-use App\Application\Services\BorrowerContactNotificationInterface;
-use App\Application\Services\ClockInterface;
-use App\Domain\Auth\Role;
-use App\Domain\Borrowing\BorrowingPolicy;
-use App\Infrastructure\Persistence\BorrowingRepositoryInterface;
+use App\Modules\Circulation\Application\DTO\BulkBorrowItem;
+use App\Modules\Circulation\Application\DTO\BulkBorrowRequest;
+use App\Modules\Notifications\Application\DTO\BorrowerContactNotification;
+use App\Modules\Circulation\Application\Services\BorrowingService;
+use App\Modules\Notifications\Application\Ports\BorrowerContactNotificationInterface;
+use App\Shared\Application\Ports\ClockInterface;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Circulation\Domain\BorrowingPolicy;
+use App\Modules\Circulation\Domain\Ports\BorrowingRepositoryInterface;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 

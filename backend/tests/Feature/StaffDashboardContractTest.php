@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Application\Services\CsrfService;
-use App\Application\Services\SessionService;
-use App\Domain\Auth\Principal;
-use App\Domain\Auth\Role;
-use App\Http\Controllers\StaffController;
-use App\Http\Requests\ServerRequest;
-use App\Infrastructure\Persistence\StaffRepositoryInterface;
-use App\Infrastructure\Session\SessionStoreInterface;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\Principal;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Staff\Presentation\Controllers\StaffController;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Modules\Staff\Domain\Ports\StaffRepositoryInterface;
+use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
 use PHPUnit\Framework\TestCase;
 
 final class StaffDashboardContractTest extends TestCase

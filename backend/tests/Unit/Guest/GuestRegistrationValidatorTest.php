@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Guest;
 
-use App\Application\DTO\GuestRegistrationRequest;
-use App\Application\Services\ClockInterface;
-use App\Application\Validators\GuestRegistrationValidator;
+use App\Modules\Guests\Application\DTO\GuestRegistrationRequest;
+use App\Shared\Application\Ports\ClockInterface;
+use App\Modules\Guests\Application\Validators\GuestRegistrationValidator;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Infrastructure;
 
-use App\Domain\Audit\AuditEvent;
-use App\Domain\Audit\AuditEventType;
-use App\Application\DTO\CopyHistoryResult;
-use App\Infrastructure\Persistence\AuditEventRepositoryInterface;
-use App\Infrastructure\Persistence\PdoStaffCirculationRepository;
+use App\Modules\Audit\Domain\AuditEvent;
+use App\Modules\Audit\Domain\AuditEventType;
+use App\Modules\Audit\Application\DTO\CopyHistoryResult;
+use App\Modules\Audit\Domain\Ports\AuditEventRepositoryInterface;
+use App\Modules\Circulation\Infrastructure\Persistence\PdoStaffCirculationRepository;
 use DateTimeImmutable;
 use InvalidArgumentException;
 use PDO;

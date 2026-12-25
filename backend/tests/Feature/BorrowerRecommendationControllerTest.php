@@ -4,20 +4,20 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Application\DTO\RecommendationResult;
-use App\Application\Services\CsrfService;
-use App\Application\Services\RecommendationService;
-use App\Application\Services\SearchHistoryService;
-use App\Application\Services\SessionService;
-use App\Domain\Auth\Role;
-use App\Domain\Auth\SessionIdentity;
-use App\Http\Controllers\BorrowerRecommendationController;
-use App\Http\Requests\ServerRequest;
-use App\Http\Routing\RecommendationRouteTable;
-use App\Http\Routing\Router;
-use App\Infrastructure\Persistence\RecommendationRepositoryInterface;
-use App\Infrastructure\Persistence\SearchHistoryRepositoryInterface;
-use App\Infrastructure\Session\SessionStoreInterface;
+use App\Modules\Recommendations\Application\DTO\RecommendationResult;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Recommendations\Application\Services\RecommendationService;
+use App\Modules\Recommendations\Application\Services\SearchHistoryService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Identity\Domain\SessionIdentity;
+use App\Modules\Recommendations\Presentation\Controllers\BorrowerRecommendationController;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Modules\Recommendations\Presentation\Routing\RecommendationRouteTable;
+use App\Shared\Presentation\Routing\Router;
+use App\Modules\Recommendations\Domain\Ports\RecommendationRepositoryInterface;
+use App\Modules\Recommendations\Domain\Ports\SearchHistoryRepositoryInterface;
+use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
 use PHPUnit\Framework\TestCase;
 
 final class BorrowerRecommendationControllerTest extends TestCase
@@ -186,7 +186,7 @@ final class RecommendationCatalogRepository implements RecommendationRepositoryI
     public array $fallback = [];
     public ?int $lastUserId = null;
 
-    public function recommend(\App\Application\DTO\SearchProfile $profile, int $userId, int $limit): array
+    public function recommend(\App\Modules\Recommendations\Application\DTO\SearchProfile $profile, int $userId, int $limit): array
     {
         $this->lastUserId = $userId;
 

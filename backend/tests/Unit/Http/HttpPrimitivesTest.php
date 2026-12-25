@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Http;
 
-use App\Http\Requests\ServerRequest;
-use App\Http\Responses\JsonResponse;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Shared\Presentation\Responses\JsonResponse;
 use PHPUnit\Framework\TestCase;
 
 final class HttpPrimitivesTest extends TestCase

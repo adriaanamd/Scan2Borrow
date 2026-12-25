@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Audit;
 
-use App\Domain\Audit\AuditEvent;
-use App\Domain\Audit\AuditEventType;
-use App\Infrastructure\Persistence\PdoAuditEventRepository;
+use App\Modules\Audit\Domain\AuditEvent;
+use App\Modules\Audit\Domain\AuditEventType;
+use App\Modules\Audit\Infrastructure\Persistence\PdoAuditEventRepository;
 use DateTimeImmutable;
 use PDO;
 use PHPUnit\Framework\TestCase;

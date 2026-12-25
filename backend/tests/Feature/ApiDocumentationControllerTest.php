@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Application\Services\SessionService;
-use App\Domain\Auth\Principal;
-use App\Domain\Auth\Role;
-use App\Http\Controllers\ApiDocumentationController;
-use App\Http\Documentation\ApiEndpointCatalog;
-use App\Http\Requests\ServerRequest;
-use App\Infrastructure\Session\SessionStoreInterface;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\Principal;
+use App\Modules\Identity\Domain\Role;
+use App\Shared\Presentation\Controllers\ApiDocumentationController;
+use App\Shared\Presentation\Documentation\ApiEndpointCatalog;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
 use PHPUnit\Framework\TestCase;
 
 final class ApiDocumentationControllerTest extends TestCase

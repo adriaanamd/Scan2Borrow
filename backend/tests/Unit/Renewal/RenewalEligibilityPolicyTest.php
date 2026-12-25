@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Renewal;
 
-use App\Application\Services\RenewalEligibilityPolicy;
-use App\Domain\Renewal\RenewalLoanSnapshot;
-use App\Infrastructure\Persistence\RenewalEligibilityRepositoryInterface;
-use App\Infrastructure\Persistence\RenewalRepositoryInterface;
+use App\Modules\Renewals\Application\Services\RenewalEligibilityPolicy;
+use App\Modules\Renewals\Domain\RenewalLoanSnapshot;
+use App\Modules\Renewals\Domain\Ports\RenewalEligibilityRepositoryInterface;
+use App\Modules\Renewals\Domain\Ports\RenewalRepositoryInterface;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 

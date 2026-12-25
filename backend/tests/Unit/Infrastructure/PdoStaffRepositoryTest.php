@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Infrastructure;
 
-use App\Application\DTO\BorrowerContactNotification;
-use App\Application\Services\BorrowerContactNotificationInterface;
-use App\Infrastructure\Persistence\PdoStaffRepository;
-use App\Infrastructure\Persistence\PdoBorrowerPortalRepository;
-use App\Infrastructure\Persistence\PdoCirculationNotificationRepository;
+use App\Modules\Notifications\Application\DTO\BorrowerContactNotification;
+use App\Modules\Notifications\Application\Ports\BorrowerContactNotificationInterface;
+use App\Modules\Staff\Infrastructure\Persistence\PdoStaffRepository;
+use App\Modules\Circulation\Infrastructure\Persistence\PdoBorrowerPortalRepository;
+use App\Modules\Notifications\Infrastructure\Persistence\PdoCirculationNotificationRepository;
 use PDO;
 use PHPUnit\Framework\TestCase;
 

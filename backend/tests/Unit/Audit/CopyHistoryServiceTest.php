@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Audit;
 
-use App\Application\DTO\CopyHistoryResult;
-use App\Application\Services\CopyHistoryService;
-use App\Infrastructure\Persistence\AuditEventRepositoryInterface;
+use App\Modules\Audit\Application\DTO\CopyHistoryResult;
+use App\Modules\Audit\Application\Services\CopyHistoryService;
+use App\Modules\Audit\Domain\Ports\AuditEventRepositoryInterface;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 
@@ -15,7 +15,7 @@ final class CopyHistoryServiceTest extends TestCase
     public function testRejectsBlankAndOverlongBarcodes(): void
     {
         $service = new CopyHistoryService(new class implements AuditEventRepositoryInterface {
-            public function record(\App\Domain\Audit\AuditEvent $event): void {}
+            public function record(\App\Modules\Audit\Domain\AuditEvent $event): void {}
             public function findCopyHistory(string $barcode): ?CopyHistoryResult { return null; }
         });
 
@@ -27,7 +27,7 @@ final class CopyHistoryServiceTest extends TestCase
     {
         $repository = new class implements AuditEventRepositoryInterface {
             public string $barcode = '';
-            public function record(\App\Domain\Audit\AuditEvent $event): void {}
+            public function record(\App\Modules\Audit\Domain\AuditEvent $event): void {}
             public function findCopyHistory(string $barcode): ?CopyHistoryResult
             {
                 $this->barcode = $barcode;

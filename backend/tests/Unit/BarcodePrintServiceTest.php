@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Unit;
 
-use App\Application\DTO\BarcodePrintBatch;
-use App\Application\Services\BarcodePrintService;
-use App\Infrastructure\Persistence\BarcodePrintRepositoryInterface;
+use App\Modules\Catalog\Application\DTO\BarcodePrintBatch;
+use App\Modules\Catalog\Application\Services\BarcodePrintService;
+use App\Modules\Catalog\Domain\Ports\BarcodePrintRepositoryInterface;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 

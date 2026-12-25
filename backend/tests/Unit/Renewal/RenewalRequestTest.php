@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Renewal;
 
-use App\Application\DTO\RenewalDecisionRequest;
-use App\Application\DTO\RenewalRequest;
+use App\Modules\Renewals\Application\DTO\RenewalDecisionRequest;
+use App\Modules\Renewals\Application\DTO\RenewalRequest;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 

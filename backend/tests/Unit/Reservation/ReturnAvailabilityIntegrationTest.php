@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Reservation;
 
-use App\Application\Services\ReturnService;
-use App\Domain\Borrowing\LoanRecord;
-use App\Infrastructure\Persistence\ReturnRepositoryInterface;
+use App\Modules\Circulation\Application\Services\ReturnService;
+use App\Modules\Circulation\Domain\LoanRecord;
+use App\Modules\Circulation\Domain\Ports\ReturnRepositoryInterface;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 

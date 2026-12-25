@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Audit;
 
-use App\Domain\Audit\AuditEvent;
-use App\Domain\Audit\AuditEventType;
-use App\Domain\Book\BookStatus;
+use App\Modules\Audit\Domain\AuditEvent;
+use App\Modules\Audit\Domain\AuditEventType;
+use App\Modules\Catalog\Domain\BookStatus;
 use DateTimeImmutable;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;

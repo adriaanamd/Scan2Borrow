@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Borrowing;
 
-use App\Application\Services\ClockInterface;
-use App\Application\Services\ReservationAvailabilityInterface;
-use App\Application\Services\ReturnApprovalService;
-use App\Infrastructure\Persistence\ReturnApprovalRepositoryInterface;
+use App\Shared\Application\Ports\ClockInterface;
+use App\Modules\Reservations\Application\Ports\ReservationAvailabilityInterface;
+use App\Modules\Circulation\Application\Services\ReturnApprovalService;
+use App\Modules\Circulation\Domain\Ports\ReturnApprovalRepositoryInterface;
 use DateTimeImmutable;
 use Closure;
 use PHPUnit\Framework\MockObject\MockObject;

@@ -40,11 +40,26 @@ frontend/
   tests/                 Native Node frontend contract and parity tests
 backend/
   public/index.php       Thin Apache entry point
-  src/                   OOP application, domain, HTTP, and PDO modules
+  src/
+    Bootstrap/           Application composition root
+    Modules/             Identity, Registration, Catalog, Circulation, Guests,
+                         Profiles, Reservations, Renewals, Recommendations,
+                         Courses, Notifications, Audit, and Staff business modules
+      <Module>/Domain/        Domain models, policies, and repository ports
+      <Module>/Application/   Use cases, DTOs, validators, and application ports
+      <Module>/Infrastructure/ PDO repositories and other adapters
+      <Module>/Presentation/  HTTP controllers and route tables
+    Shared/               HTTP primitives, database setup, and shared ports
   tests/                 PHPUnit contract and unit tests
 sql/                     Canonical installer, schema, seed, dump, and upgrade scripts
 uploads/                 Runtime photo storage
 ```
+
+Backend modules follow the same four layers. `Bootstrap/ApplicationFactory` is
+the composition root: it creates shared infrastructure, wires each module's
+services and controllers, then combines the module route tables. Module source
+and namespaces stay under `App\Modules\<Module>`; cross-module dependencies
+are explicit imports, and database schema and public API paths remain unchanged.
 
 ### Bulk borrowing database model
 

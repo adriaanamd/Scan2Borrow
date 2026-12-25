@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Application\Services\CsrfService;
-use App\Application\Services\ReservationService;
-use App\Application\Services\SessionService;
-use App\Domain\Auth\Principal;
-use App\Domain\Auth\Role;
-use App\Domain\Reservation\HoldRecord;
-use App\Http\Controllers\StaffReservationController;
-use App\Http\Requests\ServerRequest;
-use App\Infrastructure\Persistence\HoldRepositoryInterface;
-use App\Infrastructure\Session\SessionStoreInterface;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Reservations\Application\Services\ReservationService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\Principal;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Reservations\Domain\HoldRecord;
+use App\Modules\Reservations\Presentation\Controllers\StaffReservationController;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Modules\Reservations\Domain\Ports\HoldRepositoryInterface;
+use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 

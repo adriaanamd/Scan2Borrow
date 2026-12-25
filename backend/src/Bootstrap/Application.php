@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Bootstrap;
 
-use App\Http\Controllers\PageController;
-use App\Http\Exceptions\HttpException;
-use App\Http\Requests\ServerRequest;
-use App\Http\Responses\JsonResponse;
-use App\Http\Responses\ResponseEmitter;
-use App\Http\Responses\ResponseInterface;
-use App\Http\Routing\PageRouteTable;
-use App\Http\Routing\Router;
+use App\Shared\Presentation\Controllers\PageController;
+use App\Shared\Presentation\Exceptions\HttpException;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Shared\Presentation\Responses\JsonResponse;
+use App\Shared\Presentation\Responses\ResponseEmitter;
+use App\Shared\Presentation\Responses\ResponseInterface;
+use App\Shared\Presentation\Routing\PageRouteTable;
+use App\Shared\Presentation\Routing\Router;
 use Throwable;
 
 final readonly class Application

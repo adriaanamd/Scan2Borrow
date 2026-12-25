@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Book;
 
-use App\Application\DTO\BookMutationRequest;
-use App\Application\Services\BookMutationService;
-use App\Application\Validators\BookMutationValidator;
-use App\Infrastructure\Persistence\BookMutationRepositoryInterface;
+use App\Modules\Catalog\Application\DTO\BookMutationRequest;
+use App\Modules\Catalog\Application\Services\BookMutationService;
+use App\Modules\Catalog\Application\Validators\BookMutationValidator;
+use App\Modules\Catalog\Domain\Ports\BookMutationRepositoryInterface;
 use PHPUnit\Framework\TestCase;
 
 final class BookMutationServiceTest extends TestCase

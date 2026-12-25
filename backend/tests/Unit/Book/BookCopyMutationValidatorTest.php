@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Book;
 
-use App\Application\DTO\BookCopyMutationRequest;
-use App\Application\Validators\BookCopyMutationValidator;
+use App\Modules\Catalog\Application\DTO\BookCopyMutationRequest;
+use App\Modules\Catalog\Application\Validators\BookCopyMutationValidator;
 use PHPUnit\Framework\TestCase;
 
 final class BookCopyMutationValidatorTest extends TestCase

@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Auth;
 
-use App\Application\Services\AuthenticationService;
-use App\Application\Services\SessionService;
-use App\Domain\Auth\Role;
-use App\Domain\Auth\StaffAccessProfile;
-use App\Domain\Auth\UserAccount;
-use App\Infrastructure\Persistence\UserRepositoryInterface;
+use App\Modules\Identity\Application\Services\AuthenticationService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Identity\Domain\StaffAccessProfile;
+use App\Modules\Identity\Domain\UserAccount;
+use App\Modules\Identity\Domain\Ports\UserRepositoryInterface;
 use PHPUnit\Framework\TestCase;
 
 final class AuthenticationServiceTest extends TestCase
@@ -163,7 +163,7 @@ final class FakeUserRepository implements UserRepositoryInterface
     }
 }
 
-final class AuthenticationSessionStore implements \App\Infrastructure\Session\SessionStoreInterface
+final class AuthenticationSessionStore implements \App\Modules\Identity\Domain\Ports\SessionStoreInterface
 {
     /**
      * @var array<string, mixed>
@@ -201,10 +201,10 @@ final class AuthenticationSessionStore implements \App\Infrastructure\Session\Se
         unset($this->values[$key]);
     }
 
-    public function identity(): ?\App\Domain\Auth\SessionIdentity
+    public function identity(): ?\App\Modules\Identity\Domain\SessionIdentity
     {
         $identity = $this->values['scan2borrow.identity'] ?? null;
 
-        return $identity instanceof \App\Domain\Auth\SessionIdentity ? $identity : null;
+        return $identity instanceof \App\Modules\Identity\Domain\SessionIdentity ? $identity : null;
     }
 }

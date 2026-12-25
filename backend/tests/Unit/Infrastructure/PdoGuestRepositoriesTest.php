@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Infrastructure;
 
-use App\Application\DTO\GuestBorrowRequest;
-use App\Infrastructure\Persistence\PdoGuestBorrowingRepository;
-use App\Infrastructure\Persistence\PdoGuestPortalRepository;
+use App\Modules\Guests\Application\DTO\GuestBorrowRequest;
+use App\Modules\Guests\Infrastructure\Persistence\PdoGuestBorrowingRepository;
+use App\Modules\Guests\Infrastructure\Persistence\PdoGuestPortalRepository;
 use DateTimeImmutable;
 use PDO;
 use PHPUnit\Framework\TestCase;

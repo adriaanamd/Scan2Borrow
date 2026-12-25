@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Profile;
 
-use App\Application\Validators\ProfileChangeRequestValidator;
+use App\Modules\Profiles\Application\Validators\ProfileChangeRequestValidator;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 

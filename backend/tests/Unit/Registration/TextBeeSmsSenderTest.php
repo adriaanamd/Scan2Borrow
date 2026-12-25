@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Registration;
 
-use App\Application\Services\OtpDeliveryException;
-use App\Application\Services\TextBeeSmsSender;
+use App\Modules\Registration\Application\Services\OtpDeliveryException;
+use App\Modules\Registration\Application\Services\TextBeeSmsSender;
 use PHPUnit\Framework\TestCase;
 
 final class TextBeeSmsSenderTest extends TestCase

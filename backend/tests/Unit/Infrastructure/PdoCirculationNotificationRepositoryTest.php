@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Infrastructure;
 
-use App\Infrastructure\Persistence\PdoCirculationNotificationRepository;
+use App\Modules\Notifications\Infrastructure\Persistence\PdoCirculationNotificationRepository;
 use PDO;
 use PHPUnit\Framework\TestCase;
 

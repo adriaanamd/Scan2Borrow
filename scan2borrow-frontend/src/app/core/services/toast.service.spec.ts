@@ -25,4 +25,13 @@ describe('ToastService', () => {
     service.hideAll();
     expect(service.toasts().length).toBe(0);
   });
+
+  it('auto-dismisses toasts after the specified duration', () => {
+    vi.useFakeTimers();
+    service.show('Auto dismissed', 'info', 3000);
+    expect(service.toasts().length).toBe(1);
+    vi.advanceTimersByTime(3000);
+    expect(service.toasts().length).toBe(0);
+    vi.useRealTimers();
+  });
 });

@@ -13,6 +13,8 @@ describe('ToastHostComponent', () => {
     const el = fixture.nativeElement as HTMLElement;
     expect(el.textContent).toContain('Book added');
     expect(el.querySelector('.toast')?.className).toContain('text-bg-success');
+    expect(el.querySelector('.toast app-ui-icon svg')).toBeTruthy();
+    expect(el.querySelector('#toast-host')?.getAttribute('aria-live')).toBe('polite');
 
     (el.querySelector('.btn-close') as HTMLButtonElement).click();
     fixture.detectChanges();

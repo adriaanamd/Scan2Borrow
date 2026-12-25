@@ -2,9 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Reservations\Infrastructure\Persistence;
 
+use App\Modules\Reservations\Domain\Ports\ReservationCopyRepositoryInterface;
 use PDO;
+
+
 
 final readonly class PdoReservationCopyRepository implements ReservationCopyRepositoryInterface
 {

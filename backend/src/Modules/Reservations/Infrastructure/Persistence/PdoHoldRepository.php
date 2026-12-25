@@ -2,12 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Reservations\Infrastructure\Persistence;
 
-use App\Domain\Reservation\HoldRecord;
+use App\Modules\Reservations\Domain\HoldRecord;
+use App\Modules\Reservations\Domain\Ports\HoldRepositoryInterface;
 use DateTimeImmutable;
 use PDO;
 use RuntimeException;
+
+
 
 final class PdoHoldRepository implements HoldRepositoryInterface
 {

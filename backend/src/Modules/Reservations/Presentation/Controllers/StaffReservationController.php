@@ -2,16 +2,17 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers;
+namespace App\Modules\Reservations\Presentation\Controllers;
 
-use App\Application\DTO\HoldActionRequest;
-use App\Application\Services\CsrfService;
-use App\Application\Services\ReservationService;
-use App\Application\Services\SessionService;
-use App\Domain\Auth\Role;
-use App\Http\Requests\ServerRequest;
-use App\Http\Responses\JsonResponse;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Shared\Presentation\Responses\JsonResponse;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Reservations\Application\DTO\HoldActionRequest;
+use App\Modules\Reservations\Application\Services\ReservationService;
 use InvalidArgumentException;
+
 
 final readonly class StaffReservationController
 {
@@ -34,7 +35,7 @@ final readonly class StaffReservationController
         return new JsonResponse(200, [
             'ok' => true,
             'data' => ['reservations' => array_map(
-                static fn (\App\Domain\Reservation\HoldRecord $hold): array => $hold->toArray(),
+                static fn (\App\Modules\Reservations\Domain\HoldRecord $hold): array => $hold->toArray(),
                 $this->reservations->staffList($status),
             )],
         ]);

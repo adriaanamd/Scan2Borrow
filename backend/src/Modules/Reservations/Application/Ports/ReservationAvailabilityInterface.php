@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Reservations\Application\Ports;
 
-use App\Domain\Reservation\HoldRecord;
+use App\Modules\Reservations\Domain\HoldRecord;
 use DateTimeImmutable;
+
 
 interface ReservationAvailabilityInterface
 {

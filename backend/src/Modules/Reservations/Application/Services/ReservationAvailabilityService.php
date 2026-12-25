@@ -2,13 +2,16 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Reservations\Application\Services;
 
-use App\Domain\Reservation\HoldRecord;
-use App\Infrastructure\Persistence\CirculationNotificationRepositoryInterface;
-use App\Infrastructure\Persistence\HoldRepositoryInterface;
+use App\Modules\Notifications\Domain\Ports\CirculationNotificationRepositoryInterface;
+use App\Modules\Reservations\Application\Ports\ReservationAvailabilityInterface;
+use App\Modules\Reservations\Domain\HoldRecord;
+use App\Modules\Reservations\Domain\Ports\HoldRepositoryInterface;
 use DateTimeImmutable;
 use RuntimeException;
+
+
 
 final readonly class ReservationAvailabilityService implements ReservationAvailabilityInterface
 {

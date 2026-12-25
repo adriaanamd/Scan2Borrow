@@ -2,13 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Reservations\Application\Services;
 
-use App\Application\DTO\HoldActionRequest;
-use App\Application\DTO\JoinHoldRequest;
-use App\Application\DTO\ReservationResult;
-use App\Infrastructure\Persistence\HoldRepositoryInterface;
+use App\Modules\Reservations\Application\DTO\HoldActionRequest;
+use App\Modules\Reservations\Application\DTO\JoinHoldRequest;
+use App\Modules\Reservations\Application\DTO\ReservationResult;
+use App\Modules\Reservations\Domain\Ports\HoldRepositoryInterface;
 use Throwable;
+
 
 final readonly class ReservationService
 {
@@ -31,13 +32,13 @@ final readonly class ReservationService
         return ReservationResult::success('You joined the queue for "' . $record->title() . '".', $record);
     }
 
-    /** @return list<\App\Domain\Reservation\HoldRecord> */
+    /** @return list<\App\Modules\Reservations\Domain\HoldRecord> */
     public function list(int $userId): array
     {
         return $this->repository->listForUser($userId);
     }
 
-    /** @return list<\App\Domain\Reservation\HoldRecord> */
+    /** @return list<\App\Modules\Reservations\Domain\HoldRecord> */
     public function staffList(string $status): array
     {
         return $this->repository->listStaff($status);

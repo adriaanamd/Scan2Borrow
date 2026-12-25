@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Routing;
+namespace App\Modules\Reservations\Presentation\Routing;
 
-use App\Http\Controllers\ReservationController;
+use App\Shared\Presentation\Routing\Route;
+use App\Modules\Reservations\Presentation\Controllers\ReservationController;
+
 
 final class ReservationRouteTable
 {

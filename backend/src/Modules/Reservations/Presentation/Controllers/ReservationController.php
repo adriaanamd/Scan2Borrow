@@ -2,17 +2,18 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers;
+namespace App\Modules\Reservations\Presentation\Controllers;
 
-use App\Application\DTO\HoldActionRequest;
-use App\Application\DTO\JoinHoldRequest;
-use App\Application\Services\CsrfService;
-use App\Application\Services\ReservationService;
-use App\Application\Services\SessionService;
-use App\Domain\Auth\Role;
-use App\Http\Requests\ServerRequest;
-use App\Http\Responses\JsonResponse;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Shared\Presentation\Responses\JsonResponse;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Reservations\Application\DTO\HoldActionRequest;
+use App\Modules\Reservations\Application\DTO\JoinHoldRequest;
+use App\Modules\Reservations\Application\Services\ReservationService;
 use InvalidArgumentException;
+
 
 final readonly class ReservationController
 {
@@ -33,7 +34,7 @@ final readonly class ReservationController
         return new JsonResponse(200, [
             'ok' => true,
             'data' => ['holds' => array_map(
-                static fn (\App\Domain\Reservation\HoldRecord $hold): array => $hold->toArray(),
+                static fn (\App\Modules\Reservations\Domain\HoldRecord $hold): array => $hold->toArray(),
                 $this->reservations->list($identity->userId()),
             )],
         ]);
@@ -90,7 +91,7 @@ final readonly class ReservationController
             : $this->reservations->cancel($action));
     }
 
-    private function result(\App\Application\DTO\ReservationResult $result): JsonResponse
+    private function result(\App\Modules\Reservations\Application\DTO\ReservationResult $result): JsonResponse
     {
         $data = ['message' => $result->message()];
         if ($result->record() !== null) {
@@ -113,7 +114,7 @@ final readonly class ReservationController
         return null;
     }
 
-    private function borrower(): ?\App\Domain\Auth\SessionIdentity
+    private function borrower(): ?\App\Modules\Identity\Domain\SessionIdentity
     {
         $identity = $this->sessions->current();
 

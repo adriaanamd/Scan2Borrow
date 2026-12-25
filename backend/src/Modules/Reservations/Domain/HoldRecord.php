@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Domain\Reservation;
+namespace App\Modules\Reservations\Domain;
 
 use DateTimeImmutable;
 use InvalidArgumentException;
+
 
 final readonly class HoldRecord
 {

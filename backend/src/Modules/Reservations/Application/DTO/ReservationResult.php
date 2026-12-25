@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Application\DTO;
+namespace App\Modules\Reservations\Application\DTO;
 
-use App\Domain\Reservation\HoldRecord;
+use App\Modules\Reservations\Domain\HoldRecord;
+
 
 final readonly class ReservationResult
 {

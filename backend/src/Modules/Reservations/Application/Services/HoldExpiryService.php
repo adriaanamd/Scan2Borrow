@@ -2,10 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Reservations\Application\Services;
 
-use App\Infrastructure\Persistence\HoldRepositoryInterface;
-use App\Infrastructure\Persistence\ReservationCopyRepositoryInterface;
+use App\Modules\Reservations\Application\Ports\ReservationAvailabilityInterface;
+use App\Modules\Reservations\Domain\Ports\HoldRepositoryInterface;
+use App\Modules\Reservations\Domain\Ports\ReservationCopyRepositoryInterface;
+use App\Shared\Application\Ports\ClockInterface;
+
+
 
 final readonly class HoldExpiryService
 {

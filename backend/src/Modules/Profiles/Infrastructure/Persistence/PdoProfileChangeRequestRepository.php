@@ -2,10 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Profiles\Infrastructure\Persistence;
 
+use App\Modules\Profiles\Domain\Ports\ProfileChangeRequestRepositoryInterface;
 use PDO;
 use RuntimeException;
+
+
 
 final class PdoProfileChangeRequestRepository implements ProfileChangeRequestRepositoryInterface
 {

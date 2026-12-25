@@ -2,9 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Profiles\Application\Services;
 
+use App\Modules\Profiles\Application\Ports\PhotoStorageInterface;
 use RuntimeException;
+
+
 
 final class LocalPhotoStorage implements PhotoStorageInterface
 {

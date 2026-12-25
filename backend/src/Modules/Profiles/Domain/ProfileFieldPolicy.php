@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Domain\Profile;
+namespace App\Modules\Profiles\Domain;
 
 final class ProfileFieldPolicy
 {

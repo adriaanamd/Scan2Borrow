@@ -2,9 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Profiles\Infrastructure\Persistence;
 
+use App\Modules\Profiles\Domain\Ports\ProfileChangeNotificationInterface;
 use PDO;
+
+
 
 final class PdoProfileChangeNotificationRepository implements ProfileChangeNotificationInterface
 {

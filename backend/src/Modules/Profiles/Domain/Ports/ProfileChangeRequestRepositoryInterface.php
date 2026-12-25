@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Profiles\Domain\Ports;
 
 interface ProfileChangeRequestRepositoryInterface
 {

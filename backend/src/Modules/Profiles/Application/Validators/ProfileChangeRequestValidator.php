@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Validators;
+namespace App\Modules\Profiles\Application\Validators;
 
-use App\Domain\Profile\ProfileFieldPolicy;
+use App\Modules\Profiles\Domain\ProfileFieldPolicy;
 use InvalidArgumentException;
+
 
 final class ProfileChangeRequestValidator
 {

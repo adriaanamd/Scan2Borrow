@@ -2,16 +2,17 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers;
+namespace App\Modules\Profiles\Presentation\Controllers;
 
-use App\Application\Services\CsrfService;
-use App\Application\Services\ProfileChangeRequestService;
-use App\Application\Services\SessionService;
-use App\Domain\Auth\Role;
-use App\Http\Requests\ServerRequest;
-use App\Http\Responses\JsonResponse;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Shared\Presentation\Responses\JsonResponse;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Profiles\Application\Services\ProfileChangeRequestService;
 use InvalidArgumentException;
 use RuntimeException;
+
 
 final readonly class ProfileChangeRequestController
 {
@@ -54,7 +55,7 @@ final readonly class ProfileChangeRequestController
         }
     }
 
-    private function borrowerForPath(ServerRequest $request): ?\App\Domain\Auth\SessionIdentity
+    private function borrowerForPath(ServerRequest $request): ?\App\Modules\Identity\Domain\SessionIdentity
     {
         $identity = $this->sessions->current();
         $expected = str_starts_with($request->path(), '/api/teacher/') ? Role::TEACHER : Role::STUDENT;

@@ -2,14 +2,17 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Profiles\Application\Services;
 
-use App\Application\Validators\ProfileChangeRequestValidator;
-use App\Infrastructure\Persistence\ProfileChangeNotificationInterface;
-use App\Infrastructure\Persistence\ProfileChangeRequestRepositoryInterface;
-use App\Domain\Profile\ProfileFieldPolicy;
+use App\Modules\Profiles\Application\Ports\PhotoStorageInterface;
+use App\Modules\Profiles\Application\Validators\ProfileChangeRequestValidator;
+use App\Modules\Profiles\Domain\Ports\ProfileChangeNotificationInterface;
+use App\Modules\Profiles\Domain\Ports\ProfileChangeRequestRepositoryInterface;
+use App\Modules\Profiles\Domain\ProfileFieldPolicy;
 use InvalidArgumentException;
 use RuntimeException;
+
+
 
 final class ProfileChangeRequestService
 {

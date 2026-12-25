@@ -2,6 +2,8 @@ import { Component, computed, HostListener, inject, input, signal } from '@angul
 import { ApiClient } from '../api/api-client';
 import { SessionService } from '../auth/session.service';
 import { AppNavbarComponent } from '../../shared/components/app-navbar/app-navbar.component';
+import { UiIconComponent } from '../../shared/components/ui-icon/ui-icon.component';
+import { INSTITUTIONAL_TOKENS } from '../theme/institutional-tokens';
 
 export interface BorrowerNotification {
   id: number | string;
@@ -13,8 +15,9 @@ export interface BorrowerNotification {
 
 @Component({
   selector: 'app-shell',
-  imports: [AppNavbarComponent],
+  imports: [AppNavbarComponent, UiIconComponent],
   template: `
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <div class="app">
       <app-navbar
         [role]="resolvedRole()"
@@ -22,7 +25,7 @@ export interface BorrowerNotification {
         [isOpen]="drawerOpen()"
         (navigate)="closeDrawer()"
       />
-      <main class="main">
+      <main class="main" id="main-content" tabindex="-1">
         <header class="topbar">
           <button
             type="button"
@@ -34,7 +37,10 @@ export interface BorrowerNotification {
           >
             <span class="sidebar-toggle__bars" aria-hidden="true"></span>
           </button>
-          <h1 class="topbar-title">{{ title() }}</h1>
+          <div class="topbar-context">
+            <span class="topbar-institution">{{ institutionName }}</span>
+            <h1 class="topbar-title">{{ title() }}</h1>
+          </div>
           <div class="d-flex align-items-center gap-3">
             @if (showNotifications()) {
               <div class="borrower-notifications">
@@ -45,7 +51,7 @@ export interface BorrowerNotification {
                   aria-controls="borrower-notifications-panel"
                   (click)="toggleNotifications()"
                 >
-                  <span aria-hidden="true">&#128276;</span>
+                  <app-ui-icon name="bell" size="sm" />
                   <span class="borrower-notifications__label">Notifications</span>
                   <span class="borrower-notifications__badge" [hidden]="unreadCount() < 1">
                     {{ unreadCount() }}
@@ -96,6 +102,10 @@ export interface BorrowerNotification {
         <div class="content">
           <ng-content />
         </div>
+        <footer class="app-footer">
+          <span><strong>{{ institutionName }}</strong> &middot; {{ libraryLabel }}</span>
+          <span>Scan2Borrow Circulation &amp; Catalog Platform</span>
+        </footer>
       </main>
       <button
         type="button"
@@ -110,6 +120,8 @@ export interface BorrowerNotification {
 export class AppShellComponent {
   private readonly session = inject(SessionService);
   private readonly api = inject(ApiClient);
+  readonly institutionName = INSTITUTIONAL_TOKENS.institutionName;
+  readonly libraryLabel = INSTITUTIONAL_TOKENS.libraryLabel;
 
   readonly title = input<string>('Scan2Borrow');
   readonly role = input<string>('');

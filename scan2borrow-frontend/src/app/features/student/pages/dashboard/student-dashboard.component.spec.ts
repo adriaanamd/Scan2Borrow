@@ -54,6 +54,8 @@ describe('StudentDashboardComponent', () => {
     expect(el.querySelector('#fine-total')?.textContent?.trim()).toBe('\u20B125.00');
     expect(el.querySelector('#on-time-rate')?.textContent?.trim()).toBe('90%');
     expect(el.textContent).toContain('Clean Code');
+    expect(el.querySelector('app-status-badge .inst-badge--primary')).toBeTruthy();
+    expect(el.querySelectorAll('.stat-card app-ui-icon svg').length).toBe(4);
   });
 
   it('submits borrow and return requests cleanly', async () => {

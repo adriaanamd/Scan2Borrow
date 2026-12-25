@@ -4,8 +4,11 @@ import { RouterLink } from '@angular/router';
 import { AppShellComponent } from '../../../../core/layout/app-shell.component';
 import { formatDate, formatPeso, statusClass } from '../../../../core/utils/formatters';
 import { resolveMediaUrl } from '../../../../core/utils/media';
+import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
 import { RenewalModalComponent } from '../../../../shared/components/renewal-modal/renewal-modal.component';
 import { ReservationQueueComponent } from '../../../../shared/components/reservation-queue/reservation-queue.component';
+import { StatusBadgeComponent } from '../../../../shared/components/status-badge/status-badge.component';
+import { UiIconComponent } from '../../../../shared/components/ui-icon/ui-icon.component';
 import { StudentLoan, StudentUser } from '../../models/student.models';
 import { StudentDashboardService } from '../../services/student.services';
 
@@ -18,7 +21,16 @@ interface DashboardStats {
 
 @Component({
   selector: 'app-student-dashboard-page',
-  imports: [FormsModule, RouterLink, AppShellComponent, RenewalModalComponent, ReservationQueueComponent],
+  imports: [
+    FormsModule,
+    RouterLink,
+    AppShellComponent,
+    EmptyStateComponent,
+    RenewalModalComponent,
+    ReservationQueueComponent,
+    StatusBadgeComponent,
+    UiIconComponent,
+  ],
   template: `
     <div class="borrower-dashboard borrower-dashboard--student">
       <app-shell title="My Dashboard" role="student" [userLabel]="userName()">
@@ -36,9 +48,15 @@ interface DashboardStats {
               <h2 class="mb-1 borrower-dashboard__hero-title" id="borrower-name">{{ userName() }}</h2>
               <div class="text-muted" id="borrower-meta">{{ userMeta() }}</div>
               <div class="d-flex gap-2 flex-wrap mt-3">
-                <button type="button" class="btn btn-accent" (click)="borrowOpen.set(true)">&#128229; Borrow a Book</button>
-                <button type="button" class="btn btn-light" (click)="returnOpen.set(true)">&#128228; Return a Book</button>
-                <a routerLink="/student/search" class="btn btn-outline-primary">Browse Catalog</a>
+                <button type="button" class="btn btn-accent d-inline-flex align-items-center gap-1" (click)="borrowOpen.set(true)">
+                  <app-ui-icon name="borrow" size="sm" /><span>Borrow a Book</span>
+                </button>
+                <button type="button" class="btn btn-light d-inline-flex align-items-center gap-1" (click)="returnOpen.set(true)">
+                  <app-ui-icon name="return" size="sm" /><span>Return a Book</span>
+                </button>
+                <a routerLink="/student/search" class="btn btn-outline-light d-inline-flex align-items-center gap-1">
+                  <app-ui-icon name="search" size="sm" /><span>Browse Catalog</span>
+                </a>
               </div>
             </div>
             <div class="libcard student-dashboard__library-card">
@@ -57,25 +75,25 @@ interface DashboardStats {
         <div class="row g-3 mb-4 borrower-dashboard__stats">
           <div class="col-lg-3 col-6">
             <div class="stat-card student-dashboard__stat">
-              <div class="icon">&#128229;</div>
+              <div class="icon"><app-ui-icon name="books" size="sm" /></div>
               <div><div class="label">Currently Borrowed</div><div class="value" id="active-count">{{ stats().active_count || 0 }}</div></div>
             </div>
           </div>
           <div class="col-lg-3 col-6">
             <div class="stat-card stat-danger student-dashboard__stat">
-              <div class="icon">&#9888;</div>
+              <div class="icon"><app-ui-icon name="warning" size="sm" /></div>
               <div><div class="label">Overdue</div><div class="value" id="overdue-count">{{ stats().overdue_count || 0 }}</div></div>
             </div>
           </div>
           <div class="col-lg-3 col-6">
             <div class="stat-card stat-warning student-dashboard__stat">
-              <div class="icon">&#128176;</div>
+              <div class="icon"><app-ui-icon name="key" size="sm" /></div>
               <div><div class="label">Pending Fines</div><div class="value" id="fine-total">{{ peso(stats().fine_total) }}</div></div>
             </div>
           </div>
           <div class="col-lg-3 col-6">
             <div class="stat-card stat-success student-dashboard__stat">
-              <div class="icon">&#9989;</div>
+              <div class="icon"><app-ui-icon name="check" size="sm" /></div>
               <div><div class="label">On-Time Rate</div><div class="value" id="on-time-rate">{{ stats().on_time_rate ?? 100 }}%</div></div>
             </div>
           </div>
@@ -87,7 +105,11 @@ interface DashboardStats {
             <a routerLink="/student/history" class="btn btn-sm btn-outline-primary">View History</a>
           </div>
           @if (activeLoans().length === 0) {
-            <p class="text-muted mb-0">You have no active borrowed books right now.</p>
+            <app-empty-state
+              icon="books"
+              title="No active loans"
+              message="Search the catalog or scan a book barcode to start borrowing."
+            />
           } @else {
             <div class="table-responsive">
               <table class="table table-hover align-middle mb-0">
@@ -104,7 +126,7 @@ interface DashboardStats {
                         }
                       </td>
                       <td>{{ fmtDate(loan.due_date) }}</td>
-                      <td><span class="badge bg-{{ badge(loan.status) }}">{{ loan.status }}</span></td>
+                      <td><app-status-badge [status]="loan.status" /></td>
                       <td class="text-end">
                         <button type="button" class="btn btn-sm btn-outline-primary" (click)="openRenewal(loan)">Renew</button>
                       </td>

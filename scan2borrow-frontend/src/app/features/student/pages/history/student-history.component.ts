@@ -1,13 +1,16 @@
-import { Component, inject, input, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, input, OnInit, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ApiClient } from '../../../../core/api/api-client';
 import { AppShellComponent } from '../../../../core/layout/app-shell.component';
-import { formatDate, formatPeso, statusClass } from '../../../../core/utils/formatters';
+import { formatDate, formatPeso } from '../../../../core/utils/formatters';
+import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
+import { StatusBadgeComponent } from '../../../../shared/components/status-badge/status-badge.component';
 import { StudentLoan } from '../../models/student.models';
 
 @Component({
   selector: 'app-student-history-page',
-  imports: [RouterLink, AppShellComponent],
+  imports: [FormsModule, RouterLink, AppShellComponent, EmptyStateComponent, StatusBadgeComponent],
   template: `
     <div [class]="role() === 'teacher' ? 'teacher-history-page' : 'student-history-page'">
       <app-shell [title]="role() === 'teacher' ? 'Borrowing History' : 'My History'" [role]="role()">
@@ -21,10 +24,29 @@ import { StudentLoan } from '../../models/student.models';
           </div>
 
           <section class="table-card">
+            <div class="catalog-toolbar-meta mb-3">
+              <div class="input-group input-group-sm" style="max-width: 340px">
+                <input
+                  type="search"
+                  class="form-control"
+                  placeholder="Filter by title or transaction code..."
+                  [ngModel]="filterQuery()"
+                  (ngModelChange)="setFilterQuery($event)"
+                />
+              </div>
+              <span class="small text-muted fw-semibold">
+                {{ filteredLoans().length }} {{ filteredLoans().length === 1 ? 'record' : 'records' }}
+              </span>
+            </div>
+
             @if (error()) {
-              <div class="alert alert-danger mb-0">{{ error() }}</div>
-            } @else if (loans().length === 0) {
-              <p class="text-muted mb-0">No borrowing history yet.</p>
+              <div class="alert alert-danger mb-0" role="alert">{{ error() }}</div>
+            } @else if (filteredLoans().length === 0) {
+              <app-empty-state
+                icon="history"
+                title="No matching history records"
+                message="Your past and active borrowing records will appear here."
+              />
             } @else {
               <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
@@ -40,13 +62,13 @@ import { StudentLoan } from '../../models/student.models';
                     </tr>
                   </thead>
                   <tbody>
-                    @for (loan of loans(); track loan.id) {
+                    @for (loan of filteredLoans(); track loan.id) {
                       <tr>
                         <td><strong>{{ loan.title }}</strong></td>
                         <td><code>{{ loan.transaction_code || '—' }}</code></td>
                         <td>{{ fmtDate(loan.borrow_date) }}</td>
                         <td>{{ fmtDate(loan.due_date) }}</td>
-                        <td><span class="badge bg-{{ badge(loan.status) }}">{{ loan.status }}</span></td>
+                        <td><app-status-badge [status]="loan.status" /></td>
                         <td>{{ peso(loan.fine_amount || 0) }}</td>
                         <td class="text-end">
                           @if (loan.transaction_code) {
@@ -72,10 +94,26 @@ export class StudentHistoryComponent implements OnInit {
 
   readonly role = input<'student' | 'teacher'>('student');
   readonly loans = signal<StudentLoan[]>([]);
+  readonly filterQuery = signal('');
   readonly error = signal('');
+
+  readonly filteredLoans = computed(() => {
+    const q = this.filterQuery().trim().toLowerCase();
+    if (!q) return this.loans();
+    return this.loans().filter(
+      (loan) =>
+        (loan.title || '').toLowerCase().includes(q) ||
+        (loan.transaction_code || '').toLowerCase().includes(q) ||
+        (loan.status || '').toLowerCase().includes(q),
+    );
+  });
 
   ngOnInit(): void {
     void this.load();
+  }
+
+  setFilterQuery(value: string): void {
+    this.filterQuery.set(String(value ?? ''));
   }
 
   async load(): Promise<void> {
@@ -95,5 +133,4 @@ export class StudentHistoryComponent implements OnInit {
 
   fmtDate = formatDate;
   peso = formatPeso;
-  badge = statusClass;
 }

@@ -1,0 +1,16 @@
+import { TestBed } from '@angular/core/testing';
+import { EmptyStateComponent } from './empty-state.component';
+
+describe('EmptyStateComponent', () => {
+  it('renders title and message for empty views', () => {
+    TestBed.configureTestingModule({ imports: [EmptyStateComponent] });
+    const fixture = TestBed.createComponent(EmptyStateComponent);
+    fixture.componentRef.setInput('title', 'No results');
+    fixture.componentRef.setInput('message', 'Try adjusting your search.');
+    fixture.detectChanges();
+
+    const text = (fixture.nativeElement as HTMLElement).textContent || '';
+    expect(text).toContain('No results');
+    expect(text).toContain('Try adjusting your search.');
+  });
+});

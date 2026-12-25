@@ -2,17 +2,18 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers;
+namespace App\Modules\Renewals\Presentation\Controllers;
 
-use App\Application\DTO\RenewalDecisionRequest;
-use App\Application\Services\CsrfService;
-use App\Application\Services\RenewalApprovalService;
-use App\Application\Services\SessionService;
-use App\Domain\Auth\Role;
-use App\Http\Requests\ServerRequest;
-use App\Http\Responses\JsonResponse;
-use App\Infrastructure\Persistence\RenewalRepositoryInterface;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Shared\Presentation\Responses\JsonResponse;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Renewals\Application\DTO\RenewalDecisionRequest;
+use App\Modules\Renewals\Application\Services\RenewalApprovalService;
+use App\Modules\Renewals\Domain\Ports\RenewalRepositoryInterface;
 use InvalidArgumentException;
+
 
 final readonly class StaffRenewalController
 {
@@ -21,7 +22,7 @@ final readonly class StaffRenewalController
     {
         if (!$this->isStaff()) return $this->unauthorized();
         $records = $this->repository->listPending();
-        return new JsonResponse(200, ['ok' => true, 'data' => ['renewals' => array_map(static fn (\App\Domain\Renewal\RenewalRecord $record): array => $record->toArray(), $records), 'summary' => ['pending' => count($records)]]]);
+        return new JsonResponse(200, ['ok' => true, 'data' => ['renewals' => array_map(static fn (\App\Modules\Renewals\Domain\RenewalRecord $record): array => $record->toArray(), $records), 'summary' => ['pending' => count($records)]]]);
     }
     public function action(ServerRequest $request): JsonResponse
     {

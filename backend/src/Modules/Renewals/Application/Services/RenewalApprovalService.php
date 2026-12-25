@@ -2,12 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Renewals\Application\Services;
 
-use App\Application\DTO\RenewalDecisionRequest;
-use App\Application\DTO\RenewalResult;
-use App\Infrastructure\Persistence\CirculationNotificationRepositoryInterface;
-use App\Infrastructure\Persistence\RenewalRepositoryInterface;
+use App\Modules\Notifications\Domain\Ports\CirculationNotificationRepositoryInterface;
+use App\Modules\Renewals\Application\DTO\RenewalDecisionRequest;
+use App\Modules\Renewals\Application\DTO\RenewalResult;
+use App\Modules\Renewals\Domain\Ports\RenewalRepositoryInterface;
+use App\Shared\Application\Ports\ClockInterface;
+
+
 
 final readonly class RenewalApprovalService
 {

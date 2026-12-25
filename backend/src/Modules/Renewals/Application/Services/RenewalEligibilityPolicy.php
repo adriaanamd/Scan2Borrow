@@ -2,10 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Renewals\Application\Services;
 
-use App\Infrastructure\Persistence\RenewalEligibilityRepositoryInterface;
-use App\Infrastructure\Persistence\RenewalRepositoryInterface;
+use App\Modules\Renewals\Application\Ports\RenewalEligibilityInterface;
+use App\Modules\Renewals\Domain\Ports\RenewalEligibilityRepositoryInterface;
+use App\Modules\Renewals\Domain\Ports\RenewalRepositoryInterface;
+
+
 
 final readonly class RenewalEligibilityPolicy implements RenewalEligibilityInterface
 {

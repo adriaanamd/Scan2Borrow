@@ -2,11 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Renewals\Infrastructure\Persistence;
 
-use App\Domain\Renewal\RenewalLoanSnapshot;
+use App\Modules\Renewals\Domain\Ports\RenewalEligibilityRepositoryInterface;
+use App\Modules\Renewals\Domain\RenewalLoanSnapshot;
 use DateTimeImmutable;
 use PDO;
+
+
 
 final readonly class PdoRenewalEligibilityRepository implements RenewalEligibilityRepositoryInterface
 {

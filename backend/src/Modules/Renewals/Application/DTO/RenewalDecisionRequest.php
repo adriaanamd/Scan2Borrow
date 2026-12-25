@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Application\DTO;
+namespace App\Modules\Renewals\Application\DTO;
 
 use InvalidArgumentException;
+
 
 final readonly class RenewalDecisionRequest
 {

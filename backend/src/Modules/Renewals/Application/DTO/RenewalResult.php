@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Application\DTO;
+namespace App\Modules\Renewals\Application\DTO;
 
-use App\Domain\Renewal\RenewalRecord;
+use App\Modules\Renewals\Domain\RenewalRecord;
+
 
 final readonly class RenewalResult
 {

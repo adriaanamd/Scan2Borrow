@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Domain\Renewal;
+namespace App\Modules\Renewals\Domain;
 
 enum RenewalStatus: string
 {

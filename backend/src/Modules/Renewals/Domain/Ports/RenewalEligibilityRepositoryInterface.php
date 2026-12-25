@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Renewals\Domain\Ports;
 
-use App\Domain\Renewal\RenewalLoanSnapshot;
+use App\Modules\Renewals\Domain\RenewalLoanSnapshot;
+
 
 interface RenewalEligibilityRepositoryInterface
 {

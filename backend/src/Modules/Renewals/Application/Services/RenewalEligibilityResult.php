@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Renewals\Application\Services;
 
-use App\Domain\Renewal\RenewalLoanSnapshot;
+use App\Modules\Renewals\Domain\RenewalLoanSnapshot;
 use DateTimeImmutable;
+
 
 final readonly class RenewalEligibilityResult
 {

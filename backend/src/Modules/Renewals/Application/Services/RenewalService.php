@@ -2,11 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Renewals\Application\Services;
 
-use App\Application\DTO\RenewalRequest;
-use App\Application\DTO\RenewalResult;
-use App\Infrastructure\Persistence\RenewalRepositoryInterface;
+use App\Modules\Renewals\Application\DTO\RenewalRequest;
+use App\Modules\Renewals\Application\DTO\RenewalResult;
+use App\Modules\Renewals\Application\Ports\RenewalEligibilityInterface;
+use App\Modules\Renewals\Domain\Ports\RenewalRepositoryInterface;
+
+
 
 final readonly class RenewalService
 {
@@ -34,7 +37,7 @@ final readonly class RenewalService
         return RenewalResult::success('Renewal request submitted for librarian approval.', $record);
     }
 
-    /** @return list<\App\Domain\Renewal\RenewalRecord> */
+    /** @return list<\App\Modules\Renewals\Domain\RenewalRecord> */
     public function list(int $userId): array
     {
         return $this->repository->listForUser($userId);

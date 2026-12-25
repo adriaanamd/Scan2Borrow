@@ -2,16 +2,17 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers;
+namespace App\Modules\Renewals\Presentation\Controllers;
 
-use App\Application\DTO\RenewalRequest;
-use App\Application\Services\CsrfService;
-use App\Application\Services\RenewalService;
-use App\Application\Services\SessionService;
-use App\Domain\Auth\Role;
-use App\Http\Requests\ServerRequest;
-use App\Http\Responses\JsonResponse;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Shared\Presentation\Responses\JsonResponse;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Renewals\Application\DTO\RenewalRequest;
+use App\Modules\Renewals\Application\Services\RenewalService;
 use InvalidArgumentException;
+
 
 final readonly class RenewalController
 {
@@ -26,7 +27,7 @@ final readonly class RenewalController
         foreach ($records as $record) {
             if (isset($summary[$record->status()->value])) $summary[$record->status()->value]++;
         }
-        return new JsonResponse(200, ['ok' => true, 'data' => ['renewals' => array_map(static fn (\App\Domain\Renewal\RenewalRecord $record): array => $record->toArray(), $records), 'summary' => $summary]]);
+        return new JsonResponse(200, ['ok' => true, 'data' => ['renewals' => array_map(static fn (\App\Modules\Renewals\Domain\RenewalRecord $record): array => $record->toArray(), $records), 'summary' => $summary]]);
     }
 
     public function create(ServerRequest $request): JsonResponse
@@ -40,7 +41,7 @@ final readonly class RenewalController
         return $result->successful() ? new JsonResponse(200, ['ok' => true, 'data' => ['message' => $result->message(), 'renewal' => $result->record()?->toArray()]]) : new JsonResponse(422, ['ok' => false, 'errors' => [$result->message()]]);
     }
 
-    private function borrower(): ?\App\Domain\Auth\SessionIdentity
+    private function borrower(): ?\App\Modules\Identity\Domain\SessionIdentity
     {
         $identity = $this->sessions->current();
         return $identity !== null && in_array($identity->role(), [Role::STUDENT, Role::TEACHER], true) ? $identity : null;

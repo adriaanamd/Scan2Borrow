@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Routing;
+namespace App\Modules\Renewals\Presentation\Routing;
 
-use App\Http\Controllers\StaffRenewalController;
+use App\Shared\Presentation\Routing\Route;
+use App\Modules\Renewals\Presentation\Controllers\StaffRenewalController;
+
 
 final class StaffRenewalRouteTable
 {

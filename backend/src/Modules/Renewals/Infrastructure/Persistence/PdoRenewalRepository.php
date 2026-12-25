@@ -2,12 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Renewals\Infrastructure\Persistence;
 
-use App\Domain\Renewal\RenewalRecord;
+use App\Modules\Renewals\Domain\Ports\RenewalRepositoryInterface;
+use App\Modules\Renewals\Domain\RenewalRecord;
 use DateTimeImmutable;
 use PDO;
 use RuntimeException;
+
+
 
 final readonly class PdoRenewalRepository implements RenewalRepositoryInterface
 {

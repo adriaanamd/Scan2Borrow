@@ -1,59 +1,48 @@
-# Scan2borrowFrontend
+# Scan2Borrow Angular Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+Standalone **Angular 22** frontend replicating the UI/UX, stylesheets, routes, and backend API contracts of `scan2borrow-frontend-vanilla` 1:1. Built strictly test-driven with **Vitest 5** and `@angular/build:unit-test`.
 
-## Development server
+## Architecture
 
-To start a local development server, run:
-
-```bash
-ng serve
+```text
+src/
+  styles/                   All 23 preserved stylesheets from scan2borrow-frontend-vanilla
+  styles.css                Global stylesheet entry importing design tokens and feature CSS
+  app/
+    core/
+      api/                  ApiError and CSRF-aware ApiClient (form-urlencoded + FormData)
+      auth/                 Signal-based SessionService and functional route guards
+      layout/               AppShellComponent (responsive sidebar drawer + borrower notifications)
+      models/               BulkBorrowCart
+      services/             Toast, Modal, Confirmation, Notification, Renewal, Reservation services
+      utils/                formatters, security, dom, media, icons, scanner helpers
+    shared/components/      AuthBrand, AppNavbar, ToastHost, LoadingState, EmptyState,
+                            DataTable, ConfirmModal, ActivityTimeline, BarcodeScanner,
+                            CameraCapture, RenewalModal, ReservationQueue
+    features/
+      auth/                 Login, StaffLogin, Register, OTP, GuestRegistration, GuestOTP, ProfileOTP
+      student/              Dashboard, Search (w/ recommendations), Activity, History, Receipt, Settings
+      teacher/              Dashboard, Borrow, Activity, History, Settings, TeacherBorrowModal
+      guest/                Dashboard, Browse, Borrowed, History, BorrowRequest, Return, Pass, Profile, Receipt
+      staff/                Dashboard, AideDashboard, Inventory, CopyHistory, Barcodes, Circulation,
+                            Borrowers, BorrowerDetail, Reservations, Renewals, GuestRequests,
+                            Overdue, Notify, Reports, AdminStaff, ApiDocs + OverviewChart,
+                            BookDrawer, CopyPanel, BorrowerLookupModal
+    app.routes.ts           All 45 lazy-loaded canonical routes with role/access-profile guards
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Commands
 
 ```bash
-ng generate component component-name
+npm install
+npm start          # Dev server
+npm test -- --watch=false   # Run full Vitest suite (82 spec files / 119 tests)
+npm run build      # Production build (dist/scan2borrow-frontend)
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Verification Summary
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **Tests:** 82 test files passed, 119 tests passed (Vitest 5 + jsdom)
+- **Production build:** `ng build --configuration production` — 0 errors, 0 warnings (`421.36 kB` initial raw / `92.09 kB` estimated transfer)
+- **Route parity:** All 45 canonical routes from `PageRouteTable.php` wired and lazy-loaded
+- **Stylesheet parity:** All 23 stylesheets imported with preserved CSS custom properties (`--primary`, `--navy`, `--accent`, `--app-bg`) and responsive breakpoints

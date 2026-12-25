@@ -81,4 +81,16 @@ describe('AppNavbarComponent', () => {
       expect.objectContaining({ title: 'Log out?', confirmLabel: 'Log out' }),
     );
   });
+
+  it('uses monochrome SVG icons and shows institutional subtitle and footer metadata', () => {
+    const fixture = TestBed.createComponent(AppNavbarComponent);
+    fixture.componentRef.setInput('role', 'admin');
+    fixture.componentRef.setInput('accessProfile', 'system_admin');
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+
+    expect(el.querySelectorAll('app-ui-icon svg').length).toBeGreaterThanOrEqual(9);
+    expect(el.querySelector('.sidebar-brand-subtitle')?.textContent).toContain('Library System');
+    expect(el.querySelector('.sidebar-institution-meta')?.textContent).toContain('Binalbagan Catholic College');
+  });
 });

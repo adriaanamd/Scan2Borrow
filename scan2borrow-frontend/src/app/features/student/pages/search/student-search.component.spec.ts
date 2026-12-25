@@ -61,6 +61,9 @@ describe('StudentSearchComponent', () => {
     expect(el.textContent).toContain('Pragmatic Programmer');
     expect(el.textContent).toContain('Clean Architecture');
     expect(el.textContent).toContain('Join Hold');
+    expect(el.querySelector('[data-result-count]')?.textContent).toContain('2');
+    expect(el.querySelector('[data-clear-filters]')).toBeTruthy();
+    expect(el.querySelector('app-ui-icon[name="search"]')).toBeTruthy();
 
     await fixture.componentInstance.joinHold(2);
     expect(reservationMock.join).toHaveBeenCalledWith('student', 2);

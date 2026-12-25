@@ -30,6 +30,7 @@ describe('StaffRenewalsComponent', () => {
     fixture.detectChanges();
 
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('OS Concepts');
+    expect((fixture.nativeElement as HTMLElement).querySelector('app-status-badge .inst-badge--warning')).toBeTruthy();
     await fixture.componentInstance.decide(8, 'approve');
     expect(mock.decide).toHaveBeenCalledWith(8, 'approve', '');
   });

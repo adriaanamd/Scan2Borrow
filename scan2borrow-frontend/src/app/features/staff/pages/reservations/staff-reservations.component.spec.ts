@@ -30,6 +30,7 @@ describe('StaffReservationsComponent', () => {
     fixture.detectChanges();
 
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('SICP');
+    expect((fixture.nativeElement as HTMLElement).querySelector('app-status-badge .inst-badge--primary')).toBeTruthy();
     await fixture.componentInstance.fulfil(3);
     expect(mock.fulfil).toHaveBeenCalledWith(3);
   });

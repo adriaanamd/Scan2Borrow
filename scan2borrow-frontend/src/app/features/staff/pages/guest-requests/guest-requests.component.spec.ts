@@ -30,6 +30,7 @@ describe('GuestRequestsComponent', () => {
     fixture.detectChanges();
 
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Juan Cruz');
+    expect((fixture.nativeElement as HTMLElement).querySelector('app-status-badge .inst-badge--warning')).toBeTruthy();
     await fixture.componentInstance.review(14, 'approve');
     expect(mock.review).toHaveBeenCalledWith(14, 'approve', '');
   });

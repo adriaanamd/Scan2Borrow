@@ -31,5 +31,6 @@ describe('OverdueComponent', () => {
     const text = (fixture.nativeElement as HTMLElement).textContent || '';
     expect(text).toContain('Ana Reyes');
     expect(text).toContain('\u20B145.00');
+    expect((fixture.nativeElement as HTMLElement).querySelector('app-status-badge .inst-badge--danger')).toBeTruthy();
   });
 });

@@ -1,12 +1,14 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { INSTITUTIONAL_TOKENS } from '../../../../core/theme/institutional-tokens';
 import { AuthBrandComponent } from '../../../../shared/components/auth-brand/auth-brand.component';
+import { UiIconComponent } from '../../../../shared/components/ui-icon/ui-icon.component';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-staff-login-page',
-  imports: [FormsModule, RouterLink, AuthBrandComponent],
+  imports: [FormsModule, RouterLink, AuthBrandComponent, UiIconComponent],
   template: `
     <div class="auth-wrap">
       <div class="auth-card auth-split">
@@ -18,7 +20,7 @@ import { AuthService } from '../../services/auth.service';
             <p class="mb-0">Librarian / Administrator Login</p>
           </div>
           <div class="auth-body">
-            <div id="login-error" class="alert alert-danger" [hidden]="!errorMessage()">
+            <div id="login-error" class="alert alert-danger" role="alert" [hidden]="!errorMessage()">
               {{ errorMessage() }}
             </div>
             <form (ngSubmit)="submit()" id="staff-login-form" autocomplete="off">
@@ -34,28 +36,49 @@ import { AuthService } from '../../services/auth.service';
                 [(ngModel)]="barcode"
               />
               <label class="form-label fw-semibold" for="staff-password">Password</label>
-              <input
-                id="staff-password"
-                type="password"
-                name="password"
-                class="form-control mb-3"
-                placeholder="Enter your password"
-                required
-                [(ngModel)]="password"
-              />
+              <div class="input-group mb-3">
+                <input
+                  id="staff-password"
+                  [type]="showPassword() ? 'text' : 'password'"
+                  name="password"
+                  class="form-control"
+                  placeholder="Enter your password"
+                  required
+                  [(ngModel)]="password"
+                />
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  data-toggle-password="true"
+                  [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                  [attr.aria-pressed]="showPassword()"
+                  (click)="showPassword.set(!showPassword())"
+                >
+                  <app-ui-icon [name]="showPassword() ? 'eye-off' : 'eye'" size="sm" />
+                </button>
+              </div>
               <button
                 type="submit"
                 name="login"
-                class="btn btn-gradient w-100 py-2 fw-semibold"
+                class="btn btn-gradient w-100 py-2 fw-semibold d-inline-flex align-items-center justify-content-center gap-2"
                 [disabled]="submitting()"
               >
-                Login
+                @if (submitting()) {
+                  <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                  <span>Authenticating...</span>
+                } @else {
+                  <app-ui-icon name="login" size="sm" />
+                  <span>Login</span>
+                }
               </button>
             </form>
             <hr />
             <div class="text-center">
               <a routerLink="/login" class="text-muted small">&#8592; Back to Student Login</a>
             </div>
+            <p class="auth-institution-note mb-0">
+              Authorized staff only &middot; {{ institutionName }}
+            </p>
           </div>
         </main>
       </div>
@@ -64,9 +87,11 @@ import { AuthService } from '../../services/auth.service';
 })
 export class StaffLoginComponent {
   private readonly auth = inject(AuthService);
+  readonly institutionName = INSTITUTIONAL_TOKENS.institutionName;
 
   barcode = '';
   password = '';
+  readonly showPassword = signal(false);
   readonly errorMessage = signal('');
   readonly submitting = signal(false);
 

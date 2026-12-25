@@ -2,11 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Courses\Infrastructure\Persistence;
 
-use App\Domain\Course\Course;
+use App\Modules\Courses\Domain\Course;
+use App\Modules\Courses\Domain\Ports\CourseRepositoryInterface;
 use PDO;
 use RuntimeException;
+
+
 
 final class PdoCourseRepository implements CourseRepositoryInterface
 {

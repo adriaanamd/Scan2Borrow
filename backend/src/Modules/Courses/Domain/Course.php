@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Domain\Course;
+namespace App\Modules\Courses\Domain;
 
 final readonly class Course
 {

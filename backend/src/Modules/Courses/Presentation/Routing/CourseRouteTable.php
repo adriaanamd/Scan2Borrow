@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Routing;
+namespace App\Modules\Courses\Presentation\Routing;
 
-use App\Http\Controllers\CourseController;
+use App\Shared\Presentation\Routing\Route;
+use App\Modules\Courses\Presentation\Controllers\CourseController;
+
 
 final class CourseRouteTable
 {

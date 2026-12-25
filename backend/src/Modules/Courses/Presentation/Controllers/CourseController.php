@@ -2,18 +2,19 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers;
+namespace App\Modules\Courses\Presentation\Controllers;
 
-use App\Application\DTO\CreateCourseRequest;
-use App\Application\Services\CourseService;
-use App\Application\Services\CsrfService;
-use App\Application\Services\SessionService;
-use App\Domain\Course\Course;
-use App\Domain\Auth\StaffAccessPolicy;
-use App\Http\Requests\ServerRequest;
-use App\Http\Responses\JsonResponse;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Shared\Presentation\Responses\JsonResponse;
+use App\Modules\Courses\Application\DTO\CreateCourseRequest;
+use App\Modules\Courses\Application\Services\CourseService;
+use App\Modules\Courses\Domain\Course;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\StaffAccessPolicy;
 use InvalidArgumentException;
 use RuntimeException;
+
 
 final readonly class CourseController
 {

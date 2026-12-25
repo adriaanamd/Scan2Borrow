@@ -16,7 +16,7 @@ describe('GuestRegistrationComponent', () => {
     const fixture = TestBed.createComponent(GuestRegistrationComponent);
     fixture.detectChanges();
     expect(fixture.componentInstance.step()).toBe('details');
-    fixture.componentInstance.form.purpose = 'Others';
+    fixture.componentInstance.setPurpose('Others');
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).querySelector('#otherPurposeWrap')?.classList.contains('d-none')).toBe(false);
 

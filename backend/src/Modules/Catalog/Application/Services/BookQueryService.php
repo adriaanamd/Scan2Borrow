@@ -2,11 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Catalog\Application\Services;
 
-use App\Domain\Book\BookSearchCriteria;
-use App\Domain\Book\BookSearchResult;
-use App\Infrastructure\Persistence\BookRepositoryInterface;
+use App\Modules\Catalog\Domain\BookSearchCriteria;
+use App\Modules\Catalog\Domain\BookSearchResult;
+use App\Modules\Catalog\Domain\Ports\BookRepositoryInterface;
+
 
 final class BookQueryService
 {

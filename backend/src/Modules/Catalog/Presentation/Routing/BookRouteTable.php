@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Routing;
+namespace App\Modules\Catalog\Presentation\Routing;
 
-use App\Http\Controllers\BookController;
-use App\Http\Controllers\BookCopyController;
+use App\Shared\Presentation\Routing\Route;
+use App\Modules\Catalog\Presentation\Controllers\BookController;
+use App\Modules\Catalog\Presentation\Controllers\BookCopyController;
+
 
 final class BookRouteTable
 {

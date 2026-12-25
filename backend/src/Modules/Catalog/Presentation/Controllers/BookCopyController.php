@@ -2,18 +2,19 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers;
+namespace App\Modules\Catalog\Presentation\Controllers;
 
-use App\Application\DTO\BookCopyMutationRequest;
-use App\Application\Validators\BookCopyMutationValidator;
-use App\Application\Services\CsrfService;
-use App\Application\Services\SessionService;
-use App\Domain\Auth\StaffAccessPolicy;
-use App\Domain\Book\BookStatus;
-use App\Http\Requests\ServerRequest;
-use App\Http\Responses\JsonResponse;
-use App\Infrastructure\Persistence\BookAdministrationRepositoryInterface;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Shared\Presentation\Responses\JsonResponse;
+use App\Modules\Catalog\Application\DTO\BookCopyMutationRequest;
+use App\Modules\Catalog\Application\Validators\BookCopyMutationValidator;
+use App\Modules\Catalog\Domain\BookStatus;
+use App\Modules\Catalog\Domain\Ports\BookAdministrationRepositoryInterface;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\StaffAccessPolicy;
 use InvalidArgumentException;
+
 
 final readonly class BookCopyController
 {

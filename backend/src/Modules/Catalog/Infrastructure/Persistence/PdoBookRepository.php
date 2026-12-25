@@ -2,15 +2,20 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Catalog\Infrastructure\Persistence;
 
-use App\Application\DTO\BookMutationRequest;
-use App\Application\DTO\BookCopyMutationRequest;
-use App\Domain\Audit\AuditEvent;
-use App\Domain\Audit\AuditEventType;
-use App\Domain\Book\BookSearchCriteria;
-use App\Domain\Book\BookSearchResult;
+use App\Modules\Audit\Domain\AuditEvent;
+use App\Modules\Audit\Domain\AuditEventType;
+use App\Modules\Audit\Domain\Ports\AuditEventRepositoryInterface;
+use App\Modules\Catalog\Application\DTO\BookCopyMutationRequest;
+use App\Modules\Catalog\Application\DTO\BookMutationRequest;
+use App\Modules\Catalog\Domain\BookSearchCriteria;
+use App\Modules\Catalog\Domain\BookSearchResult;
+use App\Modules\Catalog\Domain\Ports\BookAdministrationRepositoryInterface;
+use App\Modules\Catalog\Domain\Ports\BookRepositoryInterface;
 use PDO;
+
+
 
 final class PdoBookRepository implements BookRepositoryInterface, BookAdministrationRepositoryInterface
 {

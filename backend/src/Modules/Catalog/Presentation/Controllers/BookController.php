@@ -2,19 +2,20 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers;
+namespace App\Modules\Catalog\Presentation\Controllers;
 
-use App\Application\Services\BookArchiveService;
-use App\Application\Services\BookMutationService;
-use App\Application\Services\BookQueryService;
-use App\Application\Services\CsrfService;
-use App\Application\Services\SessionService;
-use App\Domain\Auth\Role;
-use App\Domain\Auth\StaffAccessPolicy;
-use App\Http\Requests\ServerRequest;
-use App\Http\Responses\JsonResponse;
-use App\Domain\Book\BookSearchCriteria;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Shared\Presentation\Responses\JsonResponse;
+use App\Modules\Catalog\Application\Services\BookArchiveService;
+use App\Modules\Catalog\Application\Services\BookMutationService;
+use App\Modules\Catalog\Application\Services\BookQueryService;
+use App\Modules\Catalog\Domain\BookSearchCriteria;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Identity\Domain\StaffAccessPolicy;
 use InvalidArgumentException;
+
 
 final readonly class BookController
 {
@@ -187,9 +188,9 @@ final readonly class BookController
     }
 
     /** @param array<string, mixed> $body */
-    private function bookRequest(array $body, int $actorId = 0): \App\Application\DTO\BookMutationRequest
+    private function bookRequest(array $body, int $actorId = 0): \App\Modules\Catalog\Application\DTO\BookMutationRequest
     {
-        return new \App\Application\DTO\BookMutationRequest(
+        return new \App\Modules\Catalog\Application\DTO\BookMutationRequest(
             $this->string($body, 'barcode'),
             $this->string($body, 'title'),
             $this->string($body, 'accession_no'),

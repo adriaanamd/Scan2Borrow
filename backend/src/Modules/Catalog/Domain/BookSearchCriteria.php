@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Domain\Book;
+namespace App\Modules\Catalog\Domain;
 
 final readonly class BookSearchCriteria
 {

@@ -2,12 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Catalog\Application\Services;
 
-use App\Application\DTO\BookMutationRequest;
-use App\Application\DTO\BookMutationResult;
-use App\Application\Validators\BookMutationValidator;
-use App\Infrastructure\Persistence\BookMutationRepositoryInterface;
+use App\Modules\Catalog\Application\DTO\BookMutationRequest;
+use App\Modules\Catalog\Application\DTO\BookMutationResult;
+use App\Modules\Catalog\Application\Validators\BookMutationValidator;
+use App\Modules\Catalog\Domain\Ports\BookMutationRepositoryInterface;
+
 
 final class BookMutationService
 {

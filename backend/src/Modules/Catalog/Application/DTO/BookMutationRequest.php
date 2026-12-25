@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Application\DTO;
+namespace App\Modules\Catalog\Application\DTO;
 
 final readonly class BookMutationRequest
 {

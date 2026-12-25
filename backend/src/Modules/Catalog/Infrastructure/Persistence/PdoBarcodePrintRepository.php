@@ -2,13 +2,17 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Catalog\Infrastructure\Persistence;
 
-use App\Application\DTO\BarcodePrintBatch;
-use App\Domain\Audit\AuditEvent;
-use App\Domain\Audit\AuditEventType;
+use App\Modules\Audit\Domain\AuditEvent;
+use App\Modules\Audit\Domain\AuditEventType;
+use App\Modules\Audit\Domain\Ports\AuditEventRepositoryInterface;
+use App\Modules\Catalog\Application\DTO\BarcodePrintBatch;
+use App\Modules\Catalog\Domain\Ports\BarcodePrintRepositoryInterface;
 use DateTimeImmutable;
 use PDO;
+
+
 
 final class PdoBarcodePrintRepository implements BarcodePrintRepositoryInterface
 {

@@ -2,12 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Catalog\Application\Services;
 
-use App\Application\DTO\BarcodePrintBatch;
-use App\Application\DTO\BarcodePrintResult;
-use App\Infrastructure\Persistence\BarcodePrintRepositoryInterface;
+use App\Modules\Catalog\Application\DTO\BarcodePrintBatch;
+use App\Modules\Catalog\Application\DTO\BarcodePrintResult;
+use App\Modules\Catalog\Domain\Ports\BarcodePrintRepositoryInterface;
 use InvalidArgumentException;
+
 
 final readonly class BarcodePrintService
 {

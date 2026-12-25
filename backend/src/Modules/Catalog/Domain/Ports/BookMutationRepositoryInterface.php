@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Catalog\Domain\Ports;
 
-use App\Application\DTO\BookMutationRequest;
+use App\Modules\Catalog\Application\DTO\BookMutationRequest;
+
 
 interface BookMutationRepositoryInterface
 {

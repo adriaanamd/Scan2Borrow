@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Catalog\Domain\Ports;
 
-use App\Domain\Book\BookSearchCriteria;
-use App\Domain\Book\BookSearchResult;
+use App\Modules\Catalog\Domain\BookSearchCriteria;
+use App\Modules\Catalog\Domain\BookSearchResult;
+
 
 interface BookRepositoryInterface
 {

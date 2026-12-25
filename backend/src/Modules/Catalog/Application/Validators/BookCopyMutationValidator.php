@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Validators;
+namespace App\Modules\Catalog\Application\Validators;
 
-use App\Application\DTO\BookCopyMutationRequest;
-use App\Domain\Book\BookStatus;
+use App\Modules\Catalog\Application\DTO\BookCopyMutationRequest;
+use App\Modules\Catalog\Domain\BookStatus;
+
 
 final class BookCopyMutationValidator
 {

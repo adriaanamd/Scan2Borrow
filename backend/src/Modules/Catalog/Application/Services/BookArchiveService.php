@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Catalog\Application\Services;
 
-use App\Infrastructure\Persistence\BookAdministrationRepositoryInterface;
+use App\Modules\Catalog\Domain\Ports\BookAdministrationRepositoryInterface;
+
 
 final class BookArchiveService
 {

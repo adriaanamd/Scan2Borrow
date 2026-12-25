@@ -35,5 +35,7 @@ describe('StaffDashboardComponent', () => {
     expect(el.textContent).toContain('120');
     expect(el.textContent).toContain('340');
     expect(el.textContent).toContain('Mon');
+    expect(el.querySelectorAll('a.stat-card').length).toBe(4);
+    expect(el.querySelectorAll('.stat-card app-ui-icon svg').length).toBe(4);
   });
 });

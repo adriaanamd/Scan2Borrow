@@ -27,5 +27,6 @@ describe('AideDashboardComponent', () => {
 
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Library Aide Desk');
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('9');
+    expect((fixture.nativeElement as HTMLElement).querySelectorAll('.stat-card app-ui-icon svg').length).toBe(3);
   });
 });

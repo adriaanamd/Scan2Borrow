@@ -2,12 +2,16 @@ import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AppShellComponent } from '../../../../core/layout/app-shell.component';
 import { ReservationService } from '../../../../core/services/reservation.service';
+import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
+import { LoadingStateComponent } from '../../../../shared/components/loading-state/loading-state.component';
+import { StatusBadgeComponent } from '../../../../shared/components/status-badge/status-badge.component';
+import { UiIconComponent } from '../../../../shared/components/ui-icon/ui-icon.component';
 import { BookTitleSummary } from '../../models/student.models';
 import { StudentSearchService } from '../../services/student.services';
 
 @Component({
   selector: 'app-student-search-page',
-  imports: [FormsModule, AppShellComponent],
+  imports: [FormsModule, AppShellComponent, EmptyStateComponent, LoadingStateComponent, StatusBadgeComponent, UiIconComponent],
   template: `
     <div [class]="isTeacher() ? 'teacher-search-page' : 'student-search-page'">
       <app-shell [title]="isTeacher() ? 'Borrow Books' : 'Search Books'" [role]="role()">
@@ -68,7 +72,9 @@ import { StudentSearchService } from '../../services/student.services';
             <form id="searchForm" (ngSubmit)="runSearch(true)">
               <div class="mb-3">
                 <div class="input-group input-group-lg">
-                  <span class="input-group-text student-search-query-icon"><strong>&#128269;</strong></span>
+                  <span class="input-group-text student-search-query-icon">
+                    <app-ui-icon name="search" size="sm" />
+                  </span>
                   <input
                     type="text"
                     name="search"
@@ -113,15 +119,32 @@ import { StudentSearchService } from '../../services/student.services';
           </div>
 
           <section class="table-card" id="all-books-panel">
+            <div class="catalog-toolbar-meta mb-3">
+              <span class="small text-muted fw-semibold" data-result-count="true">
+                Showing {{ books().length }} {{ books().length === 1 ? 'title' : 'titles' }}
+              </span>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-secondary"
+                data-clear-filters="true"
+                (click)="showAllBooks()"
+              >
+                Clear filters
+              </button>
+            </div>
             @if (loading()) {
-              <p class="text-muted mb-0">Searching catalog...</p>
+              <app-loading-state message="Searching catalog..." />
             } @else if (books().length === 0) {
-              <p class="text-muted mb-0">No books matched your search criteria.</p>
+              <app-empty-state
+                icon="search"
+                title="No matching books"
+                message="Try broadening your search term or clearing the active filters."
+              />
             } @else {
               <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
                   <thead>
-                    <tr><th>Title</th><th>Author</th><th>Category</th><th>Copies</th><th class="text-end">Action</th></tr>
+                    <tr><th>Title</th><th>Author</th><th>Category</th><th>Availability</th><th class="text-end">Action</th></tr>
                   </thead>
                   <tbody>
                     @for (book of books(); track book.id) {
@@ -129,7 +152,10 @@ import { StudentSearchService } from '../../services/student.services';
                         <td><strong>{{ book.title }}</strong></td>
                         <td>{{ book.author || '—' }}</td>
                         <td>{{ book.category || '—' }}</td>
-                        <td>{{ book.available_quantity ?? 0 }} / {{ book.quantity ?? 0 }}</td>
+                        <td>
+                          <app-status-badge [status]="(book.available_quantity ?? 0) > 0 ? 'Available' : 'Queued'" />
+                          <span class="small text-muted ms-1">{{ book.available_quantity ?? 0 }} / {{ book.quantity ?? 0 }}</span>
+                        </td>
                         <td class="text-end">
                           @if ((book.available_quantity ?? 0) > 0) {
                             <button type="button" class="btn btn-sm btn-accent" (click)="borrow(book)">Borrow</button>

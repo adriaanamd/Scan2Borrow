@@ -1,9 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { ApiClient } from '../../../core/api/api-client';
-import { SessionService } from '../../../core/auth/session.service';
-import { ReservationService } from '../../../core/services/reservation.service';
-import { RenewalService } from '../../../core/services/renewal.service';
+import { ApiClient } from '../../../../core/api/api-client';
+import { SessionService } from '../../../../core/auth/session.service';
+import { ReservationService } from '../../../../core/services/reservation.service';
+import { RenewalService } from '../../../../core/services/renewal.service';
 import { StudentDashboardService } from '../../services/student.services';
 import { StudentDashboardComponent } from './student-dashboard.component';
 

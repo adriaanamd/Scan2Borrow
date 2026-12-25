@@ -1,0 +1,44 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { ApiClient } from '../../../../core/api/api-client';
+import { SessionService } from '../../../../core/auth/session.service';
+import { StudentSettingsService } from '../../services/student.services';
+import { StudentSettingsComponent } from './student-settings.component';
+
+describe('StudentSettingsComponent', () => {
+  it('loads profile and submits profile change approval request', async () => {
+    const settingsMock = {
+      profile: vi.fn().mockResolvedValue({
+        ok: true,
+        data: {
+          user: { firstname: 'Ada', lastname: 'Lovelace', email: 'ada@example.com', contact_no: '09170000001', course: 'BSIT', year_level: 3 },
+          pending_requests: [{ id: 3, status: 'pending', submitted_at: '2026-12-24' }],
+        },
+      }),
+      submitProfile: vi.fn().mockResolvedValue({ ok: true, message: 'Change request submitted for approval.' }),
+    };
+
+    await TestBed.configureTestingModule({
+      imports: [StudentSettingsComponent],
+      providers: [
+        provideRouter([]),
+        { provide: StudentSettingsService, useValue: settingsMock },
+        { provide: ApiClient, useValue: { get: vi.fn().mockResolvedValue({ ok: true, data: {} }), post: vi.fn() } },
+        { provide: SessionService, useValue: { identity: () => ({ role: 'student', name: 'Ada Lovelace' }) } },
+      ],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(StudentSettingsComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.form.firstname).toBe('Ada');
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('pending');
+
+    await fixture.componentInstance.submit();
+    fixture.detectChanges();
+    expect(settingsMock.submitProfile).toHaveBeenCalled();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('submitted for approval');
+  });
+});

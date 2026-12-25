@@ -31,13 +31,62 @@ export class ApiClient {
     return this.document.querySelector<HTMLMetaElement>('meta[name="csrf"]')?.content || '';
   }
 
+  private setCsrf(token: string): void {
+    if (!token) return;
+    let meta = this.document.querySelector<HTMLMetaElement>('meta[name="csrf"]');
+    if (!meta) {
+      meta = this.document.createElement('meta');
+      meta.name = 'csrf';
+      this.document.head.appendChild(meta);
+    }
+    meta.content = token;
+  }
+
+  private async ensureCsrf(): Promise<string> {
+    const existing = this.csrf();
+    if (existing) return existing;
+
+    const response = await this.fetchImpl(this.baseUrl + '/scan2borrow/api/auth/session', {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      credentials: 'same-origin',
+    });
+    const payload = await this.parseJson<{ csrf?: string }>(response, '/scan2borrow/api/auth/session');
+    const token = String(payload?.data?.csrf || '');
+    this.setCsrf(token);
+    return token;
+  }
+
+  private async parseJson<T>(response: Response, path: string): Promise<ApiPayload<T>> {
+    const contentType = response.headers?.get?.('content-type') || '';
+    if (typeof response.text === 'function') {
+      const raw = await response.text();
+      if (contentType && !contentType.toLowerCase().includes('json')) {
+        throw new ApiError(
+          `Expected JSON response from server (HTTP ${response.status}). Check that Apache routes ${path} to the Scan2Borrow PHP backend.`,
+          { status: response.status, payload: null },
+        );
+      }
+      try {
+        return (raw ? JSON.parse(raw) : {}) as ApiPayload<T>;
+      } catch {
+        throw new ApiError(
+          `Expected JSON response from server (HTTP ${response.status}). Check that Apache routes ${path} to the Scan2Borrow PHP backend.`,
+          { status: response.status, payload: null },
+        );
+      }
+    }
+    return (await response.json()) as ApiPayload<T>;
+  }
+
   async request<T = Record<string, unknown>>(
     path: string,
     { method = 'GET', body = null, headers = {}, signal }: ApiRequestOptions = {},
   ): Promise<ApiPayload<T>> {
     const requestHeaders: Record<string, string> = { Accept: 'application/json', ...headers };
     let requestBody: BodyInit | null = null;
-    const token = this.csrf();
+    const isMutating = method.toUpperCase() !== 'GET' && method.toUpperCase() !== 'HEAD';
+    const token = isMutating && body !== null ? await this.ensureCsrf() : this.csrf();
 
     if (body instanceof FormData) {
       body.append('csrf', token);
@@ -64,27 +113,7 @@ export class ApiClient {
       signal,
     });
 
-    const contentType = response.headers?.get?.('content-type') || '';
-    let payload: ApiPayload<T>;
-    if (typeof response.text === 'function') {
-      const raw = await response.text();
-      if (contentType && !contentType.toLowerCase().includes('json')) {
-        throw new ApiError(
-          `Expected JSON response from server (HTTP ${response.status}). Check that Apache routes ${path} to the Scan2Borrow PHP backend.`,
-          { status: response.status, payload: null },
-        );
-      }
-      try {
-        payload = (raw ? JSON.parse(raw) : {}) as ApiPayload<T>;
-      } catch {
-        throw new ApiError(
-          `Expected JSON response from server (HTTP ${response.status}). Check that Apache routes ${path} to the Scan2Borrow PHP backend.`,
-          { status: response.status, payload: null },
-        );
-      }
-    } else {
-      payload = (await response.json()) as ApiPayload<T>;
-    }
+    const payload = await this.parseJson<T>(response, path);
 
     if (!response.ok || payload.ok === false || payload.success === false) {
       throw new ApiError(payload.message || payload.errors?.[0] || 'Request failed.', {

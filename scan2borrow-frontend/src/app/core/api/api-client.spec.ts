@@ -97,4 +97,32 @@ describe('ApiClient', () => {
       message: expect.stringContaining('Expected JSON response'),
     });
   });
+
+  it('fetches and caches a csrf token from session when meta tag is empty on POST', async () => {
+    document.head.innerHTML = '<meta name="csrf" content="" />';
+    fetchMock
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        headers: { get: () => 'application/json' },
+        text: async () => JSON.stringify({ ok: true, data: { authenticated: false, csrf: 'fresh-csrf-999' } }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        headers: { get: () => 'application/json' },
+        text: async () => JSON.stringify({ ok: true, data: { redirect: '/student/dashboard' } }),
+      });
+
+    await client.post('/scan2borrow/api/auth/borrower/login', { barcode: '2024001' });
+
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      1,
+      '/scan2borrow/api/auth/session',
+      expect.objectContaining({ method: 'GET', credentials: 'same-origin' }),
+    );
+    const [, postInit] = fetchMock.mock.calls[1];
+    expect(postInit.body.get('csrf')).toBe('fresh-csrf-999');
+    expect(document.querySelector<HTMLMetaElement>('meta[name="csrf"]')?.content).toBe('fresh-csrf-999');
+  });
 });

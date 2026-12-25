@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { INSTITUTIONAL_TOKENS } from '../../../../core/theme/institutional-tokens';
+import { appRoutePath } from '../../../../core/utils/security';
 import { AuthBrandComponent } from '../../../../shared/components/auth-brand/auth-brand.component';
 import { UiIconComponent } from '../../../../shared/components/ui-icon/ui-icon.component';
 import { AuthService } from '../../services/auth.service';
@@ -94,7 +95,7 @@ export class LoginComponent {
         throw new Error(response.errors?.[0] || 'Login failed.');
       }
       if (data?.redirect) {
-        globalThis.location.href = data.redirect;
+        await this.router.navigateByUrl(appRoutePath(data.redirect, '/student/dashboard'));
       }
     } catch (error) {
       this.errorMessage.set(error instanceof Error ? error.message : 'Login failed.');

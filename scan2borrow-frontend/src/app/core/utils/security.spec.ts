@@ -1,4 +1,4 @@
-import { escapeHtml, safePath } from './security';
+import { appRoutePath, escapeHtml, safePath } from './security';
 
 describe('security helpers', () => {
   it('escapes HTML special characters safely', () => {
@@ -16,5 +16,12 @@ describe('security helpers', () => {
     expect(safePath('javascript:alert(1)')).toBe('#');
     expect(safePath('relative/path')).toBe('#');
     expect(safePath(null)).toBe('#');
+  });
+
+  it('strips /scan2borrow and /school/scan2borrow prefixes from backend redirects', () => {
+    expect(appRoutePath('/school/scan2borrow/student/dashboard')).toBe('/student/dashboard');
+    expect(appRoutePath('/scan2borrow/staff/dashboard')).toBe('/staff/dashboard');
+    expect(appRoutePath('/teacher/dashboard')).toBe('/teacher/dashboard');
+    expect(appRoutePath('//evil.example', '/login')).toBe('/login');
   });
 });

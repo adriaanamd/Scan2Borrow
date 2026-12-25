@@ -36,7 +36,15 @@ describe('StaffCirculationComponent', () => {
 
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Ada Lovelace');
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('BK-100');
+    expect((fixture.nativeElement as HTMLElement).querySelector('[data-queue-count]')?.textContent?.trim()).toBe('1');
 
+    fixture.componentInstance.clearQueue();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.queuedBarcodes().length).toBe(0);
+    expect((fixture.nativeElement as HTMLElement).querySelector('app-empty-state')).toBeTruthy();
+
+    fixture.componentInstance.bookBarcode = 'BK-100';
+    fixture.componentInstance.addBookBarcode();
     await fixture.componentInstance.checkout();
     expect(circMock.borrow).toHaveBeenCalledWith({
       borrowerBarcode: 'STU-012',

@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AppShellComponent } from '../../../../core/layout/app-shell.component';
 import { formatDate, formatPeso, statusClass } from '../../../../core/utils/formatters';
+import { BarcodeComponent } from '../../../../shared/components/barcode/barcode.component';
 import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
 import { RenewalModalComponent } from '../../../../shared/components/renewal-modal/renewal-modal.component';
 import { ReservationQueueComponent } from '../../../../shared/components/reservation-queue/reservation-queue.component';
@@ -29,6 +30,7 @@ interface TeacherStats {
     FormsModule,
     RouterLink,
     AppShellComponent,
+    BarcodeComponent,
     EmptyStateComponent,
     RenewalModalComponent,
     ReservationQueueComponent,
@@ -53,6 +55,7 @@ interface TeacherStats {
             </div>
             <div class="libcard">
               <div class="libcard-top"><span>Faculty Card</span><span>S2B</span></div>
+              <app-barcode elementId="lib-barcode" [value]="user()?.barcode || ''" />
               <div class="libcard-id">{{ user()?.barcode || '' }}</div>
             </div>
           </div>

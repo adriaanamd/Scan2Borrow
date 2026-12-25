@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { AppShellComponent } from '../../../../core/layout/app-shell.component';
 import { formatDate, formatPeso, statusClass } from '../../../../core/utils/formatters';
 import { resolveMediaUrl } from '../../../../core/utils/media';
+import { BarcodeComponent } from '../../../../shared/components/barcode/barcode.component';
 import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
 import { RenewalModalComponent } from '../../../../shared/components/renewal-modal/renewal-modal.component';
 import { ReservationQueueComponent } from '../../../../shared/components/reservation-queue/reservation-queue.component';
@@ -28,6 +29,7 @@ interface DashboardStats {
     FormsModule,
     RouterLink,
     AppShellComponent,
+    BarcodeComponent,
     EmptyStateComponent,
     RenewalModalComponent,
     ReservationQueueComponent,
@@ -64,6 +66,7 @@ interface DashboardStats {
             </div>
             <div class="libcard student-dashboard__library-card">
               <div class="libcard-top"><span>Library Card</span><span>S2B</span></div>
+              <app-barcode elementId="lib-barcode" [value]="user()?.barcode || ''" />
               <div class="libcard-id" id="borrower-barcode">{{ user()?.barcode || '' }}</div>
             </div>
           </div>

@@ -298,3 +298,13 @@ a:focus-visible {
 .sidebar-nav {
   overflow-y: auto;
 }
+app-barcode {
+  display: block;
+  text-align: center;
+}
+.barcode-svg {
+  display: block;
+  height: auto;
+  margin: 0 auto;
+  max-width: 100%;
+}

@@ -1,6 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ApiClient } from '../../../../core/api/api-client';
+import { BarcodeComponent } from '../../../../shared/components/barcode/barcode.component';
 
 interface BarcodeLabel {
   barcode: string;
@@ -9,6 +10,7 @@ interface BarcodeLabel {
 
 @Component({
   selector: 'app-barcodes-page',
+  imports: [BarcodeComponent],
   template: `
     <div class="barcodes-page container py-4">
       <div class="d-flex justify-content-between align-items-center mb-4 d-print-none">
@@ -25,9 +27,10 @@ interface BarcodeLabel {
         <div class="row g-3">
           @for (label of labels(); track label.barcode) {
             <div class="col-6 col-md-4 col-lg-3">
-              <div class="card p-3 text-center">
+              <div class="card p-3 text-center barcode-label">
                 <div class="small fw-semibold text-truncate mb-1">{{ label.title || 'Scan2Borrow' }}</div>
-                <code class="fs-6">{{ label.barcode }}</code>
+                <app-barcode [value]="label.barcode" [height]="48" [width]="1.6" />
+                <code class="fs-6 mt-1">{{ label.barcode }}</code>
               </div>
             </div>
           }

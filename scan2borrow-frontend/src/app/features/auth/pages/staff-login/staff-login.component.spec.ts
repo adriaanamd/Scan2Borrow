@@ -25,4 +25,22 @@ describe('StaffLoginComponent', () => {
     expect(authMock.loginStaff).toHaveBeenCalledWith({ barcode: 'ADMIN001', password: 'wrong' });
     expect(el.querySelector('#login-error')?.textContent).toContain('Invalid credentials.');
   });
+
+  it('toggles password visibility for staff login accessibility', async () => {
+    await TestBed.configureTestingModule({
+      imports: [StaffLoginComponent],
+      providers: [provideRouter([]), { provide: AuthService, useValue: { loginStaff: vi.fn() } }],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(StaffLoginComponent);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const input = el.querySelector('#staff-password') as HTMLInputElement;
+    const toggle = el.querySelector('[data-toggle-password]') as HTMLButtonElement;
+
+    expect(input.type).toBe('password');
+    toggle.click();
+    fixture.detectChanges();
+    expect(input.type).toBe('text');
+  });
 });

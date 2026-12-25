@@ -53,4 +53,12 @@ describe('LoginComponent', () => {
       'Invalid ID barcode.',
     );
   });
+
+  it('displays institutional borrower support guidance and SVG staff link icon', () => {
+    const fixture = TestBed.createComponent(LoginComponent);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.auth-institution-note')?.textContent).toContain('Binalbagan Catholic College');
+    expect(el.querySelector('a[href="/staff/login"] app-ui-icon')).toBeTruthy();
+  });
 });

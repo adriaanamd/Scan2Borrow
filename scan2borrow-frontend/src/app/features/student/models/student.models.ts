@@ -1,6 +1,7 @@
 export interface StudentUser {
   id?: number;
   barcode?: string;
+  name?: string;
   firstname?: string;
   middlename?: string;
   lastname?: string;
@@ -9,6 +10,7 @@ export interface StudentUser {
   year_level?: string | number;
   email?: string;
   contact_no?: string;
+  photo?: string;
   photo_path?: string;
 }
 

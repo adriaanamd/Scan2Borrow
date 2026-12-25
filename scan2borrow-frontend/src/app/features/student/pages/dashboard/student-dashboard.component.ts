@@ -13,8 +13,11 @@ import { StudentLoan, StudentUser } from '../../models/student.models';
 import { StudentDashboardService } from '../../services/student.services';
 
 interface DashboardStats {
+  active?: number;
   active_count?: number;
+  overdue?: number;
   overdue_count?: number;
+  fines?: number;
   fine_total?: number;
   on_time_rate?: number;
 }
@@ -54,7 +57,7 @@ interface DashboardStats {
                 <button type="button" class="btn btn-light d-inline-flex align-items-center gap-1" (click)="returnOpen.set(true)">
                   <app-ui-icon name="return" size="sm" /><span>Return a Book</span>
                 </button>
-                <a routerLink="/student/search" class="btn btn-outline-light d-inline-flex align-items-center gap-1">
+                <a routerLink="/student/search" class="btn hero-secondary-btn d-inline-flex align-items-center gap-1">
                   <app-ui-icon name="search" size="sm" /><span>Browse Catalog</span>
                 </a>
               </div>
@@ -76,19 +79,19 @@ interface DashboardStats {
           <div class="col-lg-3 col-6">
             <div class="stat-card student-dashboard__stat">
               <div class="icon"><app-ui-icon name="books" size="sm" /></div>
-              <div><div class="label">Currently Borrowed</div><div class="value" id="active-count">{{ stats().active_count || 0 }}</div></div>
+              <div><div class="label">Currently Borrowed</div><div class="value" id="active-count">{{ activeCount() }}</div></div>
             </div>
           </div>
           <div class="col-lg-3 col-6">
             <div class="stat-card stat-danger student-dashboard__stat">
               <div class="icon"><app-ui-icon name="warning" size="sm" /></div>
-              <div><div class="label">Overdue</div><div class="value" id="overdue-count">{{ stats().overdue_count || 0 }}</div></div>
+              <div><div class="label">Overdue</div><div class="value" id="overdue-count">{{ overdueCount() }}</div></div>
             </div>
           </div>
           <div class="col-lg-3 col-6">
             <div class="stat-card stat-warning student-dashboard__stat">
               <div class="icon"><app-ui-icon name="key" size="sm" /></div>
-              <div><div class="label">Pending Fines</div><div class="value" id="fine-total">{{ peso(stats().fine_total) }}</div></div>
+              <div><div class="label">Pending Fines</div><div class="value" id="fine-total">{{ peso(fineTotal()) }}</div></div>
             </div>
           </div>
           <div class="col-lg-3 col-6">
@@ -210,9 +213,13 @@ export class StudentDashboardComponent implements OnInit {
   borrowDueDate = '';
   returnInput = '';
 
+  readonly activeCount = computed(() => Number(this.stats().active ?? this.stats().active_count ?? 0));
+  readonly overdueCount = computed(() => Number(this.stats().overdue ?? this.stats().overdue_count ?? 0));
+  readonly fineTotal = computed(() => Number(this.stats().fines ?? this.stats().fine_total ?? 0));
+
   readonly userName = computed(() => {
     const u = this.user();
-    return u?.full_name || [u?.firstname, u?.lastname].filter(Boolean).join(' ') || 'Student';
+    return u?.name || u?.full_name || [u?.firstname, u?.lastname].filter(Boolean).join(' ') || 'Student';
   });
 
   readonly userMeta = computed(() => {
@@ -220,7 +227,7 @@ export class StudentDashboardComponent implements OnInit {
     return [u?.course, u?.year_level ? `Year ${u.year_level}` : ''].filter(Boolean).join(' · ');
   });
 
-  readonly avatarUrl = computed(() => resolveMediaUrl(this.user()?.photo_path));
+  readonly avatarUrl = computed(() => resolveMediaUrl(this.user()?.photo || this.user()?.photo_path));
   readonly initials = computed(() =>
     this.userName()
       .split(/\s+/)
@@ -240,11 +247,13 @@ export class StudentDashboardComponent implements OnInit {
       const data = (response.data || {}) as {
         user?: StudentUser;
         stats?: DashboardStats;
+        current_loans?: StudentLoan[];
         active_loans?: StudentLoan[];
       };
       this.user.set(data.user || null);
       this.stats.set(data.stats || {});
-      this.activeLoans.set(Array.isArray(data.active_loans) ? data.active_loans : []);
+      const loans = data.current_loans ?? data.active_loans ?? [];
+      this.activeLoans.set(Array.isArray(loans) ? loans : []);
       await this.reservationQueue()?.load();
     } catch (error) {
       this.showError(error instanceof Error ? error.message : 'Unable to load dashboard.');

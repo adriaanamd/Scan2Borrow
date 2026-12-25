@@ -267,3 +267,34 @@ a:focus-visible {
   display: flex;
   gap: 8px;
 }
+
+/* Dashboard visual fixes: real initials, readable hero secondary CTA, aligned KPI cards, scrollable nav */
+.hero-card .avatar-placeholder {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.hero-card .avatar-placeholder::before {
+  content: none;
+}
+.hero-card .hero-secondary-btn,
+.hero-card a.hero-secondary-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #fff !important;
+}
+.hero-card .hero-secondary-btn:hover,
+.hero-card .hero-secondary-btn:focus {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #fff;
+  color: #fff !important;
+}
+.stat-card {
+  align-items: center;
+}
+.stat-card .icon {
+  margin-top: 0;
+}
+.sidebar-nav {
+  overflow-y: auto;
+}

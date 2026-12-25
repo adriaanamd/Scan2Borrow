@@ -14,8 +14,11 @@ import { TeacherUser } from '../../models/teacher.models';
 import { TeacherDashboardService } from '../../services/teacher.services';
 
 interface TeacherStats {
+  active?: number;
   active_count?: number;
+  overdue?: number;
   overdue_count?: number;
+  fines?: number;
   fine_total?: number;
   on_time_rate?: number;
 }
@@ -62,9 +65,9 @@ interface TeacherStats {
         }
 
         <div class="row g-3 mb-4 borrower-dashboard__stats">
-          <div class="col-lg-3 col-6"><div class="stat-card"><div class="icon"><app-ui-icon name="books" size="sm" /></div><div><div class="label">Currently Borrowed</div><div class="value">{{ stats().active_count || 0 }}</div></div></div></div>
-          <div class="col-lg-3 col-6"><div class="stat-card stat-danger"><div class="icon"><app-ui-icon name="warning" size="sm" /></div><div><div class="label">Overdue</div><div class="value">{{ stats().overdue_count || 0 }}</div></div></div></div>
-          <div class="col-lg-3 col-6"><div class="stat-card stat-warning"><div class="icon"><app-ui-icon name="key" size="sm" /></div><div><div class="label">Pending Fines</div><div class="value">{{ peso(stats().fine_total) }}</div></div></div></div>
+          <div class="col-lg-3 col-6"><div class="stat-card"><div class="icon"><app-ui-icon name="books" size="sm" /></div><div><div class="label">Currently Borrowed</div><div class="value">{{ activeCount() }}</div></div></div></div>
+          <div class="col-lg-3 col-6"><div class="stat-card stat-danger"><div class="icon"><app-ui-icon name="warning" size="sm" /></div><div><div class="label">Overdue</div><div class="value">{{ overdueCount() }}</div></div></div></div>
+          <div class="col-lg-3 col-6"><div class="stat-card stat-warning"><div class="icon"><app-ui-icon name="key" size="sm" /></div><div><div class="label">Pending Fines</div><div class="value">{{ peso(fineTotal()) }}</div></div></div></div>
           <div class="col-lg-3 col-6"><div class="stat-card stat-success"><div class="icon"><app-ui-icon name="check" size="sm" /></div><div><div class="label">On-Time Rate</div><div class="value">{{ stats().on_time_rate ?? 100 }}%</div></div></div></div>
         </div>
 
@@ -137,9 +140,13 @@ export class TeacherDashboardComponent implements OnInit {
   readonly errorState = signal(false);
   returnInput = '';
 
+  readonly activeCount = computed(() => Number(this.stats().active ?? this.stats().active_count ?? 0));
+  readonly overdueCount = computed(() => Number(this.stats().overdue ?? this.stats().overdue_count ?? 0));
+  readonly fineTotal = computed(() => Number(this.stats().fines ?? this.stats().fine_total ?? 0));
+
   readonly userName = computed(() => {
     const u = this.user();
-    return u?.full_name || [u?.firstname, u?.lastname].filter(Boolean).join(' ') || 'Teacher';
+    return u?.name || u?.full_name || [u?.firstname, u?.lastname].filter(Boolean).join(' ') || 'Teacher';
   });
   readonly userMeta = computed(() => [this.user()?.department, this.user()?.position].filter(Boolean).join(' · '));
   readonly initials = computed(() =>
@@ -156,11 +163,13 @@ export class TeacherDashboardComponent implements OnInit {
       const data = (response.data || {}) as {
         user?: TeacherUser;
         stats?: TeacherStats;
+        current_loans?: StudentLoan[];
         active_loans?: StudentLoan[];
       };
       this.user.set(data.user || null);
       this.stats.set(data.stats || {});
-      this.activeLoans.set(Array.isArray(data.active_loans) ? data.active_loans : []);
+      const loans = data.current_loans ?? data.active_loans ?? [];
+      this.activeLoans.set(Array.isArray(loans) ? loans : []);
       await this.reservationQueue()?.load();
     } catch (error) {
       this.showError(error instanceof Error ? error.message : 'Unable to load dashboard.');

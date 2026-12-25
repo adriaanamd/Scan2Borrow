@@ -22,9 +22,18 @@ import { AuthService } from '../../services/auth.service';
             <div id="form-error" class="alert alert-danger" [hidden]="!errorMessage()">{{ errorMessage() }}</div>
             <form (ngSubmit)="submit()" id="guest-reg-form" autocomplete="off">
               <nav class="registration-progress guest-registration-progress" aria-label="Guest registration progress">
-                <span class="registration-progress-step" [class.is-current]="step() === 'details'" [class.is-complete]="step() === 'photo'"><b>01</b> Your details</span>
+                <span
+                  class="registration-progress-step"
+                  [class.is-current]="step() === 'details'"
+                  [class.is-complete]="step() === 'photo'"
+                  [attr.aria-current]="step() === 'details' ? 'step' : null"
+                ><b>01</b> Your details</span>
                 <span class="registration-progress-line"></span>
-                <span class="registration-progress-step" [class.is-current]="step() === 'photo'"><b>02</b> Visitor photo</span>
+                <span
+                  class="registration-progress-step"
+                  [class.is-current]="step() === 'photo'"
+                  [attr.aria-current]="step() === 'photo' ? 'step' : null"
+                ><b>02</b> Visitor photo</span>
               </nav>
 
               @if (step() === 'details') {

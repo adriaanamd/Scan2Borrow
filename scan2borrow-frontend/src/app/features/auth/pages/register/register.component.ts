@@ -30,17 +30,20 @@ export type RegistrationStep = 'role' | 'details' | 'photo';
                   class="registration-progress-step"
                   [class.is-current]="step() === 'role'"
                   [class.is-complete]="step() !== 'role'"
+                  [attr.aria-current]="step() === 'role' ? 'step' : null"
                 ><b>01</b> Account type</span>
                 <span class="registration-progress-line"></span>
                 <span
                   class="registration-progress-step"
                   [class.is-current]="step() === 'details'"
                   [class.is-complete]="step() === 'photo'"
+                  [attr.aria-current]="step() === 'details' ? 'step' : null"
                 ><b>02</b> Your details</span>
                 <span class="registration-progress-line"></span>
                 <span
                   class="registration-progress-step"
                   [class.is-current]="step() === 'photo'"
+                  [attr.aria-current]="step() === 'photo' ? 'step' : null"
                 ><b>03</b> ID photo</span>
               </nav>
 

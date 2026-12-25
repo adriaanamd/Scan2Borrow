@@ -2,11 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Audit\Infrastructure\Persistence;
 
-use App\Application\DTO\CopyHistoryResult;
-use App\Domain\Audit\AuditEvent;
+use App\Modules\Audit\Application\DTO\CopyHistoryResult;
+use App\Modules\Audit\Domain\AuditEvent;
+use App\Modules\Audit\Domain\Ports\AuditEventRepositoryInterface;
 use PDO;
+
+
 
 final class PdoAuditEventRepository implements AuditEventRepositoryInterface
 {
@@ -172,7 +175,7 @@ final class PdoAuditEventRepository implements AuditEventRepositoryInterface
 
     private function eventLabel(string $type): string
     {
-        foreach (\App\Domain\Audit\AuditEventType::cases() as $eventType) {
+        foreach (\App\Modules\Audit\Domain\AuditEventType::cases() as $eventType) {
             if ($eventType->value === $type) {
                 return $eventType->label();
             }

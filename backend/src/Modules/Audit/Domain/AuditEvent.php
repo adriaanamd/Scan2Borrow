@@ -2,11 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Domain\Audit;
+namespace App\Modules\Audit\Domain;
 
-use App\Domain\Book\BookStatus;
+use App\Modules\Catalog\Domain\BookStatus;
 use DateTimeImmutable;
 use InvalidArgumentException;
+
 
 final readonly class AuditEvent
 {

@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Routing;
+namespace App\Modules\Audit\Presentation\Routing;
 
-use App\Http\Controllers\CopyHistoryController;
+use App\Shared\Presentation\Routing\Route;
+use App\Modules\Audit\Presentation\Controllers\CopyHistoryController;
+
 
 final class CopyHistoryRouteTable
 {

@@ -2,11 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Audit\Application\Services;
 
-use App\Application\DTO\CopyHistoryResult;
-use App\Infrastructure\Persistence\AuditEventRepositoryInterface;
+use App\Modules\Audit\Application\DTO\CopyHistoryResult;
+use App\Modules\Audit\Domain\Ports\AuditEventRepositoryInterface;
 use InvalidArgumentException;
+
 
 final readonly class CopyHistoryService
 {

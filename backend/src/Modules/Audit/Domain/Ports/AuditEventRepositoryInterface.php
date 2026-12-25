@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Audit\Domain\Ports;
 
-use App\Application\DTO\CopyHistoryResult;
-use App\Domain\Audit\AuditEvent;
+use App\Modules\Audit\Application\DTO\CopyHistoryResult;
+use App\Modules\Audit\Domain\AuditEvent;
+
 
 interface AuditEventRepositoryInterface
 {

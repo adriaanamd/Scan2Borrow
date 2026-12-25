@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Domain\Audit;
+namespace App\Modules\Audit\Domain;
 
 enum AuditEventType: string
 {

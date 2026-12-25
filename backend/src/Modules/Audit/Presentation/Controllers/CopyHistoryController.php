@@ -2,14 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers;
+namespace App\Modules\Audit\Presentation\Controllers;
 
-use App\Application\Services\CopyHistoryService;
-use App\Application\Services\SessionService;
-use App\Domain\Auth\Role;
-use App\Http\Requests\ServerRequest;
-use App\Http\Responses\JsonResponse;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Shared\Presentation\Responses\JsonResponse;
+use App\Modules\Audit\Application\Services\CopyHistoryService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\Role;
 use InvalidArgumentException;
+
 
 final readonly class CopyHistoryController
 {

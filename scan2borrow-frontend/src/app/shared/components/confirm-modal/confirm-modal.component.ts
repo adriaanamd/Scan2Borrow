@@ -25,7 +25,7 @@ import { ConfirmationService } from '../../../core/services/confirmation.service
               </h2>
               <button
                 type="button"
-                class="btn-close"
+                class="btn-close btn-close-white"
                 aria-label="Close"
                 data-confirm-cancel="true"
                 [disabled]="modal.processing"

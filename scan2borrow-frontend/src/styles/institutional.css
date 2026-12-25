@@ -1,0 +1,269 @@
+/* Institutional UI/UX Enhancement Layer — Binalbagan Catholic College Library */
+:root {
+  --inst-surface-subtle: #f6f9fc;
+  --inst-border-muted: #d8e2ec;
+  --inst-focus-ring: 0 0 0 3px rgba(212, 167, 44, 0.55);
+  --inst-radius-card: 8px;
+  --inst-elevation-sm: 0 1px 2px rgba(16, 47, 82, 0.06), 0 4px 12px rgba(16, 47, 82, 0.04);
+  --inst-elevation-md: 0 8px 24px rgba(16, 47, 82, 0.09);
+}
+
+/* Keyboard skip link */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 2000;
+  background: var(--navy);
+  color: #fff;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  padding: 10px 16px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 12px;
+  color: #fff;
+  outline: none;
+  box-shadow: var(--inst-focus-ring);
+}
+
+/* Tabular numerals for institutional data tables, fines, barcodes, and KPIs */
+.stat-card .value,
+.table td,
+.libcard-id,
+code {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Institutional sidebar icon & section alignment */
+.sidebar-brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+.sidebar-brand-title {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 780;
+  letter-spacing: -0.02em;
+}
+.sidebar-brand-subtitle {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.sidebar-nav a .nav-icon::before {
+  display: none;
+}
+.sidebar-nav a .nav-icon {
+  font-size: 1rem;
+  flex: 0 0 18px;
+}
+.sidebar-institution-meta {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 11px;
+  line-height: 1.35;
+  padding: 12px 18px 16px;
+}
+
+/* Crisp SVG icon utility */
+.ui-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.ui-icon--sm {
+  width: 14px;
+  height: 14px;
+}
+.ui-icon--lg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Topbar institutional context & footer */
+.topbar-context {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.topbar-institution {
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.app-footer {
+  border-top: 1px solid var(--inst-border-muted);
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  margin-top: 32px;
+  padding: 18px clamp(22px, 3vw, 42px) 24px;
+}
+
+/* Semantic institutional status badges (WCAG AA contrast) */
+.inst-badge {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.72rem;
+  font-weight: 750;
+  gap: 5px;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  padding: 0.38rem 0.68rem;
+  white-space: nowrap;
+}
+.inst-badge__dot {
+  background: currentColor;
+  border-radius: 50%;
+  display: inline-block;
+  height: 6px;
+  width: 6px;
+}
+.inst-badge--success {
+  background: #eaf7ef;
+  border-color: #b4dfc4;
+  color: #1f5c3e;
+}
+.inst-badge--primary {
+  background: #e8f4fa;
+  border-color: #b4d5e6;
+  color: #074c73;
+}
+.inst-badge--warning {
+  background: #fff7df;
+  border-color: #e6cb7a;
+  color: #6b4900;
+}
+.inst-badge--danger {
+  background: #fff0ef;
+  border-color: #efb8b3;
+  color: #8b1e16;
+}
+.inst-badge--neutral {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+/* Stat card clickability & subtle elevation */
+a.stat-card {
+  color: inherit;
+  text-decoration: none;
+}
+.stat-card .icon::before {
+  display: none;
+}
+.stat-card .icon {
+  border-color: rgba(7, 89, 133, 0.25);
+  background: var(--sky);
+  border-radius: 5px;
+  font-size: 0.9rem;
+}
+
+/* Subtle institutional empty & loading states */
+.inst-state {
+  background: var(--inst-surface-subtle);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--inst-radius-card);
+  color: var(--muted);
+  padding: 28px 20px;
+  text-align: center;
+}
+.inst-state__icon {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  display: inline-flex;
+  height: 44px;
+  justify-content: center;
+  margin-bottom: 10px;
+  width: 44px;
+}
+
+/* Auth institutional cues */
+.auth-institution-note {
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.4;
+  margin-top: 14px;
+  text-align: center;
+}
+
+/* Filter toolbar summary */
+.catalog-toolbar-meta {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: space-between;
+}
+
+/* Print optimization for institutional receipts, reports, and barcode labels */
+@media print {
+  .sidebar,
+  .topbar,
+  .app-footer,
+  .skip-link,
+  .sidebar-backdrop,
+  .d-print-none {
+    display: none !important;
+  }
+  .main {
+    margin-left: 0 !important;
+  }
+  .content {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  body {
+    background: #fff !important;
+    background-image: none !important;
+  }
+  .card,
+  .table-card,
+  .soft-card {
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+  }
+}
+
+/* Smooth focus rings across interactive controls */
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+a:focus-visible {
+  box-shadow: var(--inst-focus-ring);
+  outline: 2px solid transparent;
+}
+
+/* Accessible toast styling */
+.toast .toast-body {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}

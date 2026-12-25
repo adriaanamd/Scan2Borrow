@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { ApiClient } from '../../../core/api/api-client';
-import { SessionService } from '../../../core/auth/session.service';
+import { ApiClient } from '../api/api-client';
+import { SessionService } from '../auth/session.service';
 import { AppShellComponent } from './app-shell.component';
 
 describe('AppShellComponent', () => {

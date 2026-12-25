@@ -22,6 +22,7 @@ describe('ConfirmModalComponent', () => {
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('[data-confirm-title]')?.textContent).toContain('Delete record?');
     expect(el.querySelector('[data-confirm-message-target]')?.textContent).toContain('Confirm permanent deletion.');
+    expect(el.querySelector('.modal-header .btn-close-white')).toBeTruthy();
 
     (el.querySelector('[data-confirm-confirm]') as HTMLButtonElement).click();
     expect(await promise).toBe(true);

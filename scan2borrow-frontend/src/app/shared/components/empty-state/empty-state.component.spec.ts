@@ -12,5 +12,7 @@ describe('EmptyStateComponent', () => {
     const text = (fixture.nativeElement as HTMLElement).textContent || '';
     expect(text).toContain('No results');
     expect(text).toContain('Try adjusting your search.');
+    expect((fixture.nativeElement as HTMLElement).querySelector('.inst-state')).toBeTruthy();
+    expect((fixture.nativeElement as HTMLElement).querySelector('app-ui-icon svg')).toBeTruthy();
   });
 });

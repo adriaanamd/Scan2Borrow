@@ -11,5 +11,6 @@ describe('LoadingStateComponent', () => {
     fixture.componentRef.setInput('message', 'Fetching catalog...');
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Fetching catalog...');
+    expect((fixture.nativeElement as HTMLElement).querySelector('[aria-live="polite"]')).toBeTruthy();
   });
 });

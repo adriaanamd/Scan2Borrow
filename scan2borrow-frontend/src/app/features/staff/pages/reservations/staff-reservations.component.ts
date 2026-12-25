@@ -1,5 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { AppShellComponent } from '../../../../core/layout/app-shell.component';
+import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
+import { StatusBadgeComponent } from '../../../../shared/components/status-badge/status-badge.component';
 import { StaffReservationService } from '../../services/staff-admin.services';
 
 interface StaffHold {
@@ -12,7 +14,7 @@ interface StaffHold {
 
 @Component({
   selector: 'app-staff-reservations-page',
-  imports: [AppShellComponent],
+  imports: [AppShellComponent, EmptyStateComponent, StatusBadgeComponent],
   template: `
     <app-shell title="Reservations">
       <div class="page-head">
@@ -25,7 +27,7 @@ interface StaffHold {
 
       <section class="table-card">
         @if (reservations().length === 0) {
-          <p class="text-muted mb-0">No active reservations.</p>
+          <app-empty-state icon="clock" title="No active reservations" message="Hold requests from borrowers will appear here in queue order." />
         } @else {
           <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
@@ -36,7 +38,7 @@ interface StaffHold {
                     <td>{{ item.queue_position || '—' }}</td>
                     <td><strong>{{ item.title }}</strong></td>
                     <td>{{ item.borrower_name || '—' }}</td>
-                    <td><span class="badge bg-light text-dark border">{{ item.status }}</span></td>
+                    <td><app-status-badge [status]="item.status || 'Pending'" /></td>
                     <td class="text-end">
                       <button type="button" class="btn btn-sm btn-primary" (click)="fulfil(item.id)">Fulfil</button>
                     </td>

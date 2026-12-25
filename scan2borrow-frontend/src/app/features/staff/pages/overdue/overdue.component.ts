@@ -1,6 +1,8 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { AppShellComponent } from '../../../../core/layout/app-shell.component';
 import { formatDate, formatPeso } from '../../../../core/utils/formatters';
+import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
+import { StatusBadgeComponent } from '../../../../shared/components/status-badge/status-badge.component';
 import { StaffOverdueService } from '../../services/staff-admin.services';
 
 interface OverdueLoanRow {
@@ -13,7 +15,7 @@ interface OverdueLoanRow {
 
 @Component({
   selector: 'app-overdue-page',
-  imports: [AppShellComponent],
+  imports: [AppShellComponent, EmptyStateComponent, StatusBadgeComponent],
   template: `
     <app-shell title="Overdue">
       <div class="page-head">
@@ -22,17 +24,18 @@ interface OverdueLoanRow {
 
       <section class="table-card">
         @if (rows().length === 0) {
-          <p class="text-muted mb-0">No overdue loans right now.</p>
+          <app-empty-state icon="check" title="No overdue loans" message="All active loans are currently within their due dates." />
         } @else {
           <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
-              <thead><tr><th>Borrower</th><th>Title</th><th>Due Date</th><th>Fine</th></tr></thead>
+              <thead><tr><th>Borrower</th><th>Title</th><th>Due Date</th><th>Status</th><th>Fine</th></tr></thead>
               <tbody>
                 @for (row of rows(); track row.id) {
-                  <tr>
+                  <tr class="row-overdue">
                     <td><strong>{{ row.borrower_name || '—' }}</strong></td>
                     <td>{{ row.title || '—' }}</td>
                     <td>{{ fmtDate(row.due_date) }}</td>
+                    <td><app-status-badge status="Overdue" /></td>
                     <td class="text-danger fw-semibold">{{ peso(row.fine_amount || 0) }}</td>
                   </tr>
                 }

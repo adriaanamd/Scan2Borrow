@@ -1,5 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { AppShellComponent } from '../../../../core/layout/app-shell.component';
+import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
+import { StatusBadgeComponent } from '../../../../shared/components/status-badge/status-badge.component';
 import { StaffGuestRequestService } from '../../services/staff-admin.services';
 
 interface GuestRequestRow {
@@ -11,7 +13,7 @@ interface GuestRequestRow {
 
 @Component({
   selector: 'app-guest-requests-page',
-  imports: [AppShellComponent],
+  imports: [AppShellComponent, EmptyStateComponent, StatusBadgeComponent],
   template: `
     <app-shell title="Guest Requests">
       <div class="guest-requests-page">
@@ -23,7 +25,7 @@ interface GuestRequestRow {
         }
         <section class="table-card">
           @if (requests().length === 0) {
-            <p class="text-muted mb-0">No pending guest requests.</p>
+            <app-empty-state icon="request" title="No pending guest requests" message="New visitor borrow and return requests will appear here." />
           } @else {
             <div class="table-responsive">
               <table class="table table-hover align-middle mb-0">
@@ -33,7 +35,7 @@ interface GuestRequestRow {
                     <tr>
                       <td><strong>{{ req.visitor_name || 'Guest' }}</strong></td>
                       <td>{{ req.title || '—' }}</td>
-                      <td><span class="badge bg-light text-dark border">{{ req.status }}</span></td>
+                      <td><app-status-badge [status]="req.status || 'Pending'" /></td>
                       <td class="text-end">
                         <button type="button" class="btn btn-sm btn-success me-1" (click)="review(req.id, 'approve')">Approve</button>
                         <button type="button" class="btn btn-sm btn-outline-danger" (click)="review(req.id, 'reject')">Reject</button>

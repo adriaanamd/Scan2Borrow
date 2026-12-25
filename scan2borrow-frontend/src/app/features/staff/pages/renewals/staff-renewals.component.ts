@@ -1,5 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { AppShellComponent } from '../../../../core/layout/app-shell.component';
+import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
+import { StatusBadgeComponent } from '../../../../shared/components/status-badge/status-badge.component';
 import { StaffRenewalService } from '../../services/staff-admin.services';
 
 interface StaffRenewal {
@@ -12,7 +14,7 @@ interface StaffRenewal {
 
 @Component({
   selector: 'app-staff-renewals-page',
-  imports: [AppShellComponent],
+  imports: [AppShellComponent, EmptyStateComponent, StatusBadgeComponent],
   template: `
     <app-shell title="Renewals">
       <div class="page-head">
@@ -25,7 +27,7 @@ interface StaffRenewal {
 
       <section class="table-card">
         @if (renewals().length === 0) {
-          <p class="text-muted mb-0">No renewal requests pending.</p>
+          <app-empty-state icon="check" title="All renewals reviewed" message="No renewal requests are waiting for staff decision." />
         } @else {
           <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
@@ -36,7 +38,7 @@ interface StaffRenewal {
                     <td><strong>{{ item.title }}</strong></td>
                     <td>{{ item.borrower_name || '—' }}</td>
                     <td>{{ item.reason || '—' }}</td>
-                    <td><span class="badge bg-light text-dark border">{{ item.status }}</span></td>
+                    <td><app-status-badge [status]="item.status || 'Pending'" /></td>
                     <td class="text-end">
                       <button type="button" class="btn btn-sm btn-success me-1" (click)="decide(item.id, 'approve')">Approve</button>
                       <button type="button" class="btn btn-sm btn-outline-danger" (click)="decide(item.id, 'reject')">Reject</button>

@@ -50,7 +50,8 @@ describe('StudentSearchComponent', () => {
 
   it('loads recommendations, performs search with tracking, and renders book actions', async () => {
     const fixture = TestBed.createComponent(StudentSearchComponent);
-    await fixture.componentInstance.loadRecommendations();
+    fixture.detectChanges();
+    await fixture.whenStable();
     fixture.componentInstance.query = 'architecture';
     await fixture.componentInstance.runSearch(true);
     fixture.detectChanges();

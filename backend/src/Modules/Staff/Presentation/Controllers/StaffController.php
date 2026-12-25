@@ -2,24 +2,25 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers;
+namespace App\Modules\Staff\Presentation\Controllers;
 
-use App\Application\Services\CsrfService;
-use App\Application\Services\GuestApprovalService;
-use App\Application\Services\BorrowerNotificationService;
-use App\Application\Services\PhotoStorageInterface;
-use App\Application\Services\ProfileChangeRequestService;
-use App\Application\Services\ReturnApprovalService;
-use App\Application\Services\SessionService;
-use App\Application\StaffCirculation\StaffCirculationBorrowRequest;
-use App\Application\StaffCirculation\StaffCirculationReturnRequest;
-use App\Application\StaffCirculation\StaffCirculationService;
-use App\Domain\Auth\StaffAccessPolicy;
-use App\Http\Requests\ServerRequest;
-use App\Http\Responses\JsonResponse;
-use App\Http\Responses\ResponseInterface;
-use App\Infrastructure\Persistence\StaffRepositoryInterface;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Shared\Presentation\Responses\JsonResponse;
+use App\Shared\Presentation\Responses\ResponseInterface;
+use App\Modules\Circulation\Application\Services\ReturnApprovalService;
+use App\Modules\Circulation\Application\StaffCirculationBorrowRequest;
+use App\Modules\Circulation\Application\StaffCirculationReturnRequest;
+use App\Modules\Circulation\Application\StaffCirculationService;
+use App\Modules\Guests\Application\Services\GuestApprovalService;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\StaffAccessPolicy;
+use App\Modules\Notifications\Application\Services\BorrowerNotificationService;
+use App\Modules\Profiles\Application\Ports\PhotoStorageInterface;
+use App\Modules\Profiles\Application\Services\ProfileChangeRequestService;
+use App\Modules\Staff\Domain\Ports\StaffRepositoryInterface;
 use InvalidArgumentException;
+
 
 final readonly class StaffController
 {

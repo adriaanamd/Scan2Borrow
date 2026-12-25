@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Routing;
+namespace App\Modules\Staff\Presentation\Routing;
 
-use App\Http\Controllers\StaffController;
-use App\Http\Controllers\ApiDocumentationController;
+use App\Shared\Presentation\Controllers\ApiDocumentationController;
+use App\Shared\Presentation\Routing\Route;
+use App\Modules\Staff\Presentation\Controllers\StaffController;
+
 
 final class StaffRouteTable
 {

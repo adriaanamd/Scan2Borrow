@@ -2,15 +2,20 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Staff\Infrastructure\Persistence;
 
-use App\Application\DTO\BorrowerContactNotification;
-use App\Application\Services\BorrowerContactNotificationInterface;
-use App\Domain\Audit\AuditEvent;
-use App\Domain\Audit\AuditEventType;
+use App\Modules\Audit\Domain\AuditEvent;
+use App\Modules\Audit\Domain\AuditEventType;
+use App\Modules\Audit\Domain\Ports\AuditEventRepositoryInterface;
+use App\Modules\Notifications\Application\DTO\BorrowerContactNotification;
+use App\Modules\Notifications\Application\Ports\BorrowerContactNotificationInterface;
+use App\Modules\Notifications\Domain\Ports\CirculationNotificationRepositoryInterface;
+use App\Modules\Staff\Domain\Ports\StaffRepositoryInterface;
 use DateTimeImmutable;
 use PDO;
 use RuntimeException;
+
+
 
 final class PdoStaffRepository implements StaffRepositoryInterface
 {

@@ -1,6 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AppShellComponent } from '../../../../core/layout/app-shell.component';
+import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
 import { StudentLoan } from '../../../student/models/student.models';
 import { BorrowerSummary } from '../../models/staff.models';
 import {
@@ -11,7 +12,7 @@ import {
 
 @Component({
   selector: 'app-staff-circulation-page',
-  imports: [FormsModule, AppShellComponent],
+  imports: [FormsModule, AppShellComponent, EmptyStateComponent],
   template: `
     <app-shell title="Circulation">
       <div class="circulation-page">
@@ -46,13 +47,27 @@ import {
 
           <div class="col-lg-7">
             <section class="soft-card mb-3">
-              <h3 class="h6 mb-3">2. Scan Copy Barcodes</h3>
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="h6 mb-0">
+                  2. Scan Copy Barcodes
+                  <span class="badge bg-primary ms-2" data-queue-count="true">{{ queuedBarcodes().length }}</span>
+                </h3>
+                @if (queuedBarcodes().length > 0) {
+                  <button type="button" class="btn btn-sm btn-outline-secondary" (click)="clearQueue()">Clear queue</button>
+                }
+              </div>
               <form class="d-flex gap-2 mb-3" (ngSubmit)="addBookBarcode()">
                 <input name="book_barcode" class="form-control" placeholder="Scan physical copy barcode" [(ngModel)]="bookBarcode" />
                 <button type="submit" class="btn btn-outline-primary">Add</button>
               </form>
 
-              @if (queuedBarcodes().length > 0) {
+              @if (queuedBarcodes().length === 0) {
+                <app-empty-state
+                  icon="circulation"
+                  title="Queue is empty"
+                  message="Scan one or more physical book copy barcodes to begin checkout."
+                />
+              } @else {
                 <ul class="list-group mb-3">
                   @for (code of queuedBarcodes(); track code) {
                     <li class="list-group-item d-flex justify-content-between align-items-center">
@@ -63,7 +78,7 @@ import {
                 </ul>
               }
 
-              <div class="row g-2 align-items-end">
+              <div class="row g-2 align-items-end mt-2">
                 <div class="col-sm-6">
                   <label class="form-label small fw-semibold" for="circ-due">Due Date (optional)</label>
                   <input id="circ-due" type="date" name="due_date" class="form-control" [(ngModel)]="dueDate" />
@@ -144,6 +159,10 @@ export class StaffCirculationComponent implements OnInit {
 
   removeBarcode(code: string): void {
     this.queuedBarcodes.update((list) => list.filter((b) => b !== code));
+  }
+
+  clearQueue(): void {
+    this.queuedBarcodes.set([]);
   }
 
   async checkout(): Promise<void> {

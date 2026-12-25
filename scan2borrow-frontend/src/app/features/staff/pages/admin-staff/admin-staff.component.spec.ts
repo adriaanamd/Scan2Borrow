@@ -29,8 +29,7 @@ describe('AdminStaffComponent', () => {
     }).compileComponents();
 
     const fixture = TestBed.createComponent(AdminStaffComponent);
-    fixture.detectChanges();
-    await fixture.whenStable();
+    await fixture.componentInstance.load();
     fixture.detectChanges();
 
     const text = (fixture.nativeElement as HTMLElement).textContent || '';

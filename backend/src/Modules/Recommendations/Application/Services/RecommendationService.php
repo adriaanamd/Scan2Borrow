@@ -2,12 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Recommendations\Application\Services;
 
-use App\Application\DTO\RecommendationResult;
-use App\Application\DTO\SearchProfile;
-use App\Infrastructure\Persistence\RecommendationRepositoryInterface;
-use App\Infrastructure\Persistence\SearchHistoryRepositoryInterface;
+use App\Modules\Recommendations\Application\DTO\RecommendationResult;
+use App\Modules\Recommendations\Application\DTO\SearchProfile;
+use App\Modules\Recommendations\Domain\Ports\RecommendationRepositoryInterface;
+use App\Modules\Recommendations\Domain\Ports\SearchHistoryRepositoryInterface;
+
 
 final class RecommendationService
 {

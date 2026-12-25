@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Recommendations\Domain\Ports;
 
-use App\Application\DTO\SearchProfile;
+use App\Modules\Recommendations\Application\DTO\SearchProfile;
+
 
 interface RecommendationRepositoryInterface
 {

@@ -2,10 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Recommendations\Infrastructure\Persistence;
 
-use App\Application\DTO\SearchProfile;
+use App\Modules\Recommendations\Application\DTO\SearchProfile;
+use App\Modules\Recommendations\Domain\Ports\RecommendationRepositoryInterface;
 use PDO;
+
+
 
 final readonly class PdoRecommendationRepository implements RecommendationRepositoryInterface
 {

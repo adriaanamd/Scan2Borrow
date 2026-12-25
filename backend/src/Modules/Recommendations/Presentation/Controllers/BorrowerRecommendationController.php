@@ -2,17 +2,18 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers;
+namespace App\Modules\Recommendations\Presentation\Controllers;
 
-use App\Application\Services\CsrfService;
-use App\Application\Services\RecommendationService;
-use App\Application\Services\SearchHistoryService;
-use App\Application\Services\SessionService;
-use App\Domain\Auth\Role;
-use App\Domain\Auth\SessionIdentity;
-use App\Http\Requests\ServerRequest;
-use App\Http\Responses\JsonResponse;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Shared\Presentation\Responses\JsonResponse;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Identity\Domain\SessionIdentity;
+use App\Modules\Recommendations\Application\Services\RecommendationService;
+use App\Modules\Recommendations\Application\Services\SearchHistoryService;
 use InvalidArgumentException;
+
 
 final readonly class BorrowerRecommendationController
 {

@@ -2,9 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Recommendations\Infrastructure\Persistence;
 
+use App\Modules\Recommendations\Domain\Ports\SearchHistoryRepositoryInterface;
 use PDO;
+
+
 
 final readonly class PdoSearchHistoryRepository implements SearchHistoryRepositoryInterface
 {

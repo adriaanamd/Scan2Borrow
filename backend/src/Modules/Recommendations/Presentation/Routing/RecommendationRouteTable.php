@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Routing;
+namespace App\Modules\Recommendations\Presentation\Routing;
 
-use App\Http\Controllers\BorrowerRecommendationController;
+use App\Shared\Presentation\Routing\Route;
+use App\Modules\Recommendations\Presentation\Controllers\BorrowerRecommendationController;
+
 
 final class RecommendationRouteTable
 {

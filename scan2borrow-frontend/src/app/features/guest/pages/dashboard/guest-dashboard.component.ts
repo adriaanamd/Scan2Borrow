@@ -1,6 +1,7 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AppShellComponent } from '../../../../core/layout/app-shell.component';
+import { UiIconComponent } from '../../../../shared/components/ui-icon/ui-icon.component';
 import { GuestVisitor } from '../../models/guest.models';
 import { GuestDashboardService } from '../../services/guest.services';
 
@@ -12,7 +13,7 @@ interface GuestStats {
 
 @Component({
   selector: 'app-guest-dashboard-page',
-  imports: [RouterLink, AppShellComponent],
+  imports: [RouterLink, AppShellComponent, UiIconComponent],
   template: `
     <app-shell title="My Dashboard" role="guest" [userLabel]="visitorName()">
       <div class="hero-card mb-4">
@@ -35,9 +36,9 @@ interface GuestStats {
       </div>
 
       <div class="row g-3 mb-4">
-        <div class="col-md-4"><div class="stat-card"><div class="icon"></div><div><div class="label">Borrowed Books</div><div class="value">{{ stats().active_count || 0 }}</div></div></div></div>
-        <div class="col-md-4"><div class="stat-card stat-warning"><div class="icon"></div><div><div class="label">Pending Requests</div><div class="value">{{ stats().pending_count || 0 }}</div></div></div></div>
-        <div class="col-md-4"><div class="stat-card stat-success"><div class="icon"></div><div><div class="label">Past Visits / Loans</div><div class="value">{{ stats().history_count || 0 }}</div></div></div></div>
+        <div class="col-md-4"><div class="stat-card"><div class="icon"><app-ui-icon name="books" size="sm" /></div><div><div class="label">Borrowed Books</div><div class="value">{{ stats().active_count || 0 }}</div></div></div></div>
+        <div class="col-md-4"><div class="stat-card stat-warning"><div class="icon"><app-ui-icon name="clock" size="sm" /></div><div><div class="label">Pending Requests</div><div class="value">{{ stats().pending_count || 0 }}</div></div></div></div>
+        <div class="col-md-4"><div class="stat-card stat-success"><div class="icon"><app-ui-icon name="history" size="sm" /></div><div><div class="label">Past Visits / Loans</div><div class="value">{{ stats().history_count || 0 }}</div></div></div></div>
       </div>
     </app-shell>
   `,

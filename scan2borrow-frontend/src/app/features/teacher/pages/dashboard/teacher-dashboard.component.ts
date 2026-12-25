@@ -3,8 +3,11 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AppShellComponent } from '../../../../core/layout/app-shell.component';
 import { formatDate, formatPeso, statusClass } from '../../../../core/utils/formatters';
+import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
 import { RenewalModalComponent } from '../../../../shared/components/renewal-modal/renewal-modal.component';
 import { ReservationQueueComponent } from '../../../../shared/components/reservation-queue/reservation-queue.component';
+import { StatusBadgeComponent } from '../../../../shared/components/status-badge/status-badge.component';
+import { UiIconComponent } from '../../../../shared/components/ui-icon/ui-icon.component';
 import { StudentLoan } from '../../../student/models/student.models';
 import { TeacherBorrowModalComponent } from '../../components/teacher-borrow-modal.component';
 import { TeacherUser } from '../../models/teacher.models';
@@ -23,9 +26,12 @@ interface TeacherStats {
     FormsModule,
     RouterLink,
     AppShellComponent,
+    EmptyStateComponent,
     RenewalModalComponent,
     ReservationQueueComponent,
+    StatusBadgeComponent,
     TeacherBorrowModalComponent,
+    UiIconComponent,
   ],
   template: `
     <div class="borrower-dashboard borrower-dashboard--teacher">
@@ -56,10 +62,10 @@ interface TeacherStats {
         }
 
         <div class="row g-3 mb-4 borrower-dashboard__stats">
-          <div class="col-lg-3 col-6"><div class="stat-card"><div class="icon"></div><div><div class="label">Currently Borrowed</div><div class="value">{{ stats().active_count || 0 }}</div></div></div></div>
-          <div class="col-lg-3 col-6"><div class="stat-card stat-danger"><div class="icon"></div><div><div class="label">Overdue</div><div class="value">{{ stats().overdue_count || 0 }}</div></div></div></div>
-          <div class="col-lg-3 col-6"><div class="stat-card stat-warning"><div class="icon"></div><div><div class="label">Pending Fines</div><div class="value">{{ peso(stats().fine_total) }}</div></div></div></div>
-          <div class="col-lg-3 col-6"><div class="stat-card stat-success"><div class="icon"></div><div><div class="label">On-Time Rate</div><div class="value">{{ stats().on_time_rate ?? 100 }}%</div></div></div></div>
+          <div class="col-lg-3 col-6"><div class="stat-card"><div class="icon"><app-ui-icon name="books" size="sm" /></div><div><div class="label">Currently Borrowed</div><div class="value">{{ stats().active_count || 0 }}</div></div></div></div>
+          <div class="col-lg-3 col-6"><div class="stat-card stat-danger"><div class="icon"><app-ui-icon name="warning" size="sm" /></div><div><div class="label">Overdue</div><div class="value">{{ stats().overdue_count || 0 }}</div></div></div></div>
+          <div class="col-lg-3 col-6"><div class="stat-card stat-warning"><div class="icon"><app-ui-icon name="key" size="sm" /></div><div><div class="label">Pending Fines</div><div class="value">{{ peso(stats().fine_total) }}</div></div></div></div>
+          <div class="col-lg-3 col-6"><div class="stat-card stat-success"><div class="icon"><app-ui-icon name="check" size="sm" /></div><div><div class="label">On-Time Rate</div><div class="value">{{ stats().on_time_rate ?? 100 }}%</div></div></div></div>
         </div>
 
         <section class="table-card mb-4">
@@ -68,7 +74,7 @@ interface TeacherStats {
             <a routerLink="/teacher/history" class="btn btn-sm btn-outline-primary">Borrowing History</a>
           </div>
           @if (activeLoans().length === 0) {
-            <p class="text-muted mb-0">No active faculty loans.</p>
+            <app-empty-state icon="books" title="No active faculty loans" message="Browse the faculty catalog to check out books." />
           } @else {
             <div class="table-responsive">
               <table class="table table-hover align-middle mb-0">
@@ -78,7 +84,7 @@ interface TeacherStats {
                     <tr>
                       <td><strong>{{ loan.title }}</strong></td>
                       <td>{{ fmtDate(loan.due_date) }}</td>
-                      <td><span class="badge bg-{{ badge(loan.status) }}">{{ loan.status }}</span></td>
+                      <td><app-status-badge [status]="loan.status" /></td>
                       <td class="text-end"><button type="button" class="btn btn-sm btn-outline-primary" (click)="openRenewal(loan)">Renew</button></td>
                     </tr>
                   }

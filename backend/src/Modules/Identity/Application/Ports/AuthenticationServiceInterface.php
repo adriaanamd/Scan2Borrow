@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Identity\Application\Ports;
 
-use App\Application\DTO\AuthenticationResult;
+use App\Modules\Identity\Application\DTO\AuthenticationResult;
+
 
 interface AuthenticationServiceInterface
 {

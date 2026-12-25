@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Session;
+namespace App\Modules\Identity\Infrastructure\Session;
+
+use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
 
 final class NativeSessionStore implements SessionStoreInterface
 {
@@ -14,6 +16,7 @@ final class NativeSessionStore implements SessionStoreInterface
                 'cookie_samesite' => 'Lax',
                 'use_strict_mode' => true,
             ]);
+
         }
     }
 

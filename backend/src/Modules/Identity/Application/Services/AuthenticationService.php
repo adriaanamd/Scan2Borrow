@@ -2,14 +2,17 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Identity\Application\Services;
 
-use App\Application\DTO\AuthenticationResult;
-use App\Domain\Auth\Principal;
-use App\Domain\Auth\Role;
-use App\Domain\Auth\UserAccount;
-use App\Infrastructure\Persistence\UserRepositoryInterface;
-use App\Infrastructure\Persistence\GuestIdentityRepositoryInterface;
+use App\Modules\Identity\Application\DTO\AuthenticationResult;
+use App\Modules\Identity\Application\Ports\AuthenticationServiceInterface;
+use App\Modules\Identity\Domain\Ports\GuestIdentityRepositoryInterface;
+use App\Modules\Identity\Domain\Ports\UserRepositoryInterface;
+use App\Modules\Identity\Domain\Principal;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Identity\Domain\UserAccount;
+
+
 
 final class AuthenticationService implements AuthenticationServiceInterface
 {
@@ -93,7 +96,7 @@ final class AuthenticationService implements AuthenticationServiceInterface
 
         $this->users->recordLoginSuccess($user->id(), $barcode);
 
-        $redirect = $user->accessProfile() === \App\Domain\Auth\StaffAccessProfile::LIBRARY_AIDE
+        $redirect = $user->accessProfile() === \App\Modules\Identity\Domain\StaffAccessProfile::LIBRARY_AIDE
             ? '/staff/aide/dashboard'
             : '/staff/dashboard';
 

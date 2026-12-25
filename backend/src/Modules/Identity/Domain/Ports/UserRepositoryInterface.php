@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Identity\Domain\Ports;
 
-use App\Domain\Auth\UserAccount;
+use App\Modules\Identity\Domain\UserAccount;
+
 
 interface UserRepositoryInterface
 {

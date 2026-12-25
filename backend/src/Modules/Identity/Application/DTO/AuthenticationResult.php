@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Application\DTO;
+namespace App\Modules\Identity\Application\DTO;
 
-use App\Domain\Auth\Role;
+use App\Modules\Identity\Domain\Role;
+
 
 final readonly class AuthenticationResult
 {

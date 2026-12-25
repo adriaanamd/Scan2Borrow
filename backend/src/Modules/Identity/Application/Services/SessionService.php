@@ -2,11 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Identity\Application\Services;
 
-use App\Domain\Auth\Principal;
-use App\Domain\Auth\SessionIdentity;
-use App\Infrastructure\Session\SessionStoreInterface;
+use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
+use App\Modules\Identity\Domain\Principal;
+use App\Modules\Identity\Domain\SessionIdentity;
+
 
 final class SessionService
 {

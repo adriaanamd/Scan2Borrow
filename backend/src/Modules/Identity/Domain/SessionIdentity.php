@@ -2,25 +2,31 @@
 
 declare(strict_types=1);
 
-namespace App\Domain\Auth;
+namespace App\Modules\Identity\Domain;
 
-final readonly class Principal
+final readonly class SessionIdentity
 {
     public function __construct(
-        private int $id,
+        private int $userId,
         private Role $role,
+        private string $sessionId,
         private ?StaffAccessProfile $accessProfile = null,
     ) {
     }
 
-    public function id(): int
+    public function userId(): int
     {
-        return $this->id;
+        return $this->userId;
     }
 
     public function role(): Role
     {
         return $this->role;
+    }
+
+    public function sessionId(): string
+    {
+        return $this->sessionId;
     }
 
     public function accessProfile(): ?StaffAccessProfile

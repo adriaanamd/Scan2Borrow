@@ -2,18 +2,19 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers;
+namespace App\Modules\Identity\Presentation\Controllers;
 
-use App\Application\DTO\AuthenticationResult;
-use App\Application\Services\AuthenticationServiceInterface;
-use App\Application\Services\CsrfService;
-use App\Application\Services\SessionService;
-use App\Domain\Auth\SessionIdentity;
-use App\Domain\Auth\Role;
-use App\Http\Requests\ServerRequest;
-use App\Http\Responses\JsonResponse;
-use App\Http\Responses\RedirectResponse;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Shared\Presentation\Responses\JsonResponse;
+use App\Shared\Presentation\Responses\RedirectResponse;
+use App\Modules\Identity\Application\DTO\AuthenticationResult;
+use App\Modules\Identity\Application\Ports\AuthenticationServiceInterface;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\Role;
+use App\Modules\Identity\Domain\SessionIdentity;
 use InvalidArgumentException;
+
 
 final readonly class AuthController
 {

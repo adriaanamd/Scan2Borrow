@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Identity\Domain\Ports;
 
-use App\Domain\Guest\VisitorAccount;
+use App\Modules\Guests\Domain\VisitorAccount;
+
 
 interface GuestIdentityRepositoryInterface
 {

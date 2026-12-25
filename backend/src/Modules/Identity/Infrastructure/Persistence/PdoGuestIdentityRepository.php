@@ -2,10 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Identity\Infrastructure\Persistence;
 
-use App\Domain\Guest\VisitorAccount;
+use App\Modules\Guests\Domain\VisitorAccount;
+use App\Modules\Identity\Domain\Ports\GuestIdentityRepositoryInterface;
 use PDO;
+
+
 
 final class PdoGuestIdentityRepository implements GuestIdentityRepositoryInterface
 {

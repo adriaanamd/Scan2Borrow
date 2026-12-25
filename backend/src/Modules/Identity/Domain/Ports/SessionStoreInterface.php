@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Session;
+namespace App\Modules\Identity\Domain\Ports;
 
 interface SessionStoreInterface
 {

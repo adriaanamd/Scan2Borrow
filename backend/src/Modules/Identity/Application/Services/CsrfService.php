@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Identity\Application\Services;
 
-use App\Infrastructure\Session\SessionStoreInterface;
+use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
 use InvalidArgumentException;
+
 
 final class CsrfService
 {

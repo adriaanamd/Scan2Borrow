@@ -23,6 +23,7 @@ describe('GuestRegistrationComponent', () => {
     fixture.componentInstance.step.set('photo');
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).querySelector('app-camera-capture')).toBeTruthy();
+    expect((fixture.nativeElement as HTMLElement).querySelector('[aria-current="step"]')).toBeTruthy();
 
     await fixture.componentInstance.submit();
     expect(authMock.registerGuest).toHaveBeenCalled();

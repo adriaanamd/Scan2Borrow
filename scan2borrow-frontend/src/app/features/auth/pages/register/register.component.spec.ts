@@ -33,5 +33,7 @@ describe('RegisterComponent', () => {
     fixture.componentInstance.step.set('photo');
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).querySelector('app-camera-capture')).toBeTruthy();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('clear photo');
+    expect((fixture.nativeElement as HTMLElement).querySelector('[aria-current="step"]')).toBeTruthy();
   });
 });

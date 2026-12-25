@@ -36,5 +36,6 @@ describe('GuestDashboardComponent', () => {
     expect(el.textContent).toContain('Juan Dela Cruz');
     expect(el.textContent).toContain('Research');
     expect(el.textContent).toContain('NAT-123');
+    expect(el.querySelectorAll('.stat-card app-ui-icon svg').length).toBe(3);
   });
 });

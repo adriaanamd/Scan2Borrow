@@ -43,6 +43,8 @@ describe('TeacherDashboardComponent', () => {
     expect(el.textContent).toContain('Dr. Turing');
     expect(el.textContent).toContain('CABAIT');
     expect(el.textContent).toContain('Computation');
+    expect(el.querySelector('app-status-badge .inst-badge--primary')).toBeTruthy();
+    expect(el.querySelectorAll('.stat-card app-ui-icon svg').length).toBe(4);
 
     fixture.componentInstance.returnInput = 'TXN-T1';
     await fixture.componentInstance.submitReturn();

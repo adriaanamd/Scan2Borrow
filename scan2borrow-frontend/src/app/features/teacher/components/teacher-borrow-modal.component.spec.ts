@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { TeacherDashboardService } from '../../services/teacher.services';
+import { TeacherDashboardService } from '../services/teacher.services';
 import { TeacherBorrowModalComponent } from './teacher-borrow-modal.component';
 
 describe('TeacherBorrowModalComponent', () => {

@@ -77,4 +77,19 @@ describe('AppShellComponent', () => {
     await fixture.whenStable();
     expect(apiMock.post).toHaveBeenCalledWith('/scan2borrow/api/student/notifications', { action: 'read_all' });
   });
+
+  it('renders skip-to-content link, BCC institution eyebrow, bell SVG icon, and institutional footer', () => {
+    const fixture = TestBed.createComponent(AppShellComponent);
+    fixture.componentRef.setInput('title', 'My Dashboard');
+    fixture.componentRef.setInput('role', 'student');
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+
+    const skip = el.querySelector('a.skip-link') as HTMLAnchorElement | null;
+    expect(skip?.getAttribute('href')).toBe('#main-content');
+    expect(el.querySelector('#main-content')).toBeTruthy();
+    expect(el.querySelector('.topbar-institution')?.textContent).toContain('Binalbagan Catholic College');
+    expect(el.querySelector('.borrower-notifications__toggle app-ui-icon')).toBeTruthy();
+    expect(el.querySelector('.app-footer')?.textContent).toContain('Binalbagan Catholic College');
+  });
 });

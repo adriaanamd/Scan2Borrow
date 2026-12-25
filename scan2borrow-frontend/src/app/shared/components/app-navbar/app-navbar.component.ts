@@ -1,6 +1,8 @@
 import { Component, computed, inject, input, output } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { ConfirmationService } from '../../../core/services/confirmation.service';
+import { INSTITUTIONAL_TOKENS } from '../../../core/theme/institutional-tokens';
+import { UiIconComponent } from '../ui-icon/ui-icon.component';
 
 export interface NavItem {
   path: string;
@@ -10,7 +12,7 @@ export interface NavItem {
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, UiIconComponent],
   host: {
     class: 'sidebar',
     id: 'app-sidebar',
@@ -18,17 +20,23 @@ export interface NavItem {
   },
   template: `
     <div class="sidebar-brand">
-      <span class="brand-mark">&#128218;</span><span>Scan2Borrow</span>
+      <span class="brand-mark" aria-hidden="true">S2B</span>
+      <div class="sidebar-brand-copy">
+        <span class="sidebar-brand-title">Scan2Borrow</span>
+        <span class="sidebar-brand-subtitle">Library System</span>
+      </div>
     </div>
     <nav class="sidebar-nav" [attr.aria-label]="navAriaLabel()">
       @for (item of items(); track item.path) {
         <a
           [routerLink]="item.path"
           routerLinkActive="active"
+          ariaCurrentWhenActive="page"
           [attr.data-nav-path]="item.path"
           (click)="navigate.emit()"
         >
-          <span class="nav-icon" aria-hidden="true">{{ item.icon }}</span>{{ item.label }}
+          <span class="nav-icon" aria-hidden="true"><app-ui-icon [name]="item.icon" /></span>
+          <span>{{ item.label }}</span>
         </a>
       }
       <a
@@ -37,13 +45,18 @@ export interface NavItem {
         data-confirm-action="logout"
         (click)="confirmLogout($event)"
       >
-        <span class="nav-icon" aria-hidden="true">&#9211;</span>Logout
+        <span class="nav-icon" aria-hidden="true"><app-ui-icon name="logout" /></span>
+        <span>Logout</span>
       </a>
     </nav>
+    <div class="sidebar-institution-meta">
+      <div>{{ institutionName }}</div>
+    </div>
   `,
 })
 export class AppNavbarComponent {
   private readonly confirmation = inject(ConfirmationService);
+  readonly institutionName = INSTITUTIONAL_TOKENS.institutionName;
 
   readonly role = input<string>('');
   readonly accessProfile = input<string>('');
@@ -62,61 +75,61 @@ export class AppNavbarComponent {
 
     if (role === 'student') {
       return [
-        { path: '/student/settings', label: 'Settings', icon: '\u2699' },
-        { path: '/student/dashboard', label: 'My Dashboard', icon: '\u{1F3E0}' },
-        { path: '/student/search', label: 'Search Books', icon: '\u{1F50D}' },
-        { path: '/student/history', label: 'My History', icon: '\u{1F4DC}' },
-        { path: '/student/activity', label: 'Activity Logs', icon: '' },
+        { path: '/student/settings', label: 'Settings', icon: 'settings' },
+        { path: '/student/dashboard', label: 'My Dashboard', icon: 'dashboard' },
+        { path: '/student/search', label: 'Search Books', icon: 'search' },
+        { path: '/student/history', label: 'My History', icon: 'history' },
+        { path: '/student/activity', label: 'Activity Logs', icon: 'clock' },
       ];
     }
 
     if (role === 'teacher') {
       return [
-        { path: '/teacher/settings', label: 'Settings', icon: '\u2699' },
-        { path: '/teacher/dashboard', label: 'My Dashboard', icon: '\u{1F3E0}' },
-        { path: '/teacher/borrow', label: 'Borrow Books', icon: '\u{1F50D}' },
-        { path: '/teacher/history', label: 'Borrowing History', icon: '\u{1F4DC}' },
-        { path: '/teacher/activity', label: 'Activity Logs', icon: '' },
+        { path: '/teacher/settings', label: 'Settings', icon: 'settings' },
+        { path: '/teacher/dashboard', label: 'My Dashboard', icon: 'dashboard' },
+        { path: '/teacher/borrow', label: 'Borrow Books', icon: 'search' },
+        { path: '/teacher/history', label: 'Borrowing History', icon: 'history' },
+        { path: '/teacher/activity', label: 'Activity Logs', icon: 'clock' },
       ];
     }
 
     if (role === 'admin' && profile === 'library_aide') {
       return [
-        { path: '/staff/aide/dashboard', label: 'Dashboard', icon: '\u25A0' },
-        { path: '/staff/circulation', label: 'Circulation', icon: '\u{1F4B3}' },
-        { path: '/staff/students', label: 'Borrowers', icon: '\u{1F464}' },
-        { path: '/staff/books', label: 'Inventory', icon: '\u{1F4DA}' },
-        { path: '/staff/reports', label: 'Reports', icon: '\u{1F4CB}' },
-        { path: '/staff/notify', label: 'Notifications', icon: '\u{1F514}' },
+        { path: '/staff/aide/dashboard', label: 'Dashboard', icon: 'dashboard' },
+        { path: '/staff/circulation', label: 'Circulation', icon: 'circulation' },
+        { path: '/staff/students', label: 'Borrowers', icon: 'users' },
+        { path: '/staff/books', label: 'Inventory', icon: 'books' },
+        { path: '/staff/reports', label: 'Reports', icon: 'report' },
+        { path: '/staff/notify', label: 'Notifications', icon: 'bell' },
       ];
     }
 
     if (role === 'admin' || role === 'librarian') {
       const list: NavItem[] = [
-        { path: '/staff/dashboard', label: 'Dashboard', icon: '\u{1F4CA}' },
-        { path: '/staff/books', label: 'Book Inventory', icon: '\u{1F4DA}' },
-        { path: '/staff/copy-history', label: 'Copy History', icon: '' },
-        { path: '/staff/circulation', label: 'Circulation', icon: '\u{1F4B3}' },
-        { path: '/staff/students', label: 'Borrowers', icon: '\u{1F464}' },
-        { path: '/staff/overdue', label: 'Overdue', icon: '\u26A0' },
-        { path: '/staff/reports', label: 'Reports', icon: '\u{1F4CB}' },
-        { path: '/staff/guest-requests', label: 'Guest Requests', icon: '\u{1F4CB}' },
-        { path: '/admin/staff', label: 'Staff', icon: '\u{1F451}' },
+        { path: '/staff/dashboard', label: 'Dashboard', icon: 'dashboard' },
+        { path: '/staff/books', label: 'Book Inventory', icon: 'books' },
+        { path: '/staff/copy-history', label: 'Copy History', icon: 'history' },
+        { path: '/staff/circulation', label: 'Circulation', icon: 'circulation' },
+        { path: '/staff/students', label: 'Borrowers', icon: 'users' },
+        { path: '/staff/overdue', label: 'Overdue', icon: 'warning' },
+        { path: '/staff/reports', label: 'Reports', icon: 'report' },
+        { path: '/staff/guest-requests', label: 'Guest Requests', icon: 'request' },
+        { path: '/admin/staff', label: 'Staff', icon: 'staff' },
       ];
       if (role === 'admin') {
-        list.push({ path: '/admin/api-docs', label: 'API Docs', icon: '\u{1F4C4}' });
+        list.push({ path: '/admin/api-docs', label: 'API Docs', icon: 'docs' });
       }
       return list;
     }
 
     if (role === 'guest') {
       return [
-        { path: '/guest/dashboard', label: 'My Dashboard', icon: '\u{1F3E0}' },
-        { path: '/guest/profile', label: 'Settings', icon: '\u{1F464}' },
-        { path: '/guest/browse', label: 'Browse Books', icon: '\u{1F50D}' },
-        { path: '/guest/borrowed', label: 'Borrowed Books', icon: '\u{1F4DA}' },
-        { path: '/guest/history', label: 'Borrowing History', icon: '\u{1F4DC}' },
-        { path: '/guest/pass', label: 'Government ID', icon: '\u{1F39F}' },
+        { path: '/guest/dashboard', label: 'My Dashboard', icon: 'dashboard' },
+        { path: '/guest/profile', label: 'Settings', icon: 'settings' },
+        { path: '/guest/browse', label: 'Browse Books', icon: 'search' },
+        { path: '/guest/borrowed', label: 'Borrowed Books', icon: 'books' },
+        { path: '/guest/history', label: 'Borrowing History', icon: 'history' },
+        { path: '/guest/pass', label: 'Government ID', icon: 'pass' },
       ];
     }
 

@@ -1,0 +1,22 @@
+{
+  "/scan2borrow/api": {
+    "target": "http://localhost",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/scan2borrow/public": {
+    "target": "http://localhost",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/scan2borrow/uploads": {
+    "target": "http://localhost",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/scan2borrow/logout": {
+    "target": "http://localhost",
+    "secure": false,
+    "changeOrigin": true
+  }
+}

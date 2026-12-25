@@ -2,6 +2,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "start": "npm --prefix scan2borrow-frontend start",
+    "ng": "npm --prefix scan2borrow-frontend run ng --",
+    "build:frontend": "npm --prefix scan2borrow-frontend run build",
+    "test:frontend": "npm --prefix scan2borrow-frontend test -- --watch=false",
     "test": "node --test frontend/tests/*.test.js"
   }
 }

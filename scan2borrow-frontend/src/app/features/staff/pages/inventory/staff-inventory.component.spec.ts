@@ -35,6 +35,13 @@ describe('StaffInventoryComponent', () => {
     fixture.detectChanges();
 
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Clean Code');
+    expect((fixture.nativeElement as HTMLElement).querySelector('app-status-badge .inst-badge--success')).toBeTruthy();
+
+    fixture.componentInstance.setFilter('zzz-none');
+    fixture.detectChanges();
+    expect(fixture.componentInstance.filteredBooks().length).toBe(0);
+    expect((fixture.nativeElement as HTMLElement).querySelector('app-empty-state')).toBeTruthy();
+
     await fixture.componentInstance.viewCopies(1);
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('BC-101');

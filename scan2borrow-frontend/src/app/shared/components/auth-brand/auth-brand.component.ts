@@ -9,7 +9,7 @@ import { Component } from '@angular/core';
   template: `
     <img
       class="auth-brand-logo"
-      src="/scan2borrow/public/logo.png"
+      src="/logo.png"
       alt="Binalbagan Catholic College seal"
     />
     <div class="auth-brand-wordmark">Scan2Borrow</div>

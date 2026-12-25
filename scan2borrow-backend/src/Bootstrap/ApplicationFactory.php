@@ -321,10 +321,15 @@ final class ApplicationFactory
             $accessPolicy,
         ), $csrf);
 
+        $root = dirname(__DIR__, 3);
+        $frontendRoot = is_dir($root . DIRECTORY_SEPARATOR . 'frontend')
+            ? $root . DIRECTORY_SEPARATOR . 'frontend'
+            : $root . DIRECTORY_SEPARATOR . 'scan2borrow-frontend-vanilla';
+
         return new Application(
             $environment,
             $apiRouter,
-            new PageRouteTable(dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend'),
+            new PageRouteTable($frontendRoot),
             $pageController,
             new ResponseEmitter(),
         );

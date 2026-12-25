@@ -160,12 +160,13 @@ final readonly class ServerRequest
             $script = is_string($scriptValue) ? str_replace('\\', '/', $scriptValue) : '';
         }
 
-        $marker = '/backend/public/index.php';
-        $markerPosition = strripos($script, $marker);
-        if ($markerPosition === false) {
-            return '';
+        foreach (['/scan2borrow-backend/public/index.php', '/backend/public/index.php'] as $marker) {
+            $markerPosition = strripos($script, $marker);
+            if ($markerPosition !== false) {
+                return rtrim(substr($script, 0, $markerPosition), '/');
+            }
         }
 
-        return rtrim(substr($script, 0, $markerPosition), '/');
+        return '';
     }
 }

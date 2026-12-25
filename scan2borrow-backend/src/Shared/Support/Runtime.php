@@ -16,6 +16,7 @@ final class Runtime
         '8.3' => '8.3.36',
         '8.4' => '8.4.27',
         '8.5' => '8.5.12',
+        '8.6' => '8.6.1',
     ];
 
     public static function minimumPhpVersion(): string

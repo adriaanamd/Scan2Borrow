@@ -88,16 +88,18 @@ final readonly class AuthController
     }
 
     /**
-     * @return array{authenticated: bool, user_id?: int, role?: string, access_profile?: string}
+     * @return array{authenticated: bool, csrf: string, user_id?: int, role?: string, access_profile?: string}
      */
     private function sessionData(?SessionIdentity $identity): array
     {
+        $csrfToken = $this->csrf->token();
         if ($identity === null) {
-            return ['authenticated' => false];
+            return ['authenticated' => false, 'csrf' => $csrfToken];
         }
 
         $data = [
             'authenticated' => true,
+            'csrf' => $csrfToken,
             'user_id' => $identity->userId(),
             'role' => $identity->role()->value,
         ];

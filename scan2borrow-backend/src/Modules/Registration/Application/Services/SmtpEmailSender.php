@@ -8,17 +8,20 @@ use App\Modules\Registration\Application\Ports\EmailSenderInterface;
 use PHPMailer\PHPMailer\PHPMailer;
 use Throwable;
 
-require_once dirname(__DIR__, 6) . DIRECTORY_SEPARATOR . 'PHPMailer' . DIRECTORY_SEPARATOR . 'src' . DIRECTORY_SEPARATOR . 'Exception.php';
-
-require_once dirname(__DIR__, 6) . DIRECTORY_SEPARATOR . 'PHPMailer' . DIRECTORY_SEPARATOR . 'src' . DIRECTORY_SEPARATOR . 'PHPMailer.php';
-require_once dirname(__DIR__, 6) . DIRECTORY_SEPARATOR . 'PHPMailer' . DIRECTORY_SEPARATOR . 'src' . DIRECTORY_SEPARATOR . 'SMTP.php';
-
+$phpMailerDir = dirname(__DIR__, 6) . DIRECTORY_SEPARATOR . 'PHPMailer' . DIRECTORY_SEPARATOR . 'src';
+foreach (['Exception.php', 'PHPMailer.php', 'SMTP.php'] as $phpMailerFile) {
+    $phpMailerPath = $phpMailerDir . DIRECTORY_SEPARATOR . $phpMailerFile;
+    if (is_file($phpMailerPath)) {
+        require_once $phpMailerPath;
+    }
+}
 
 final class SmtpEmailSender implements EmailSenderInterface
 {
     public function isConfigured(): bool
     {
-        return $this->environment('MAIL_USERNAME') !== ''
+        return class_exists(PHPMailer::class)
+            && $this->environment('MAIL_USERNAME') !== ''
             && $this->environment('MAIL_PASSWORD') !== '';
     }
 

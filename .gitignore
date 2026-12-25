@@ -8,3 +8,7 @@ backend/vendor/
 backend/composer.phar
 backend/var/
 backend/.phpunit.result.cache
+scan2borrow-backend/vendor/
+scan2borrow-backend/composer.phar
+scan2borrow-backend/var/
+scan2borrow-backend/.phpunit.result.cache

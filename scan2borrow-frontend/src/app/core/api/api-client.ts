@@ -63,7 +63,28 @@ export class ApiClient {
       credentials: 'same-origin',
       signal,
     });
-    const payload = (await response.json()) as ApiPayload<T>;
+
+    const contentType = response.headers?.get?.('content-type') || '';
+    let payload: ApiPayload<T>;
+    if (typeof response.text === 'function') {
+      const raw = await response.text();
+      if (contentType && !contentType.toLowerCase().includes('json')) {
+        throw new ApiError(
+          `Expected JSON response from server (HTTP ${response.status}). Check that Apache routes ${path} to the Scan2Borrow PHP backend.`,
+          { status: response.status, payload: null },
+        );
+      }
+      try {
+        payload = (raw ? JSON.parse(raw) : {}) as ApiPayload<T>;
+      } catch {
+        throw new ApiError(
+          `Expected JSON response from server (HTTP ${response.status}). Check that Apache routes ${path} to the Scan2Borrow PHP backend.`,
+          { status: response.status, payload: null },
+        );
+      }
+    } else {
+      payload = (await response.json()) as ApiPayload<T>;
+    }
 
     if (!response.ok || payload.ok === false || payload.success === false) {
       throw new ApiError(payload.message || payload.errors?.[0] || 'Request failed.', {

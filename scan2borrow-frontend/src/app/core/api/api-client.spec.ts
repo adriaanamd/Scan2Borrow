@@ -82,4 +82,19 @@ describe('ApiClient', () => {
 
     await expect(client.get('/scan2borrow/api/books')).rejects.toBeInstanceOf(ApiError);
   });
+
+  it('throws a descriptive ApiError when server returns non-JSON HTML', async () => {
+    fetchMock.mockResolvedValueOnce({
+      ok: false,
+      status: 404,
+      headers: { get: () => 'text/html; charset=utf-8' },
+      text: async () => '<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN"><html>404</html>',
+    });
+
+    await expect(client.get('/scan2borrow/api/auth/session')).rejects.toMatchObject({
+      name: 'ApiError',
+      status: 404,
+      message: expect.stringContaining('Expected JSON response'),
+    });
+  });
 });

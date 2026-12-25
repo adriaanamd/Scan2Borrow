@@ -2,21 +2,33 @@
   "/scan2borrow/api": {
     "target": "http://localhost",
     "secure": false,
-    "changeOrigin": true
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/scan2borrow": "/school/scan2borrow"
+    }
   },
   "/scan2borrow/public": {
     "target": "http://localhost",
     "secure": false,
-    "changeOrigin": true
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/scan2borrow": "/school/scan2borrow"
+    }
   },
   "/scan2borrow/uploads": {
     "target": "http://localhost",
     "secure": false,
-    "changeOrigin": true
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/scan2borrow": "/school/scan2borrow"
+    }
   },
   "/scan2borrow/logout": {
     "target": "http://localhost",
     "secure": false,
-    "changeOrigin": true
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/scan2borrow": "/school/scan2borrow"
+    }
   }
 }

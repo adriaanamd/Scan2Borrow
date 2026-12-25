@@ -45,5 +45,11 @@ describe('StudentHistoryComponent', () => {
     expect(el.textContent).toContain('Design Patterns');
     expect(el.textContent).toContain('TXN-888');
     expect(el.textContent).toContain('Returned');
+    expect(el.querySelector('app-status-badge .inst-badge--success')).toBeTruthy();
+
+    fixture.componentInstance.setFilterQuery('nonexistent');
+    fixture.detectChanges();
+    expect(fixture.componentInstance.filteredLoans().length).toBe(0);
+    expect(el.querySelector('app-empty-state')).toBeTruthy();
   });
 });

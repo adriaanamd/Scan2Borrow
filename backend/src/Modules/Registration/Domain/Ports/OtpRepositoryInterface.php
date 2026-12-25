@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Registration\Domain\Ports;
 
-use App\Domain\Registration\OtpRecord;
+use App\Modules\Registration\Domain\OtpRecord;
 use DateTimeImmutable;
+
 
 interface OtpRepositoryInterface
 {

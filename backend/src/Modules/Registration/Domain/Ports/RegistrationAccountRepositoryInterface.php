@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Registration\Domain\Ports;
 
 interface RegistrationAccountRepositoryInterface extends RegistrationUserRepositoryInterface
 {

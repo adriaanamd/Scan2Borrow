@@ -2,13 +2,16 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Registration\Application\Services;
 
-use App\Application\DTO\RegistrationRequest;
-use App\Application\DTO\RegistrationResult;
-use App\Application\Validators\RegistrationValidator;
-use App\Infrastructure\Persistence\CourseRepositoryInterface;
-use App\Infrastructure\Persistence\RegistrationUserRepositoryInterface;
+use App\Modules\Courses\Domain\Ports\CourseRepositoryInterface;
+use App\Modules\Registration\Application\DTO\RegistrationRequest;
+use App\Modules\Registration\Application\DTO\RegistrationResult;
+use App\Modules\Registration\Application\Ports\RegistrationOtpInterface;
+use App\Modules\Registration\Application\Validators\RegistrationValidator;
+use App\Modules\Registration\Domain\Ports\RegistrationUserRepositoryInterface;
+
+
 
 final class RegistrationService
 {

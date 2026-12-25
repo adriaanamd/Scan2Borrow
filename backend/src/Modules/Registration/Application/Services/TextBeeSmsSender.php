@@ -2,12 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Registration\Application\Services;
 
+use App\Modules\Registration\Application\Ports\SmsSenderInterface;
 use Closure;
 use JsonException;
 use RuntimeException;
 use Throwable;
+
+
 
 final class TextBeeSmsSender implements SmsSenderInterface
 {

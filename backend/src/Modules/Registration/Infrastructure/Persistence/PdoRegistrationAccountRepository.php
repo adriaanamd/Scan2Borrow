@@ -2,9 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Registration\Infrastructure\Persistence;
 
+use App\Modules\Registration\Domain\Ports\RegistrationAccountRepositoryInterface;
 use PDO;
+
+
 
 final class PdoRegistrationAccountRepository implements RegistrationAccountRepositoryInterface
 {

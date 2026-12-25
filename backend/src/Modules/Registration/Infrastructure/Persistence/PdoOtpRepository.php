@@ -2,12 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Registration\Infrastructure\Persistence;
 
-use App\Domain\Registration\OtpRecord;
+use App\Modules\Registration\Domain\OtpRecord;
+use App\Modules\Registration\Domain\Ports\OtpRepositoryInterface;
 use DateTimeImmutable;
 use PDO;
 use RuntimeException;
+
+
 
 final class PdoOtpRepository implements OtpRepositoryInterface
 {

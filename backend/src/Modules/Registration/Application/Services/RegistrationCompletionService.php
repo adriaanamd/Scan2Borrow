@@ -2,9 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Registration\Application\Services;
 
-use App\Infrastructure\Persistence\RegistrationAccountRepositoryInterface;
+use App\Modules\Profiles\Application\Ports\PhotoStorageInterface;
+use App\Modules\Registration\Domain\Ports\RegistrationAccountRepositoryInterface;
+
+
 
 final class RegistrationCompletionService
 {

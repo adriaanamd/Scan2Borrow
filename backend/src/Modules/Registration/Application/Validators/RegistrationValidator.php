@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Validators;
+namespace App\Modules\Registration\Application\Validators;
 
-use App\Application\DTO\RegistrationRequest;
+use App\Modules\Registration\Application\DTO\RegistrationRequest;
+
 
 final class RegistrationValidator
 {

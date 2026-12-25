@@ -2,14 +2,17 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Registration\Application\Services;
 
-require_once dirname(__DIR__, 4) . DIRECTORY_SEPARATOR . 'PHPMailer' . DIRECTORY_SEPARATOR . 'src' . DIRECTORY_SEPARATOR . 'Exception.php';
-require_once dirname(__DIR__, 4) . DIRECTORY_SEPARATOR . 'PHPMailer' . DIRECTORY_SEPARATOR . 'src' . DIRECTORY_SEPARATOR . 'PHPMailer.php';
-require_once dirname(__DIR__, 4) . DIRECTORY_SEPARATOR . 'PHPMailer' . DIRECTORY_SEPARATOR . 'src' . DIRECTORY_SEPARATOR . 'SMTP.php';
-
+use App\Modules\Registration\Application\Ports\EmailSenderInterface;
 use PHPMailer\PHPMailer\PHPMailer;
 use Throwable;
+
+require_once dirname(__DIR__, 6) . DIRECTORY_SEPARATOR . 'PHPMailer' . DIRECTORY_SEPARATOR . 'src' . DIRECTORY_SEPARATOR . 'Exception.php';
+
+require_once dirname(__DIR__, 6) . DIRECTORY_SEPARATOR . 'PHPMailer' . DIRECTORY_SEPARATOR . 'src' . DIRECTORY_SEPARATOR . 'PHPMailer.php';
+require_once dirname(__DIR__, 6) . DIRECTORY_SEPARATOR . 'PHPMailer' . DIRECTORY_SEPARATOR . 'src' . DIRECTORY_SEPARATOR . 'SMTP.php';
+
 
 final class SmtpEmailSender implements EmailSenderInterface
 {
@@ -40,7 +43,7 @@ final class SmtpEmailSender implements EmailSenderInterface
                 $this->environment('MAIL_FROM_NAME', 'Scan2Borrow Library Management'),
             );
 
-            $logo = dirname(__DIR__, 4) . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR . 'logo.png';
+            $logo = dirname(__DIR__, 6) . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR . 'logo.png';
             if (is_file($logo)) {
                 $mail->addEmbeddedImage(
                     $logo,

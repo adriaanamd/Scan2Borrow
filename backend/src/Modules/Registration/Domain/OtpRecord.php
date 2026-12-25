@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Domain\Registration;
+namespace App\Modules\Registration\Domain;
 
 use DateTimeImmutable;
+
 
 final readonly class OtpRecord
 {

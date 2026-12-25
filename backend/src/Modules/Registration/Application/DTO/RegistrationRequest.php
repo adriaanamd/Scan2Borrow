@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Application\DTO;
+namespace App\Modules\Registration\Application\DTO;
 
 final readonly class RegistrationRequest
 {

@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Registration\Application\Services;
+
+use App\Modules\Registration\Application\Ports\SmsSenderInterface;
 
 final class SmsSenderFactory
 {
@@ -13,6 +15,7 @@ final class SmsSenderFactory
             ['1', 'true', 'yes', 'on'],
             true,
         );
+
         $provider = strtolower(trim((string) getenv('SMS_PROVIDER')));
 
         if ($enabled && $provider === 'textbee') {

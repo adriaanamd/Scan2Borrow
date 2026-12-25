@@ -2,11 +2,18 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Registration\Application\Services;
 
-use App\Domain\Registration\OtpRecord;
-use App\Infrastructure\Persistence\OtpRepositoryInterface;
+use App\Modules\Notifications\Application\Services\SchoolEmailTemplate;
+use App\Modules\Registration\Application\Ports\EmailSenderInterface;
+use App\Modules\Registration\Application\Ports\RegistrationOtpInterface;
+use App\Modules\Registration\Application\Ports\SmsSenderInterface;
+use App\Modules\Registration\Domain\OtpRecord;
+use App\Modules\Registration\Domain\Ports\OtpRepositoryInterface;
+use App\Shared\Application\Ports\ClockInterface;
 use DateTimeImmutable;
+
+
 
 final class OtpService implements RegistrationOtpInterface
 {

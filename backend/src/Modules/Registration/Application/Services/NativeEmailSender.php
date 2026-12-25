@@ -2,13 +2,16 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Registration\Application\Services;
+
+use App\Modules\Registration\Application\Ports\EmailSenderInterface;
 
 final class NativeEmailSender implements EmailSenderInterface
 {
     public function isConfigured(): bool
     {
         return $this->environment('MAIL_USERNAME') !== '' && $this->environment('MAIL_PASSWORD') !== '';
+
     }
 
     public function send(string $to, string $name, string $subject, string $html): bool

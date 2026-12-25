@@ -2,18 +2,19 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers;
+namespace App\Modules\Registration\Presentation\Controllers;
 
-use App\Application\DTO\RegistrationRequest;
-use App\Application\Services\CsrfService;
-use App\Application\Services\OtpDeliveryException;
-use App\Application\Services\OtpService;
-use App\Application\Services\RegistrationCompletionService;
-use App\Application\Services\RegistrationService;
-use App\Application\Services\SessionService;
-use App\Http\Requests\ServerRequest;
-use App\Http\Responses\JsonResponse;
+use App\Shared\Presentation\Requests\ServerRequest;
+use App\Shared\Presentation\Responses\JsonResponse;
+use App\Modules\Identity\Application\Services\CsrfService;
+use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Registration\Application\DTO\RegistrationRequest;
+use App\Modules\Registration\Application\Services\OtpDeliveryException;
+use App\Modules\Registration\Application\Services\OtpService;
+use App\Modules\Registration\Application\Services\RegistrationCompletionService;
+use App\Modules\Registration\Application\Services\RegistrationService;
 use InvalidArgumentException;
+
 
 final readonly class RegistrationController
 {

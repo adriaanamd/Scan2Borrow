@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Notifications\Application\Ports;
 
-use App\Application\DTO\BorrowerContactNotification;
+use App\Modules\Notifications\Application\DTO\BorrowerContactNotification;
+
 
 interface BorrowerContactNotificationInterface
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Notifications\Application\Services;
 
 final class SchoolEmailTemplate
 {

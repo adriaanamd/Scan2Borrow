@@ -2,9 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Notifications\Application\Services;
 
-use App\Infrastructure\Persistence\StaffRepositoryInterface;
+use App\Modules\Registration\Application\Ports\EmailSenderInterface;
+use App\Modules\Registration\Application\Ports\SmsSenderInterface;
+use App\Modules\Staff\Domain\Ports\StaffRepositoryInterface;
+
+
 
 final readonly class BorrowerNotificationService
 {

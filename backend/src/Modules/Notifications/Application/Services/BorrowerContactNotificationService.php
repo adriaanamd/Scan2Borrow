@@ -2,11 +2,16 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Services;
+namespace App\Modules\Notifications\Application\Services;
 
-use App\Application\DTO\BorrowerContactNotification;
-use App\Infrastructure\Persistence\ContactNotificationDeliveryRepositoryInterface;
+use App\Modules\Notifications\Application\DTO\BorrowerContactNotification;
+use App\Modules\Notifications\Application\Ports\BorrowerContactNotificationInterface;
+use App\Modules\Notifications\Domain\Ports\ContactNotificationDeliveryRepositoryInterface;
+use App\Modules\Registration\Application\Ports\EmailSenderInterface;
+use App\Modules\Registration\Application\Ports\SmsSenderInterface;
 use DateTimeImmutable;
+
+
 
 final class BorrowerContactNotificationService implements BorrowerContactNotificationInterface
 {

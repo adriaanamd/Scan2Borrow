@@ -2,10 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence;
+namespace App\Modules\Notifications\Infrastructure\Persistence;
 
+use App\Modules\Notifications\Domain\Ports\ContactNotificationDeliveryRepositoryInterface;
 use DateTimeImmutable;
 use PDO;
+
+
 
 final class PdoContactNotificationDeliveryRepository implements ContactNotificationDeliveryRepositoryInterface
 {

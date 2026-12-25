@@ -42,7 +42,15 @@ npm run build      # Production build (dist/scan2borrow-frontend)
 
 ## Verification Summary
 
-- **Tests:** 82 test files passed, 119 tests passed (Vitest 5 + jsdom)
-- **Production build:** `ng build --configuration production` — 0 errors, 0 warnings (`421.36 kB` initial raw / `92.09 kB` estimated transfer)
+- **Tests:** 85 test files passed, 129 tests passed (Vitest 5 + jsdom)
+- **Production build:** `ng build --configuration production` — 0 errors, 0 warnings (`436.38 kB` initial raw / `96.54 kB` estimated transfer)
 - **Route parity:** All 45 canonical routes from `PageRouteTable.php` wired and lazy-loaded
-- **Stylesheet parity:** All 23 stylesheets imported with preserved CSS custom properties (`--primary`, `--navy`, `--accent`, `--app-bg`) and responsive breakpoints
+- **Stylesheet parity:** All 23 stylesheets imported plus `src/styles/institutional.css` enhancement layer with preserved CSS custom properties (`--primary`, `--navy`, `--accent`, `--app-bg`), tabular numerals, skip-to-content link, focus rings, semantic badges, and print rules
+
+## Institutional UI/UX Upgrades
+
+- **Design system & tokens:** `src/app/core/theme/institutional-tokens.ts` and `src/styles/institutional.css` (Binalbagan Catholic College institutional chrome, skip-link, focus rings, tabular numerals, print stylesheet)
+- **Monochrome SVG iconography:** `UiIconComponent` replaces emoji glyphs across navigation, KPI cards, auth forms, toasts, and empty states
+- **Semantic status badges:** `StatusBadgeComponent` provides WCAG-contrast dot badges across dashboards, catalog search, history, inventory, and staff queues
+- **Accessibility:** Skip-to-content link (`#main-content`), `aria-current="page"` and `aria-current="step"`, `aria-live="polite"` feedback regions, high-contrast modal close controls, and staff password visibility toggle
+- **Operational clarity:** Clickable staff/aide KPI cards, live catalog/history/inventory filtering with result counts and clear actions, circulation queue count badge with clear queue control, and consistent `LoadingStateComponent` / `EmptyStateComponent` surfaces

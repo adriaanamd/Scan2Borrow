@@ -64,9 +64,27 @@ final class AuthContractsTest extends TestCase
         $store = new InMemorySessionStore();
         $service = new SessionService($store);
 
-        $service->login(new Principal(28, Role::ADMIN, StaffAccessProfile::LIBRARY_AIDE));
+        $service->login(new Principal(28, Role::ADMIN, StaffAccessProfile::LIBRARY_AIDE, 'Grace Hopper'));
 
         self::assertSame(StaffAccessProfile::LIBRARY_AIDE, $service->current()?->accessProfile());
+        self::assertSame('Grace Hopper', $service->current()?->name());
+    }
+
+    public function testLegacySessionIdentityWithoutNameReturnsNullSafely(): void
+    {
+        $serialized = 'O:43:"App\\Modules\\Identity\\Domain\\SessionIdentity":4:{'
+            . 's:51:"' . "\0" . 'App\\Modules\\Identity\\Domain\\SessionIdentity' . "\0" . 'userId";i:42;'
+            . 's:49:"' . "\0" . 'App\\Modules\\Identity\\Domain\\SessionIdentity' . "\0" . 'role";'
+            . serialize(Role::STUDENT)
+            . 's:54:"' . "\0" . 'App\\Modules\\Identity\\Domain\\SessionIdentity' . "\0" . 'sessionId";s:14:"legacy-session";'
+            . 's:58:"' . "\0" . 'App\\Modules\\Identity\\Domain\\SessionIdentity' . "\0" . 'accessProfile";N;'
+            . '}';
+
+        $identity = unserialize($serialized);
+
+        self::assertInstanceOf(SessionIdentity::class, $identity);
+        self::assertSame(42, $identity->userId());
+        self::assertNull($identity->name());
     }
 }
 

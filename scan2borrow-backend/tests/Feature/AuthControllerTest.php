@@ -15,6 +15,8 @@ use App\Modules\Identity\Presentation\Controllers\AuthController;
 use App\Shared\Presentation\Requests\ServerRequest;
 use App\Shared\Presentation\Responses\ResponseInterface;
 use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
+use App\Modules\Identity\Domain\Ports\UserRepositoryInterface;
+use App\Modules\Identity\Domain\UserAccount;
 use PHPUnit\Framework\TestCase;
 
 final class AuthControllerTest extends TestCase
@@ -76,6 +78,57 @@ final class AuthControllerTest extends TestCase
                     'user_id' => 37,
                     'role' => 'admin',
                     'access_profile' => 'library_aide',
+                ],
+            ],
+            json_decode($response->toString(), true, 512, JSON_THROW_ON_ERROR),
+        );
+    }
+
+    public function testSessionEndpointExposesUserNameFromIdentity(): void
+    {
+        $this->store->setPrincipal(new Principal(38, Role::STUDENT, null, 'Claire Abad'));
+
+        $response = $this->controller->session(ServerRequest::fromGlobals());
+
+        self::assertSame(200, $response->statusCode());
+        self::assertSame(
+            [
+                'ok' => true,
+                'data' => [
+                    'authenticated' => true,
+                    'user_id' => 38,
+                    'role' => 'student',
+                    'name' => 'Claire Abad',
+                ],
+            ],
+            json_decode($response->toString(), true, 512, JSON_THROW_ON_ERROR),
+        );
+    }
+
+    public function testSessionEndpointResolvesMissingNameFromUserRepository(): void
+    {
+        $users = new AuthControllerUserRepository([
+            39 => new UserAccount(39, '2024009', Role::STUDENT, 'active', null, 0, false, null, 'Ada Lovelace'),
+        ]);
+        $controller = new AuthController(
+            new SessionService($this->store),
+            new CsrfService($this->store),
+            new AuthControllerAuthenticationService(),
+            $users,
+        );
+        $this->store->setPrincipal(new Principal(39, Role::STUDENT));
+
+        $response = $controller->session(ServerRequest::fromGlobals());
+
+        self::assertSame(200, $response->statusCode());
+        self::assertSame(
+            [
+                'ok' => true,
+                'data' => [
+                    'authenticated' => true,
+                    'user_id' => 39,
+                    'role' => 'student',
+                    'name' => 'Ada Lovelace',
                 ],
             ],
             json_decode($response->toString(), true, 512, JSON_THROW_ON_ERROR),
@@ -176,5 +229,48 @@ final class AuthControllerAuthenticationService implements AuthenticationService
     public function loginStaff(string $barcode, string $password): AuthenticationResult
     {
         return AuthenticationResult::failure('not used in this test');
+    }
+}
+
+final class AuthControllerUserRepository implements UserRepositoryInterface
+{
+    /**
+     * @param array<int, UserAccount> $users
+     */
+    public function __construct(private array $users = [])
+    {
+    }
+
+    public function findByBarcode(string $barcode): ?UserAccount
+    {
+        foreach ($this->users as $user) {
+            if ($user->barcode() === $barcode) {
+                return $user;
+            }
+        }
+
+        return null;
+    }
+
+    public function findById(int $id): ?UserAccount
+    {
+        return $this->users[$id] ?? null;
+    }
+
+    public function isLocked(string $barcode): bool
+    {
+        return false;
+    }
+
+    public function recordLoginFailure(?int $userId, string $barcode): void
+    {
+    }
+
+    public function lock(string $barcode, int $minutes): void
+    {
+    }
+
+    public function recordLoginSuccess(int $userId, string $barcode): void
+    {
     }
 }

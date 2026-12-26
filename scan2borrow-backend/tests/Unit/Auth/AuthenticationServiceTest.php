@@ -17,7 +17,7 @@ final class AuthenticationServiceTest extends TestCase
     public function testActiveBorrowerLogsInAndReceivesRoleHome(): void
     {
         $repository = new FakeUserRepository();
-        $repository->add(new UserAccount(10, '2024001', Role::STUDENT));
+        $repository->add(new UserAccount(10, '2024001', Role::STUDENT, 'active', null, 0, false, null, 'Claire Abad'));
         $sessions = new AuthenticationSessionStore();
         $service = new AuthenticationService($repository, new SessionService($sessions));
 
@@ -26,6 +26,7 @@ final class AuthenticationServiceTest extends TestCase
         self::assertTrue($result->successful());
         self::assertSame('/student/dashboard', $result->redirectPath());
         self::assertSame(10, $sessions->identity()?->userId());
+        self::assertSame('Claire Abad', $sessions->identity()?->name());
     }
 
     public function testInactiveBorrowerIsRejectedWithCurrentMessage(): void
@@ -133,6 +134,17 @@ final class FakeUserRepository implements UserRepositoryInterface
     public function findByBarcode(string $barcode): ?UserAccount
     {
         return $this->users[$barcode] ?? null;
+    }
+
+    public function findById(int $id): ?UserAccount
+    {
+        foreach ($this->users as $user) {
+            if ($user->id() === $id) {
+                return $user;
+            }
+        }
+
+        return null;
     }
 
     public function isLocked(string $barcode): bool

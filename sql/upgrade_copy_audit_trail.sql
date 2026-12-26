@@ -83,11 +83,12 @@ WHERE NOT EXISTS (
 
 INSERT INTO `audit_events`
     (`copy_id`, `actor_user_id`, `event_type`, `transaction_id`, `metadata`, `legacy_source`, `occurred_at`)
-SELECT c.id, b.processed_by, 'loaned', b.id, JSON_OBJECT(
+SELECT c.id, b.processed_by, 'loaned', t.id, JSON_OBJECT(
     'barcode', c.barcode, 'transaction_code', b.transaction_code, 'borrower_id', b.user_id,
     'provenance', 'legacy borrowing backfill'
 ), CONCAT('legacy_borrowing:', b.id, ':loaned'), COALESCE(b.borrow_date, CURRENT_TIMESTAMP)
 FROM borrowing b
+LEFT JOIN borrowing_transactions t ON t.transaction_code = b.transaction_code
 JOIN books old_book ON old_book.id = b.book_id
 JOIN book_copies c ON c.barcode = old_book.barcode
 WHERE NOT EXISTS (
@@ -96,11 +97,12 @@ WHERE NOT EXISTS (
 
 INSERT INTO `audit_events`
     (`copy_id`, `actor_user_id`, `event_type`, `transaction_id`, `metadata`, `legacy_source`, `occurred_at`)
-SELECT c.id, b.processed_by, 'returned', b.id, JSON_OBJECT(
+SELECT c.id, b.processed_by, 'returned', t.id, JSON_OBJECT(
     'barcode', c.barcode, 'transaction_code', b.transaction_code, 'borrower_id', b.user_id,
     'provenance', 'legacy borrowing backfill'
 ), CONCAT('legacy_borrowing:', b.id, ':returned'), b.return_date
 FROM borrowing b
+LEFT JOIN borrowing_transactions t ON t.transaction_code = b.transaction_code
 JOIN books old_book ON old_book.id = b.book_id
 JOIN book_copies c ON c.barcode = old_book.barcode
 WHERE b.return_date IS NOT NULL

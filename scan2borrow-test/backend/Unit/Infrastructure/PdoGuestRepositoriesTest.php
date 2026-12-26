@@ -43,11 +43,13 @@ final class PdoGuestRepositoriesTest extends TestCase
         $repository = new PdoGuestBorrowingRepository($this->pdo);
 
         self::assertTrue($repository->isBookAvailable(12));
+        $repository->lockForBorrowing(7, 12);
         $created = $repository->createPending(new GuestBorrowRequest(12, 'GOV-7', 'photo-data'), 7);
         $id = $created['id'];
         self::assertSame('Clean Code', $created['title']);
         self::assertSame((new DateTimeImmutable('today'))->modify('+7 days')->format('Y-m-d'), $created['due_date']);
         self::assertSame(1, $repository->activeCount(7));
+        self::assertFalse($repository->isBookAvailable(12));
 
         $repository->markReturnVerification($id, 'return-photo');
         $statement = $this->pdo->query('SELECT request_status, return_verification_photo FROM visitor_borrowing WHERE id = ' . $id);
@@ -56,6 +58,19 @@ final class PdoGuestRepositoriesTest extends TestCase
         self::assertIsArray($row);
         self::assertSame('Return Verification Pending', $row['request_status']);
         self::assertSame('return-photo', $row['return_verification_photo']);
+        self::assertFalse($repository->isBookAvailable(12));
+
+        $this->pdo->exec("UPDATE visitor_borrowing SET request_status = 'Rejected' WHERE id = {$id}");
+        self::assertTrue($repository->isBookAvailable(12));
+    }
+
+    public function testCreatePendingRejectsMissingBook(): void
+    {
+        $repository = new PdoGuestBorrowingRepository($this->pdo);
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Book not found.');
+        $repository->createPending(new GuestBorrowRequest(404, 'GOV-7', 'photo-data'), 7);
     }
 
     public function testGuestPortalBrowseUsesExistingBookFieldsAndAvailability(): void

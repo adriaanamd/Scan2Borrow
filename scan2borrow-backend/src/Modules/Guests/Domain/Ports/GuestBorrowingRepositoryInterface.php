@@ -9,6 +9,8 @@ use App\Modules\Guests\Application\DTO\GuestBorrowRequest;
 
 interface GuestBorrowingRepositoryInterface
 {
+    public function lockForBorrowing(int $visitorId, int $bookId): void;
+
     public function isBookAvailable(int $bookId): bool;
 
     public function activeCount(int $visitorId): int;

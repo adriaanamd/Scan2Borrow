@@ -1333,15 +1333,168 @@ html[data-theme='dark'] .guest-requests__table tbody td {
 
 /* API Docs (/admin/api-docs) dark mode readability */
 html[data-theme='dark'] .api-docs-tags,
-html[data-theme='dark'] .api-docs-operation {
+html[data-theme='dark'] .api-docs-operation,
+html[data-theme='dark'] .swagger-hero,
+html[data-theme='dark'] .swagger-stat,
+html[data-theme='dark'] .swagger-toolbar,
+html[data-theme='dark'] .swagger-models,
+html[data-theme='dark'] .swagger-modal {
   background: var(--card);
   border-color: var(--border);
 }
+html[data-theme='dark'] .swagger-hero {
+  border-top-color: var(--primary);
+}
+html[data-theme='dark'] .swagger-hero__title-row h2,
+html[data-theme='dark'] .swagger-stat__value,
+html[data-theme='dark'] .swagger-servers-bar label,
+html[data-theme='dark'] .swagger-group-toggle h2,
+html[data-theme='dark'] .swagger-op__path,
+html[data-theme='dark'] .swagger-section__header h4,
+html[data-theme='dark'] .swagger-table thead th,
+html[data-theme='dark'] .swagger-param__name code,
+html[data-theme='dark'] .swagger-models__header h3,
+html[data-theme='dark'] .swagger-model-card__name,
+html[data-theme='dark'] .swagger-modal__header h3,
+html[data-theme='dark'] .swagger-auth-scheme h4,
+html[data-theme='dark'] .swagger-auth-dl dd,
+html[data-theme='dark'] .swagger-state h3,
 html[data-theme='dark'] .api-docs-tags h2,
 html[data-theme='dark'] .api-docs-group-title h2,
 html[data-theme='dark'] .api-docs-path,
 html[data-theme='dark'] .api-docs-detail h3 {
   color: var(--ink);
+}
+html[data-theme='dark'] .swagger-stat__value--get {
+  color: #60a5fa;
+}
+html[data-theme='dark'] .swagger-stat__value--post {
+  color: #4ade80;
+}
+html[data-theme='dark'] .swagger-hero__source code,
+html[data-theme='dark'] .swagger-group-count,
+html[data-theme='dark'] .swagger-meta-chip,
+html[data-theme='dark'] .swagger-filter-pill,
+html[data-theme='dark'] .swagger-snippet-tab,
+html[data-theme='dark'] .swagger-execute-bar,
+html[data-theme='dark'] .swagger-live-url,
+html[data-theme='dark'] .swagger-latency-pill,
+html[data-theme='dark'] .swagger-model-card,
+html[data-theme='dark'] .swagger-auth-scheme {
+  background: #152137;
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+html[data-theme='dark'] .swagger-btn,
+html[data-theme='dark'] .swagger-try-btn,
+html[data-theme='dark'] .swagger-clear-btn,
+html[data-theme='dark'] .swagger-code-copy-btn,
+html[data-theme='dark'] .swagger-csrf-value,
+html[data-theme='dark'] .swagger-model-card__type {
+  background: #0d1626;
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+html[data-theme='dark'] .swagger-btn:hover:not(:disabled),
+html[data-theme='dark'] .swagger-try-btn:hover,
+html[data-theme='dark'] .swagger-code-copy-btn:hover {
+  background: #1a2940;
+  border-color: var(--primary);
+  color: #7dd3fc;
+}
+html[data-theme='dark'] .swagger-btn--authorize,
+html[data-theme='dark'] .swagger-btn--authorize.is-authorized {
+  background: rgba(74, 222, 128, 0.14);
+  border-color: rgba(74, 222, 128, 0.45);
+  color: #86efac;
+}
+html[data-theme='dark'] .swagger-btn--authorize:hover:not(:disabled) {
+  background: #15803d;
+  border-color: #22c55e;
+  color: #fff;
+}
+html[data-theme='dark'] .swagger-op--get {
+  --op-bg: rgba(56, 189, 248, 0.1);
+  --op-border: rgba(96, 165, 250, 0.42);
+}
+html[data-theme='dark'] .swagger-op--post {
+  --op-bg: rgba(74, 222, 128, 0.1);
+  --op-border: rgba(74, 222, 128, 0.4);
+}
+html[data-theme='dark'] .swagger-op--put,
+html[data-theme='dark'] .swagger-op--patch {
+  --op-bg: rgba(251, 191, 36, 0.1);
+  --op-border: rgba(251, 191, 36, 0.42);
+}
+html[data-theme='dark'] .swagger-op--delete {
+  --op-bg: rgba(248, 113, 113, 0.11);
+  --op-border: rgba(248, 113, 113, 0.45);
+}
+html[data-theme='dark'] .swagger-op__body,
+html[data-theme='dark'] .swagger-model-card__body {
+  background: var(--card);
+  border-top-color: var(--op-border, var(--border));
+}
+html[data-theme='dark'] .swagger-op__summary,
+html[data-theme='dark'] .swagger-op__description,
+html[data-theme='dark'] .swagger-param__desc,
+html[data-theme='dark'] .swagger-table tbody td {
+  color: var(--text);
+}
+html[data-theme='dark'] .swagger-auth-pill {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: var(--border-strong);
+  color: var(--muted);
+}
+html[data-theme='dark'] .swagger-auth-pill.is-locked {
+  color: var(--ink);
+}
+html[data-theme='dark'] .swagger-copy-btn {
+  border-left-color: rgba(148, 163, 184, 0.2);
+  color: var(--muted);
+}
+html[data-theme='dark'] .swagger-copy-btn:hover {
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+}
+html[data-theme='dark'] .swagger-meta-chip--csrf {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.35);
+  color: #fde68a;
+}
+html[data-theme='dark'] .swagger-execute-note {
+  color: #fde68a;
+}
+html[data-theme='dark'] .swagger-param__auto-csrf {
+  background: rgba(74, 222, 128, 0.14);
+  border-color: rgba(74, 222, 128, 0.35);
+  color: #86efac;
+}
+html[data-theme='dark'] .swagger-status-code--success,
+html[data-theme='dark'] .swagger-status-pill.is-ok {
+  background: rgba(74, 222, 128, 0.16);
+  color: #86efac;
+}
+html[data-theme='dark'] .swagger-status-code--redirect {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+}
+html[data-theme='dark'] .swagger-status-code--client,
+html[data-theme='dark'] .swagger-status-pill {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fde68a;
+}
+html[data-theme='dark'] .swagger-status-code--server,
+html[data-theme='dark'] .swagger-network-error {
+  background: rgba(248, 113, 113, 0.16);
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #fca5a5;
+}
+html[data-theme='dark'] .swagger-filter-pill.is-active,
+html[data-theme='dark'] .swagger-snippet-tab.is-active {
+  background: #0369a1;
+  border-color: #38bdf8;
+  color: #fff;
 }
 html[data-theme='dark'] .api-docs-tag {
   color: var(--text);
@@ -1349,7 +1502,16 @@ html[data-theme='dark'] .api-docs-tag {
 html[data-theme='dark'] .api-docs-tag:hover,
 html[data-theme='dark'] .api-docs-tag.is-active {
   background: #152137;
+  border-color: rgba(56, 189, 248, 0.35);
   color: #7dd3fc;
+}
+html[data-theme='dark'] .api-docs-tag-count {
+  background: #0d1626;
+  color: var(--muted);
+}
+html[data-theme='dark'] .api-docs-tag.is-active .api-docs-tag-count {
+  background: #0369a1;
+  color: #fff;
 }
 html[data-theme='dark'] .api-docs-auth {
   background: #152137;
@@ -1372,6 +1534,14 @@ html[data-theme='dark'] .api-docs-empty {
   background: #152137;
   border-color: var(--border-strong);
   color: var(--muted);
+}
+html[data-theme='dark'] .swagger-code-block {
+  background: #060b14;
+  border-color: #243247;
+  color: #e2e8f0;
+}
+html[data-theme='dark'] .swagger-code-block code {
+  color: #e2e8f0;
 }
 
 /* Barcode print page preview keeps printable sheet crisp white */

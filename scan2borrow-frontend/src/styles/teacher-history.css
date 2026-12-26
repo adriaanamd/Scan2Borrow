@@ -1,17 +1,36 @@
 .teacher-history-page {
 	--teacher-history-blue: #002FA7;
+	--teacher-history-blue-dark: #00227A;
 	--teacher-history-ink: #102F52;
 	--teacher-history-text: #23384A;
 	--teacher-history-muted: #63798B;
 	--teacher-history-rule: #D4E0E8;
+	--teacher-history-border-strong: #AEBFCB;
 	--teacher-history-soft: #F7F7F8;
 	background: var(--teacher-history-soft);
+	font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+.teacher-history-page .content {
+	background: var(--teacher-history-soft);
+	color: var(--teacher-history-text);
+	font-family: "Helvetica Neue", Arial, sans-serif;
+	min-height: calc(100vh - 76px);
+}
+
+.teacher-history-page h1,
+.teacher-history-page h2,
+.teacher-history-page h3,
+.teacher-history-page h4,
+.teacher-history-page h5,
+.teacher-history-page h6 {
+	font-family: "Helvetica Neue", Arial, sans-serif;
+	letter-spacing: -.025em;
 }
 
 .teacher-history-page .teacher-history-page__content {
 	color: var(--teacher-history-text);
 	font-family: "Helvetica Neue", Arial, sans-serif;
-	min-height: calc(100vh - 72px);
 }
 
 .teacher-history-page__content h1,
@@ -27,13 +46,14 @@
 .teacher-history-masthead {
 	align-items: center;
 	background: #FFFFFF;
-	border-bottom: 1px solid var(--teacher-history-rule);
+	border: 1px solid var(--teacher-history-rule);
 	border-left: 5px solid var(--teacher-history-blue);
-	border-top: 1px solid var(--teacher-history-rule);
+	border-radius: 4px;
+	box-shadow: 0 12px 28px rgba(16, 47, 82, .08);
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto;
 	margin-bottom: 24px;
-	padding: clamp(1.4rem, 3vw, 2.2rem) clamp(1.25rem, 3vw, 2.5rem);
+	padding: clamp(1.25rem, 3vw, 2.25rem);
 }
 
 .teacher-history-eyebrow {
@@ -70,8 +90,36 @@
 .teacher-history-ledger {
 	background: #FFFFFF;
 	border: 1px solid var(--teacher-history-rule);
+	border-top: 3px solid var(--teacher-history-blue);
+	border-radius: 4px;
 	box-shadow: 0 8px 20px rgba(16, 47, 82, .05);
 	padding: clamp(1rem, 2.2vw, 1.7rem);
+}
+
+.teacher-history-page .form-control,
+.teacher-history-page .btn {
+	border-radius: 4px;
+}
+
+.teacher-history-page .form-control {
+	border-color: var(--teacher-history-border-strong);
+}
+
+.teacher-history-page .form-control:focus {
+	border-color: var(--teacher-history-blue);
+	box-shadow: 0 0 0 .2rem rgba(0, 47, 167, .14);
+}
+
+.teacher-history-page .btn-outline-primary {
+	border-color: var(--teacher-history-blue);
+	color: var(--teacher-history-blue);
+}
+
+.teacher-history-page .btn-outline-primary:hover,
+.teacher-history-page .btn-outline-primary:focus {
+	background: var(--teacher-history-blue);
+	border-color: var(--teacher-history-blue);
+	color: #FFFFFF;
 }
 
 .teacher-history-ledger__header {

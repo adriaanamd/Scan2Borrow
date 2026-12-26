@@ -12,19 +12,28 @@ import { StudentLoan } from '../../models/student.models';
   selector: 'app-student-history-page',
   imports: [FormsModule, RouterLink, AppShellComponent, EmptyStateComponent, StatusBadgeComponent],
   template: `
-    <div [class]="role() === 'teacher' ? 'teacher-history-page' : 'student-history-page'">
-      <app-shell [title]="role() === 'teacher' ? 'Borrowing History' : 'My History'" [role]="role()">
-        <div class="student-library-page">
-          <div class="student-library-masthead">
+    <div [class]="isTeacher() ? 'teacher-history-page' : 'student-history-page'">
+      <app-shell [title]="isTeacher() ? 'Borrowing History' : 'My History'" [role]="role()">
+        <div [class]="isTeacher() ? 'teacher-history-page__content' : 'student-library-page'">
+          <div [class]="isTeacher() ? 'teacher-history-masthead' : 'student-library-masthead'">
             <div>
-              <div class="student-library-eyebrow">{{ role() === 'teacher' ? 'Faculty records' : 'Student records' }}</div>
-              <h2 class="mb-1">{{ role() === 'teacher' ? 'Borrowing History' : 'My History' }}</h2>
-              <p class="text-muted mb-0">Review your past and current library loans and receipts.</p>
+              <div [class]="isTeacher() ? 'teacher-history-eyebrow' : 'student-library-eyebrow'">
+                {{ isTeacher() ? 'Faculty records' : 'Student records' }}
+              </div>
+              <h2 [class]="isTeacher() ? 'teacher-history-masthead__title' : 'mb-1'">
+                {{ isTeacher() ? 'Borrowing History' : 'My History' }}
+              </h2>
+              <p [class]="isTeacher() ? 'teacher-history-masthead__description' : 'text-muted mb-0'">
+                {{ isTeacher() ? 'Review your complete faculty borrowing record and receipts.' : 'Review your past and current library loans and receipts.' }}
+              </p>
             </div>
+            @if (isTeacher()) {
+              <span class="teacher-history-masthead__folio" aria-hidden="true">FACULTY</span>
+            }
           </div>
 
-          <section class="table-card">
-            <div class="catalog-toolbar-meta mb-3">
+          <section [class]="isTeacher() ? 'teacher-history-ledger' : 'table-card'">
+            <div [class]="isTeacher() ? 'teacher-history-ledger__header catalog-toolbar-meta mb-3' : 'catalog-toolbar-meta mb-3'">
               <div class="input-group input-group-sm" style="max-width: 340px">
                 <input
                   type="search"
@@ -34,13 +43,18 @@ import { StudentLoan } from '../../models/student.models';
                   (ngModelChange)="setFilterQuery($event)"
                 />
               </div>
-              <span class="small text-muted fw-semibold">
+              <span [class]="isTeacher() ? 'teacher-history-ledger__meta' : 'small text-muted fw-semibold'">
                 {{ filteredLoans().length }} {{ filteredLoans().length === 1 ? 'record' : 'records' }}
               </span>
             </div>
 
             @if (error()) {
-              <div class="alert alert-danger mb-0" role="alert">{{ error() }}</div>
+              <div
+                [class]="isTeacher() ? 'teacher-history-library-state teacher-history-state--error' : 'alert alert-danger mb-0'"
+                role="alert"
+              >
+                {{ error() }}
+              </div>
             } @else if (filteredLoans().length === 0) {
               <app-empty-state
                 icon="history"
@@ -48,8 +62,8 @@ import { StudentLoan } from '../../models/student.models';
                 message="Your past and active borrowing records will appear here."
               />
             } @else {
-              <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
+              <div [class]="isTeacher() ? 'teacher-history-ledger__table table-responsive' : 'table-responsive'">
+                <table [class]="isTeacher() ? 'table table-hover align-middle mb-0 teacher-history-table' : 'table table-hover align-middle mb-0'">
                   <thead>
                     <tr>
                       <th>Title</th>
@@ -63,13 +77,13 @@ import { StudentLoan } from '../../models/student.models';
                   </thead>
                   <tbody>
                     @for (loan of filteredLoans(); track loan.id) {
-                      <tr>
+                      <tr [class.teacher-history-row--overdue]="isTeacher() && (loan.status || '').toLowerCase() === 'overdue'">
                         <td><strong>{{ loan.title }}</strong></td>
                         <td><code>{{ loan.transaction_code || '—' }}</code></td>
                         <td>{{ fmtDate(loan.borrow_date) }}</td>
                         <td>{{ fmtDate(loan.due_date) }}</td>
-                        <td><app-status-badge [status]="loan.status" /></td>
-                        <td>{{ peso(loan.fine_amount || 0) }}</td>
+                        <td [class.teacher-history-status]="isTeacher()"><app-status-badge [status]="loan.status" /></td>
+                        <td [class.teacher-history-fine]="isTeacher() && +(loan.fine_amount || 0) > 0">{{ peso(loan.fine_amount || 0) }}</td>
                         <td class="text-end">
                           @if (loan.transaction_code) {
                             <a routerLink="/receipt" [queryParams]="{ code: loan.transaction_code }" class="btn btn-sm btn-outline-primary">
@@ -93,6 +107,7 @@ export class StudentHistoryComponent implements OnInit {
   private readonly api = inject(ApiClient);
 
   readonly role = input<'student' | 'teacher'>('student');
+  readonly isTeacher = () => this.role() === 'teacher';
   readonly loans = signal<StudentLoan[]>([]);
   readonly filterQuery = signal('');
   readonly error = signal('');

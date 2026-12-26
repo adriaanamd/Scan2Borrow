@@ -19,6 +19,14 @@ describe('TeacherHistoryComponent', () => {
     const fixture = TestBed.createComponent(TeacherHistoryComponent);
     fixture.detectChanges();
     await fixture.whenStable();
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
     expect(apiMock.get).toHaveBeenCalledWith('/scan2borrow/api/teacher/history', {});
+    expect(el.querySelector('.teacher-history-page')).toBeTruthy();
+    expect(el.querySelector('.teacher-history-page__content')).toBeTruthy();
+    expect(el.querySelector('.teacher-history-masthead')).toBeTruthy();
+    expect(el.querySelector('.teacher-history-ledger')).toBeTruthy();
+    expect(el.querySelector('.student-library-page')).toBeNull();
+    expect(el.querySelector('.student-library-masthead')).toBeNull();
   });
 });

@@ -6,16 +6,41 @@ import { AdminStaffService, ProfileChangeRequestService } from '../../services/s
 import { AdminStaffComponent } from './admin-staff.component';
 
 describe('AdminStaffComponent', () => {
-  it('lists staff accounts, courses, and profile change requests', async () => {
+  it('renders live staff accounts, borrower promotion candidates, profile change requests, and college settings', async () => {
     const adminMock = {
-      list: vi.fn().mockResolvedValue({ ok: true, data: { staff: [{ id: 1, full_name: 'ADMIN001', role: 'admin' }] } }),
-      courses: vi.fn().mockResolvedValue({ ok: true, data: { courses: [{ id: 1, name: 'BSIT' }] } }),
+      list: vi.fn().mockResolvedValue({
+        ok: true,
+        data: {
+          staff: [
+            { id: 1, barcode: 'ADM-001', name: 'Head Librarian', role: 'admin', email: 'admin@bcc.edu', status: 'active' },
+          ],
+          borrowers: [
+            { id: 22, barcode: 'STU-022', name: 'Grace Hopper', course: 'BSIT' },
+          ],
+        },
+      }),
+      courses: vi.fn().mockResolvedValue({ ok: true, data: { courses: [{ id: 1, name: 'BSIT', created_at: '2026-01-01' }] } }),
       addCourse: vi.fn().mockResolvedValue({ ok: true, message: 'Course added.' }),
-      action: vi.fn().mockResolvedValue({ ok: true }),
+      action: vi.fn().mockResolvedValue({ ok: true, message: 'Updated.' }),
     };
     const changeMock = {
-      list: vi.fn().mockResolvedValue({ ok: true, data: { requests: [{ id: 2, borrower_name: 'Ada', status: 'pending' }] } }),
-      action: vi.fn().mockResolvedValue({ ok: true }),
+      list: vi.fn().mockResolvedValue({
+        ok: true,
+        data: {
+          requests: [
+            {
+              id: 2,
+              user_name: 'Ada Lovelace',
+              barcode: 'STU-002',
+              role: 'student',
+              requested_at: '2026-12-25',
+              original_values: { course: 'BSA' },
+              requested_values: { course: 'BSIT' },
+            },
+          ],
+        },
+      }),
+      action: vi.fn().mockResolvedValue({ ok: true, message: 'Approved.' }),
     };
     await TestBed.configureTestingModule({
       imports: [AdminStaffComponent],
@@ -32,9 +57,23 @@ describe('AdminStaffComponent', () => {
     await fixture.componentInstance.load();
     fixture.detectChanges();
 
-    const text = (fixture.nativeElement as HTMLElement).textContent || '';
-    expect(text).toContain('ADMIN001');
-    expect(text).toContain('BSIT');
-    expect(text).toContain('Ada');
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.textContent).toContain('Head Librarian');
+    expect(el.textContent).toContain('ADM-001');
+    expect(el.textContent).toContain('Grace Hopper');
+    expect(el.textContent).toContain('Ada Lovelace');
+    expect(el.textContent).toContain('course');
+
+    // Review profile change modal
+    fixture.componentInstance.openProfileChangeModal(fixture.componentInstance.requests()[0]);
+    fixture.detectChanges();
+    expect(el.textContent).toContain('BSA');
+    expect(el.textContent).toContain('BSIT');
+
+    // Switch to College Settings tab
+    fixture.componentInstance.activeTab.set('college-settings');
+    fixture.detectChanges();
+    expect(el.textContent).toContain('BSIT');
+    expect(el.textContent).toContain('Add course');
   });
 });

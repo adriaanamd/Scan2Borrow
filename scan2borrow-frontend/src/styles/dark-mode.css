@@ -407,8 +407,16 @@ html[data-theme='dark'] .libcard {
   border-color: rgba(255, 255, 255, 0.2);
   color: #102f52;
 }
+html[data-theme='dark'] .libcard .libcard-top {
+  color: #075985;
+}
 html[data-theme='dark'] .libcard .libcard-id {
   color: #475569;
+}
+html[data-theme='dark'] .hero-card .avatar-placeholder {
+  background: #0369a1;
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
 }
 
 /* Achievements, empty states, pagination */
@@ -930,6 +938,25 @@ html[data-theme='dark'] .teacher-activity-page .activity-rec-cover {
 }
 
 /* Teacher dashboard hero readability in dark mode */
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__hero {
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+  border-left: 5px solid #38bdf8 !important;
+}
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__hero::before {
+  border-bottom-color: var(--border);
+}
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__hero .btn-accent {
+  background: #0369a1;
+  border-color: #0284c7;
+  color: #ffffff;
+}
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__hero .btn-accent:hover,
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__hero .btn-accent:focus {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #ffffff;
+}
 html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__hero .borrower-dashboard__hero-title,
 html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__hero h2 {
   color: var(--ink) !important;

@@ -3,16 +3,16 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { StaffReportService, StaffNotificationService } from '../features/staff/services/index.js';
-import { StaffOverdueService } from '../features/staff/services/overdue.service.js';
-import { ReportsPage } from '../features/staff/pages/reports/reports.page.js';
-import { OverduePage } from '../features/staff/pages/overdue/overdue.page.js';
-import { StaffGuestRequestService } from '../features/staff/services/guest-request.service.js';
-import { StaffNotifyPage } from '../features/staff/pages/notify/notify.page.js';
-import { GuestRequestsPage } from '../features/staff/pages/guest-requests/guest-requests.page.js';
-import { AdminStaffService } from '../features/staff/services/admin-staff.service.js';
-import { AdminStaffPage } from '../features/staff/pages/admin-staff/admin-staff.page.js';
-import { ApiDocsPage } from '../features/staff/pages/api-docs/api-docs.page.js';
+import { StaffReportService, StaffNotificationService } from '../../scan2borrow-frontend-vanilla/features/staff/services/index.js';
+import { StaffOverdueService } from '../../scan2borrow-frontend-vanilla/features/staff/services/overdue.service.js';
+import { ReportsPage } from '../../scan2borrow-frontend-vanilla/features/staff/pages/reports/reports.page.js';
+import { OverduePage } from '../../scan2borrow-frontend-vanilla/features/staff/pages/overdue/overdue.page.js';
+import { StaffGuestRequestService } from '../../scan2borrow-frontend-vanilla/features/staff/services/guest-request.service.js';
+import { StaffNotifyPage } from '../../scan2borrow-frontend-vanilla/features/staff/pages/notify/notify.page.js';
+import { GuestRequestsPage } from '../../scan2borrow-frontend-vanilla/features/staff/pages/guest-requests/guest-requests.page.js';
+import { AdminStaffService } from '../../scan2borrow-frontend-vanilla/features/staff/services/admin-staff.service.js';
+import { AdminStaffPage } from '../../scan2borrow-frontend-vanilla/features/staff/pages/admin-staff/admin-staff.page.js';
+import { ApiDocsPage } from '../../scan2borrow-frontend-vanilla/features/staff/pages/api-docs/api-docs.page.js';
 
 function reportsFixture({ rows, query = '?type=overdue', service, jspdf } = {}) {
   const nodes = new Map();
@@ -260,7 +260,7 @@ test('reports page exports every fetched row to PDF regardless of screen page', 
 });
 
 test('reports template exposes direct PDF and accessible pagination controls', () => {
-  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../scan2borrow-frontend-vanilla');
   const template = fs.readFileSync(path.join(root, 'features/staff/pages/reports/reports.html'), 'utf8');
   const styles = fs.readFileSync(path.join(root, 'assets/css/staff-reports.css'), 'utf8');
 
@@ -388,14 +388,14 @@ test('guest review waits for the confirmation resubmit before posting', async ()
 });
 
 test('guest request template has no competing inline modal population handlers', () => {
-  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../scan2borrow-frontend-vanilla');
   const template = fs.readFileSync(path.join(root, 'features/staff/pages/guest-requests/guest-requests.html'), 'utf8');
 
   assert.doesNotMatch(template, /show\.bs\.modal/);
 });
 
 test('guest requests keep feedback hidden and remove the blank placeholder row', () => {
-  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../scan2borrow-frontend-vanilla');
   const template = fs.readFileSync(path.join(root, 'features/staff/pages/guest-requests/guest-requests.html'), 'utf8');
 
   assert.match(template, /class="guest-requests-page"/);
@@ -445,7 +445,7 @@ test('admin staff service preserves candidate search and role-management fields'
 });
 
 test('staff management keeps feedback hidden and gives the workflow scoped presentation hooks', () => {
-  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../scan2borrow-frontend-vanilla');
   const template = fs.readFileSync(path.join(root, 'features/staff/pages/admin-staff/admin-staff.html'), 'utf8');
 
   assert.match(template, /class="alert alert-success d-none staff-management__feedback/);

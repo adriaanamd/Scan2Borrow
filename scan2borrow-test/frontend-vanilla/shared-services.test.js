@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createPageContext } from '../app/bootstrap/page-context.js';
-import { ApiClient } from '../app/core/api/api-client.js';
-import { SessionService } from '../app/core/auth/session.service.js';
-import { SessionGuard } from '../app/core/auth/session.guard.js';
-import { ModalService } from '../app/core/services/modal.service.js';
-import { NotificationService } from '../app/core/services/notification.service.js';
-import { ToastService } from '../app/core/services/toast.service.js';
+import { createPageContext } from '../../scan2borrow-frontend-vanilla/app/bootstrap/page-context.js';
+import { ApiClient } from '../../scan2borrow-frontend-vanilla/app/core/api/api-client.js';
+import { SessionService } from '../../scan2borrow-frontend-vanilla/app/core/auth/session.service.js';
+import { SessionGuard } from '../../scan2borrow-frontend-vanilla/app/core/auth/session.guard.js';
+import { ModalService } from '../../scan2borrow-frontend-vanilla/app/core/services/modal.service.js';
+import { NotificationService } from '../../scan2borrow-frontend-vanilla/app/core/services/notification.service.js';
+import { ToastService } from '../../scan2borrow-frontend-vanilla/app/core/services/toast.service.js';
 
 test('page context shares API, session, and guard dependencies', () => {
   const document = {

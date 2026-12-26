@@ -5,7 +5,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const testsDirectory = path.dirname(fileURLToPath(import.meta.url));
-const frontendRoot = path.resolve(testsDirectory, '..');
+const frontendRoot = path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla');
 const featureRoot = path.join(frontendRoot, 'features');
 
 function featureTemplates(directory) {

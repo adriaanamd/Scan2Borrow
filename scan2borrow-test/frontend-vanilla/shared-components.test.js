@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { EmptyStateComponent } from '../app/shared/components/empty-state/empty-state.component.js';
-import { LoadingStateComponent } from '../app/shared/components/loading-state/loading-state.component.js';
-import { ToastHostComponent } from '../app/shared/components/toast-host/toast-host.component.js';
-import { DataTableComponent } from '../app/shared/components/data-table/data-table.component.js';
+import { EmptyStateComponent } from '../../scan2borrow-frontend-vanilla/app/shared/components/empty-state/empty-state.component.js';
+import { LoadingStateComponent } from '../../scan2borrow-frontend-vanilla/app/shared/components/loading-state/loading-state.component.js';
+import { ToastHostComponent } from '../../scan2borrow-frontend-vanilla/app/shared/components/toast-host/toast-host.component.js';
+import { DataTableComponent } from '../../scan2borrow-frontend-vanilla/app/shared/components/data-table/data-table.component.js';
 
 test('loading and empty components control their bounded roots', () => {
   const loadingRoot = { hidden: true, textContent: '' };

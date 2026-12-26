@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { TeacherSettingsPage } from '../features/teacher/pages/settings/teacher-settings.page.js';
+import { TeacherSettingsPage } from '../../scan2borrow-frontend-vanilla/features/teacher/pages/settings/teacher-settings.page.js';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'features', 'teacher', 'pages', 'settings');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../scan2borrow-frontend-vanilla', 'features', 'teacher', 'pages', 'settings');
 
 test('teacher settings exposes editable request fields and a protected staff ID', () => {
   const source = fs.readFileSync(path.join(root, 'settings.html'), 'utf8');

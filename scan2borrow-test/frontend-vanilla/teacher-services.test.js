@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeTeacherDashboard, normalizeTeacherUser } from '../features/teacher/models/index.js';
-import { TeacherDashboardService, TeacherSettingsService } from '../features/teacher/services/index.js';
-import { TeacherDashboardPage } from '../features/teacher/pages/dashboard/teacher-dashboard.page.js';
-import { TeacherSettingsPage } from '../features/teacher/pages/settings/teacher-settings.page.js';
+import { normalizeTeacherDashboard, normalizeTeacherUser } from '../../scan2borrow-frontend-vanilla/features/teacher/models/index.js';
+import { TeacherDashboardService, TeacherSettingsService } from '../../scan2borrow-frontend-vanilla/features/teacher/services/index.js';
+import { TeacherDashboardPage } from '../../scan2borrow-frontend-vanilla/features/teacher/pages/dashboard/teacher-dashboard.page.js';
+import { TeacherSettingsPage } from '../../scan2borrow-frontend-vanilla/features/teacher/pages/settings/teacher-settings.page.js';
 
 test('teacher models preserve teacher role, profile fields, and dashboard defaults', () => {
   assert.deepEqual(normalizeTeacherUser({ name: 'Lee', department: 'Library', position: 'Faculty' }), {

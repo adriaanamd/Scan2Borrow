@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { StaffCirculationService } from '../features/staff/services/staff-circulation.service.js';
-import { CirculationPage } from '../features/staff/pages/circulation/circulation.page.js';
+import { StaffCirculationService } from '../../scan2borrow-frontend-vanilla/features/staff/services/staff-circulation.service.js';
+import { CirculationPage } from '../../scan2borrow-frontend-vanilla/features/staff/pages/circulation/circulation.page.js';
 
 class FakeFormData {
   constructor() { this.values = []; }

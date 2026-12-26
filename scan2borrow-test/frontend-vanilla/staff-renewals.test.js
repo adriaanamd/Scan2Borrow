@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { StaffRenewalService } from '../features/staff/services/renewal.service.js';
-import { StaffRenewalsPage } from '../features/staff/pages/renewals/renewals.page.js';
+import { StaffRenewalService } from '../../scan2borrow-frontend-vanilla/features/staff/services/renewal.service.js';
+import { StaffRenewalsPage } from '../../scan2borrow-frontend-vanilla/features/staff/pages/renewals/renewals.page.js';
 
 test('staff renewal service sends explicit approval decisions', async () => {
   const calls = [];

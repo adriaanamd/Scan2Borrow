@@ -3,23 +3,23 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { normalizeStaffDashboard } from '../features/staff/models/index.js';
-import { AdminStaffService, StaffApprovalService, StaffDashboardService } from '../features/staff/services/index.js';
-import { OverviewChartComponent } from '../features/staff/components/overview-chart/overview-chart.component.js';
-import { StaffDashboardPage } from '../features/staff/pages/dashboard/staff-dashboard.page.js';
-import { InventoryService } from '../features/staff/services/inventory.service.js';
-import { BookDrawerComponent } from '../features/staff/components/book-drawer/book-drawer.component.js';
-import { InventoryPage } from '../features/staff/pages/inventory/inventory.page.js';
+import { normalizeStaffDashboard } from '../../scan2borrow-frontend-vanilla/features/staff/models/index.js';
+import { AdminStaffService, StaffApprovalService, StaffDashboardService } from '../../scan2borrow-frontend-vanilla/features/staff/services/index.js';
+import { OverviewChartComponent } from '../../scan2borrow-frontend-vanilla/features/staff/components/overview-chart/overview-chart.component.js';
+import { StaffDashboardPage } from '../../scan2borrow-frontend-vanilla/features/staff/pages/dashboard/staff-dashboard.page.js';
+import { InventoryService } from '../../scan2borrow-frontend-vanilla/features/staff/services/inventory.service.js';
+import { BookDrawerComponent } from '../../scan2borrow-frontend-vanilla/features/staff/components/book-drawer/book-drawer.component.js';
+import { InventoryPage } from '../../scan2borrow-frontend-vanilla/features/staff/pages/inventory/inventory.page.js';
 
 const testsDirectory = path.dirname(fileURLToPath(import.meta.url));
 const inventorySources = [
-  path.resolve(testsDirectory, '..', 'features', 'staff', 'pages', 'inventory', 'inventory.page.js'),
+  path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla', 'features', 'staff', 'pages', 'inventory', 'inventory.page.js'),
 ];
-const staffDashboardSource = path.resolve(testsDirectory, '..', 'features', 'staff', 'pages', 'dashboard', 'staff-dashboard.page.js');
-const adminTemplate = path.resolve(testsDirectory, '..', 'features', 'staff', 'pages', 'admin-staff', 'admin-staff.html');
-const dashboardTemplate = path.resolve(testsDirectory, '..', 'features', 'staff', 'pages', 'dashboard', 'dashboard.html');
-const guestRequestsTemplate = path.resolve(testsDirectory, '..', 'features', 'staff', 'pages', 'guest-requests', 'guest-requests.html');
-const borrowersTemplate = path.resolve(testsDirectory, '..', 'features', 'staff', 'pages', 'borrowers', 'borrowers.html');
+const staffDashboardSource = path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla', 'features', 'staff', 'pages', 'dashboard', 'staff-dashboard.page.js');
+const adminTemplate = path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla', 'features', 'staff', 'pages', 'admin-staff', 'admin-staff.html');
+const dashboardTemplate = path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla', 'features', 'staff', 'pages', 'dashboard', 'dashboard.html');
+const guestRequestsTemplate = path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla', 'features', 'staff', 'pages', 'guest-requests', 'guest-requests.html');
+const borrowersTemplate = path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla', 'features', 'staff', 'pages', 'borrowers', 'borrowers.html');
 
 test('staff dashboard model normalizes stats, overview, and pending approval rows', () => {
   const model = normalizeStaffDashboard({
@@ -87,7 +87,7 @@ test('staff dashboard exposes a feature-owned controller with approval and overv
 
 test('staff dashboard exposes the live course borrower ranking surface', () => {
   const template = fs.readFileSync(dashboardTemplate, 'utf8');
-  const styles = fs.readFileSync(path.resolve(testsDirectory, '..', 'assets', 'css', 'admin-overview.css'), 'utf8');
+  const styles = fs.readFileSync(path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla', 'assets', 'css', 'admin-overview.css'), 'utf8');
   assert.match(template, /Top 5 Course Borrowers/);
   assert.match(template, /overview-course-borrowers-list/);
   assert.match(styles, /overview-course-borrowers-panel/);
@@ -205,7 +205,7 @@ test('staff account actions use shared confirmation and admin markup has no nati
 });
 
 test('staff navigation exposes the copy history page', () => {
-  const navbar = fs.readFileSync(path.resolve(testsDirectory, '..', 'assets', 'js', 'core', 'app-navbar.js'), 'utf8');
+  const navbar = fs.readFileSync(path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla', 'assets', 'js', 'core', 'app-navbar.js'), 'utf8');
   assert.match(navbar, /staff\/copy-history/);
   assert.match(navbar, /Copy History/);
   assert.match(navbar, /staff\/circulation/);
@@ -225,7 +225,7 @@ test('staff borrowers page exposes scan ID lookup modal controls', () => {
 });
 
 test('staff circulation page exposes scan-first borrow and return controls', () => {
-  const pageDirectory = path.resolve(testsDirectory, '..', 'features', 'staff', 'pages', 'circulation');
+  const pageDirectory = path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla', 'features', 'staff', 'pages', 'circulation');
   const template = fs.readFileSync(path.join(pageDirectory, 'circulation.html'), 'utf8');
   const stylesheet = fs.readFileSync(path.join(pageDirectory, 'circulation.css'), 'utf8');
 
@@ -242,7 +242,7 @@ test('staff circulation page exposes scan-first borrow and return controls', () 
 });
 
 test('staff circulation page exposes the borrower profile workflow in the app shell', () => {
-  const pageDirectory = path.resolve(testsDirectory, '..', 'features', 'staff', 'pages', 'circulation');
+  const pageDirectory = path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla', 'features', 'staff', 'pages', 'circulation');
   const template = fs.readFileSync(path.join(pageDirectory, 'circulation.html'), 'utf8');
   const controller = fs.readFileSync(path.join(pageDirectory, 'circulation.page.js'), 'utf8');
 
@@ -269,7 +269,7 @@ test('staff circulation page exposes the borrower profile workflow in the app sh
 });
 
 test('admin profile approval stays visible only on the protected admin surface', () => {
-  const page = fs.readFileSync(path.resolve(testsDirectory, '..', 'features', 'staff', 'pages', 'admin-staff', 'admin-staff.page.js'), 'utf8');
+  const page = fs.readFileSync(path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla', 'features', 'staff', 'pages', 'admin-staff', 'admin-staff.page.js'), 'utf8');
   const template = fs.readFileSync(adminTemplate, 'utf8');
   assert.match(page, /profile-change-requests-body/);
   assert.match(page, /safePhotoPath/);
@@ -279,7 +279,7 @@ test('admin profile approval stays visible only on the protected admin surface',
 
 test('admin page exposes a separate College Settings course tab', () => {
   const template = fs.readFileSync(adminTemplate, 'utf8');
-  const page = fs.readFileSync(path.resolve(testsDirectory, '..', 'features', 'staff', 'pages', 'admin-staff', 'admin-staff.page.js'), 'utf8');
+  const page = fs.readFileSync(path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla', 'features', 'staff', 'pages', 'admin-staff', 'admin-staff.page.js'), 'utf8');
   assert.match(template, /College Settings/);
   assert.match(template, /id="course-form"/);
   assert.match(template, /id="course-name"/);

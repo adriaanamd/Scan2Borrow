@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SessionService } from '../app/core/auth/session.service.js';
-import { SessionGuard } from '../app/core/auth/session.guard.js';
+import { SessionService } from '../../scan2borrow-frontend-vanilla/app/core/auth/session.service.js';
+import { SessionGuard } from '../../scan2borrow-frontend-vanilla/app/core/auth/session.guard.js';
 
 test('SessionService loads and caches session identity', async () => {
   const document = {

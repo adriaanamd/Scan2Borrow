@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { StudentDashboardPage } from '../features/student/pages/dashboard/student-dashboard.page.js';
-import { StudentSearchPage } from '../features/student/pages/search/student-search.page.js';
-import { StudentHistoryPage } from '../features/student/pages/history/student-history.page.js';
-import { StudentReceiptPage } from '../features/student/pages/receipt/receipt.page.js';
-import { StudentSettingsPage } from '../features/student/pages/settings/student-settings.page.js';
+import { StudentDashboardPage } from '../../scan2borrow-frontend-vanilla/features/student/pages/dashboard/student-dashboard.page.js';
+import { StudentSearchPage } from '../../scan2borrow-frontend-vanilla/features/student/pages/search/student-search.page.js';
+import { StudentHistoryPage } from '../../scan2borrow-frontend-vanilla/features/student/pages/history/student-history.page.js';
+import { StudentReceiptPage } from '../../scan2borrow-frontend-vanilla/features/student/pages/receipt/receipt.page.js';
+import { StudentSettingsPage } from '../../scan2borrow-frontend-vanilla/features/student/pages/settings/student-settings.page.js';
 
 test('student dashboard exposes a feature-owned page controller with legacy render boundaries', () => {
   assert.equal(StudentDashboardPage.name, 'StudentDashboardPage');

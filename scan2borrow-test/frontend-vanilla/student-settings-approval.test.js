@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { StudentSettingsPage } from '../features/student/pages/settings/student-settings.page.js';
+import { StudentSettingsPage } from '../../scan2borrow-frontend-vanilla/features/student/pages/settings/student-settings.page.js';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'features', 'student', 'pages', 'settings');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../scan2borrow-frontend-vanilla', 'features', 'student', 'pages', 'settings');
 
 test('student settings exposes editable request fields and a protected barcode', () => {
   const source = fs.readFileSync(path.join(root, 'settings.html'), 'utf8');

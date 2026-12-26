@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BorrowerService } from '../features/staff/services/borrower.service.js';
-import { BorrowersPage } from '../features/staff/pages/borrowers/borrowers.page.js';
-import { BorrowerDetailPage } from '../features/staff/pages/borrower-detail/borrower-detail.page.js';
+import { BorrowerService } from '../../scan2borrow-frontend-vanilla/features/staff/services/borrower.service.js';
+import { BorrowersPage } from '../../scan2borrow-frontend-vanilla/features/staff/pages/borrowers/borrowers.page.js';
+import { BorrowerDetailPage } from '../../scan2borrow-frontend-vanilla/features/staff/pages/borrower-detail/borrower-detail.page.js';
 
 test('BorrowerService preserves search, detail, photo, and notification payload contracts', async () => {
   const calls = [];

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { BarcodeScannerComponent } from '../app/shared/components/barcode-scanner/barcode-scanner.component.js';
+import { BarcodeScannerComponent } from '../../scan2borrow-frontend-vanilla/app/shared/components/barcode-scanner/barcode-scanner.component.js';
 
 test('BarcodeScannerComponent owns a removable click listener', () => {
   const listeners = {};
@@ -233,7 +233,7 @@ test('scanner keeps the native retry available when image decoding fails', async
 });
 
 test('legacy scanner contains no browser dialog calls', () => {
-  const source = fs.readFileSync('frontend/assets/js/core/scanner.js', 'utf8');
+  const source = fs.readFileSync('scan2borrow-frontend-vanilla/assets/js/core/scanner.js', 'utf8');
   const browserDialogCall = new RegExp('\\b' + 'alert' + '\\s*\\(');
   assert.doesNotMatch(source, browserDialogCall);
 });

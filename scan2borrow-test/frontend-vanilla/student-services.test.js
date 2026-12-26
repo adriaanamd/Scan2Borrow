@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeDashboard, normalizeBook, normalizeLoan, normalizeUser } from '../features/student/models/index.js';
-import { StudentDashboardService, StudentSearchService, StudentSettingsService } from '../features/student/services/index.js';
+import { normalizeDashboard, normalizeBook, normalizeLoan, normalizeUser } from '../../scan2borrow-frontend-vanilla/features/student/models/index.js';
+import { StudentDashboardService, StudentSearchService, StudentSettingsService } from '../../scan2borrow-frontend-vanilla/features/student/services/index.js';
 
 test('student models normalize dashboard defaults without mutating source data', () => {
   const source = {

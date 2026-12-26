@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { StaffReservationService } from '../features/staff/services/reservation.service.js';
-import { StaffReservationsPage } from '../features/staff/pages/reservations/reservations.page.js';
+import { StaffReservationService } from '../../scan2borrow-frontend-vanilla/features/staff/services/reservation.service.js';
+import { StaffReservationsPage } from '../../scan2borrow-frontend-vanilla/features/staff/pages/reservations/reservations.page.js';
 
 test('staff reservation service preserves queue filters and fulfilment payloads', async () => {
   const calls = [];

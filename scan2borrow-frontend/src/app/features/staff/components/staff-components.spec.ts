@@ -37,27 +37,42 @@ describe('staff shared components', () => {
     fixture.componentRef.setInput('book', { id: 1, title: 'Dune', author: 'Frank Herbert', available_quantity: 2, quantity: 4 });
     fixture.detectChanges();
 
+    expect((fixture.nativeElement as HTMLElement).querySelector('[data-book-drawer]')).toBeTruthy();
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Edit Book');
     expect(fixture.componentInstance.form.title).toBe('Dune');
-    (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('.btn-close')?.click();
+    (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('[data-book-drawer-backdrop]')?.click();
     expect(closed).toHaveBeenCalledTimes(1);
+    (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('.btn-close')?.click();
+    expect(closed).toHaveBeenCalledTimes(2);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(closed).toHaveBeenCalledTimes(3);
   });
 
-  it('CopyPanelComponent renders physical copy barcodes and emits printUnprinted', () => {
+  it('CopyPanelComponent renders physical copies in a right sidenav drawer and closes on backdrop or Escape', () => {
     TestBed.configureTestingModule({
       imports: [CopyPanelComponent],
       providers: [provideRouter([]), { provide: InventoryService, useValue: invMock }],
     });
     const fixture = TestBed.createComponent(CopyPanelComponent);
     const printSpy = vi.fn();
+    const closed = vi.fn();
     fixture.componentInstance.printUnprinted.subscribe(printSpy);
+    fixture.componentInstance.closed.subscribe(closed);
+    fixture.componentRef.setInput('titleName', 'Clean Code');
     fixture.componentRef.setInput('copies', [
       { copy_id: 1, barcode: 'BC-1001', accession_no: 'ACC-10', status: 'Available', printed_at: null },
     ]);
     fixture.detectChanges();
 
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('BC-1001');
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('ACC-10');
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('[data-copy-drawer]')).toBeTruthy();
+    expect(el.textContent).toContain('Clean Code');
+    expect(el.textContent).toContain('BC-1001');
+    expect(el.textContent).toContain('ACC-10');
+    el.querySelector<HTMLElement>('[data-copy-drawer-backdrop]')?.click();
+    expect(closed).toHaveBeenCalledTimes(1);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(closed).toHaveBeenCalledTimes(2);
     fixture.componentInstance.printUnprinted.emit();
     expect(printSpy).toHaveBeenCalledTimes(1);
   });

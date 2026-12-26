@@ -95,10 +95,24 @@ describe('StaffInventoryComponent', () => {
     expect(el.querySelector('app-empty-state')).toBeTruthy();
 
     fixture.componentInstance.setFilter('');
-    await fixture.componentInstance.viewCopies(1, 'Clean Code');
+    fixture.componentInstance.openEditDrawer(fixture.componentInstance.books()[0]);
     fixture.detectChanges();
+    expect(el.querySelector('[data-book-drawer]')).toBeTruthy();
+    expect(el.querySelector('[data-copy-drawer]')).toBeNull();
+
+    await fixture.componentInstance.viewCopies(1);
+    fixture.detectChanges();
+    expect(el.querySelector('[data-copy-drawer]')).toBeTruthy();
+    expect(el.querySelector('[data-book-drawer]')).toBeNull();
+    expect(el.textContent).toContain('Clean Code');
     expect(el.textContent).toContain('BC-101');
     expect(el.textContent).toContain('ACC-101');
+
+    fixture.componentInstance.openEditDrawer(fixture.componentInstance.books()[0]);
+    fixture.detectChanges();
+    expect(el.querySelector('[data-book-drawer]')).toBeTruthy();
+    expect(el.querySelector('[data-copy-drawer]')).toBeNull();
+    fixture.componentInstance.closeDrawer();
 
     await fixture.componentInstance.openBookReport(1);
     fixture.detectChanges();

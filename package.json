@@ -6,6 +6,8 @@
     "ng": "npm --prefix scan2borrow-frontend run ng --",
     "build:frontend": "npm --prefix scan2borrow-frontend run build",
     "test:frontend": "npm --prefix scan2borrow-frontend test -- --watch=false",
-    "test": "node --test frontend/tests/*.test.js"
+    "test:frontend-vanilla": "node --test scan2borrow-test/frontend-vanilla/*.test.js",
+    "test:backend": "composer --working-dir=scan2borrow-backend run test",
+    "test": "npm run test:frontend && npm run test:frontend-vanilla"
   }
 }

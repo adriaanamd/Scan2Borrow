@@ -1,12 +1,12 @@
 parameters:
     level: 9
-    bootstrapFiles:
-        - ../PHPMailer/src/Exception.php
-        - ../PHPMailer/src/PHPMailer.php
-        - ../PHPMailer/src/SMTP.php
+    stubFiles:
+        - ../scan2borrow-test/backend/Support/stubs/PHPMailer.php
     paths:
         - src
-        - tests
+        - ../scan2borrow-test/backend
+    excludePaths:
+        - ../scan2borrow-test/backend/Support/stubs/*
     reportUnmatchedIgnoredErrors: true
     tmpDir: var/cache/phpstan
 

@@ -17,7 +17,7 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Tests\\": "tests/"
+            "Tests\\": "../scan2borrow-test/backend/"
         }
     },
     "config": {
@@ -25,7 +25,7 @@
         "allow-plugins": {}
     },
     "scripts": {
-        "test": "@php vendor/bin/phpunit",
+        "test": "@php vendor/bin/phpunit --configuration ../scan2borrow-test/backend/phpunit.xml",
         "analyse": "@php vendor/bin/phpstan analyse --configuration=phpstan.neon",
         "quality": [
             "@test",

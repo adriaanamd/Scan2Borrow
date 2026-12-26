@@ -61,8 +61,6 @@ final class FrontendPagePaths
             throw new InvalidArgumentException('Unknown frontend page: ' . $name);
         }
 
-        return dirname(__DIR__, 3)
-            . DIRECTORY_SEPARATOR . 'frontend'
-            . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, self::MAP[$name]);
+        return ProjectPaths::vanillaFrontend(str_replace('/', DIRECTORY_SEPARATOR, self::MAP[$name]));
     }
 }

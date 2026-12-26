@@ -6,33 +6,90 @@ namespace App\Modules\Notifications\Application\Services;
 
 use App\Modules\Notifications\Application\DTO\BorrowerContactNotification;
 use App\Modules\Notifications\Application\Ports\BorrowerContactNotificationInterface;
+use App\Modules\Notifications\Application\Ports\ContactNotificationOutboxInterface;
 use App\Modules\Notifications\Domain\Ports\ContactNotificationDeliveryRepositoryInterface;
+use App\Modules\Notifications\Domain\Ports\ContactNotificationOutboxRepositoryInterface;
 use App\Modules\Registration\Application\Ports\EmailSenderInterface;
 use App\Modules\Registration\Application\Ports\SmsSenderInterface;
 use DateTimeImmutable;
 
 
 
-final class BorrowerContactNotificationService implements BorrowerContactNotificationInterface
+final class BorrowerContactNotificationService implements BorrowerContactNotificationInterface, ContactNotificationOutboxInterface
 {
+    private readonly ?ContactNotificationOutboxRepositoryInterface $outbox;
+
     public function __construct(
         private readonly ContactNotificationDeliveryRepositoryInterface $deliveries,
         private readonly EmailSenderInterface $email,
         private readonly ?SmsSenderInterface $sms = null,
+        ?ContactNotificationOutboxRepositoryInterface $outbox = null,
     ) {
+        $this->outbox = $outbox ?? ($deliveries instanceof ContactNotificationOutboxRepositoryInterface ? $deliveries : null);
     }
 
     public function dispatch(BorrowerContactNotification $notification): void
     {
+        foreach ($this->createChannelDeliveries($notification) as $delivery) {
+            $error = $this->attemptSend(
+                $delivery['channel'],
+                $delivery['destination'],
+                $delivery['name'],
+                $delivery['subject'],
+                $delivery['message'],
+            );
+            if ($error === null) {
+                $this->deliveries->markSent($delivery['id'], new DateTimeImmutable());
+                continue;
+            }
+
+            $this->deliveries->markFailed($delivery['id'], $error);
+        }
+    }
+
+    public function enqueue(BorrowerContactNotification $notification): array
+    {
+        $ids = [];
+        foreach ($this->createChannelDeliveries($notification) as $delivery) {
+            $ids[] = $delivery['id'];
+        }
+
+        return $ids;
+    }
+
+    public function deliverQueued(array $deliveryIds, int $maxAttempts = 5): int
+    {
+        if ($this->outbox === null || $deliveryIds === []) {
+            return 0;
+        }
+
+        return $this->processOutboxRows($this->outbox->findPendingByIds($deliveryIds, $maxAttempts), $maxAttempts);
+    }
+
+    public function processPending(int $limit = 50, int $maxAttempts = 5): int
+    {
+        if ($this->outbox === null) {
+            return 0;
+        }
+
+        return $this->processOutboxRows($this->outbox->findRecoverable($limit, $maxAttempts), $maxAttempts);
+    }
+
+    /**
+     * @return list<array{id: int, channel: string, destination: string, name: string, subject: ?string, message: string}>
+     */
+    private function createChannelDeliveries(BorrowerContactNotification $notification): array
+    {
         if ($notification->recipientId < 1 || trim($notification->borrowingReference) === '' || $notification->titles === []) {
-            return;
+            return [];
         }
 
         $recipient = $this->deliveries->findRecipient($notification->recipientType, $notification->recipientId);
         if ($recipient === null) {
-            return;
+            return [];
         }
 
+        $queued = [];
         foreach (['email', 'sms'] as $channel) {
             $destination = $channel === 'email' ? $recipient['email'] : $recipient['phone'];
             $subject = $channel === 'email' ? $this->subject($notification->eventType) : null;
@@ -60,52 +117,90 @@ final class BorrowerContactNotificationService implements BorrowerContactNotific
                 continue;
             }
 
-            $this->send($deliveryId, $channel, $destinationValue, $recipient['name'], $subject, $message);
+            $queued[] = [
+                'id' => $deliveryId,
+                'channel' => $channel,
+                'destination' => $destinationValue,
+                'name' => $recipient['name'],
+                'subject' => $subject,
+                'message' => $message,
+            ];
         }
+
+        return $queued;
     }
 
-    private function send(int $deliveryId, string $channel, string $destination, string $name, ?string $subject, string $message): void
+    /**
+     * @param list<array{id: int, recipient_type: string, recipient_id: int, channel: string, destination: string, subject: ?string, message: string, attempts: int}> $rows
+     */
+    private function processOutboxRows(array $rows, int $maxAttempts): int
+    {
+        if ($this->outbox === null) {
+            return 0;
+        }
+
+        $sent = 0;
+        foreach ($rows as $row) {
+            if (!$this->outbox->claimForAttempt($row['id'], $row['attempts'], $maxAttempts)) {
+                continue;
+            }
+
+            try {
+                $recipient = $this->deliveries->findRecipient($row['recipient_type'], $row['recipient_id']);
+                $name = $recipient !== null ? $recipient['name'] : '';
+                $error = $this->attemptSend(
+                    $row['channel'],
+                    $row['destination'],
+                    $name,
+                    $row['subject'],
+                    $row['message'],
+                );
+            } catch (\Throwable $exception) {
+                $message = trim($exception->getMessage());
+                $error = $message !== '' ? $message : 'Could not send notification.';
+            }
+
+            if ($error === null) {
+                $this->outbox->finishAttemptSent($row['id'], new DateTimeImmutable());
+                $sent++;
+                continue;
+            }
+
+            $this->outbox->finishAttemptFailed($row['id'], $error);
+        }
+
+        return $sent;
+    }
+
+    private function attemptSend(string $channel, string $destination, string $name, ?string $subject, string $message): ?string
     {
         if ($channel === 'email') {
             if (!$this->email->isConfigured()) {
-                $this->deliveries->markFailed($deliveryId, 'Email is not configured.');
-                return;
+                return 'Email is not configured.';
             }
 
             try {
                 $sent = $this->email->send($destination, $name, $subject ?? 'Scan2Borrow Notification', $message);
             } catch (\Throwable) {
-                $this->deliveries->markFailed($deliveryId, 'Could not send email.');
-
-                return;
-            }
-            if (!$sent) {
-                $this->deliveries->markFailed($deliveryId, 'Could not send email.');
-
-                return;
+                return 'Could not send email.';
             }
 
-            $this->deliveries->markSent($deliveryId, new DateTimeImmutable());
-
-            return;
+            return $sent ? null : 'Could not send email.';
         }
 
         if ($this->sms === null) {
-            $this->deliveries->markFailed($deliveryId, 'SMS is not configured.');
-
-            return;
+            return 'SMS is not configured.';
         }
 
         try {
             $this->sms->send($destination, $message);
         } catch (\Throwable $exception) {
             $error = trim($exception->getMessage());
-            $this->deliveries->markFailed($deliveryId, $error !== '' ? $error : 'Could not send SMS.');
 
-            return;
+            return $error !== '' ? $error : 'Could not send SMS.';
         }
 
-        $this->deliveries->markSent($deliveryId, new DateTimeImmutable());
+        return null;
     }
 
     private function subject(string $eventType): string

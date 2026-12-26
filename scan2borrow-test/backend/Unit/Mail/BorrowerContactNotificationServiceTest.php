@@ -7,6 +7,7 @@ namespace Tests\Unit\Mail;
 use App\Modules\Notifications\Application\DTO\BorrowerContactNotification;
 use App\Modules\Notifications\Application\Ports\BorrowerContactNotificationInterface;
 use App\Modules\Notifications\Application\Services\BorrowerContactNotificationService;
+use App\Modules\Notifications\Domain\Ports\ContactNotificationOutboxRepositoryInterface;
 use App\Modules\Registration\Application\Ports\EmailSenderInterface;
 use App\Modules\Registration\Application\Ports\SmsSenderInterface;
 use App\Modules\Notifications\Domain\Ports\ContactNotificationDeliveryRepositoryInterface;
@@ -137,9 +138,84 @@ final class BorrowerContactNotificationServiceTest extends TestCase
         self::assertCount(1, $sms->messages);
         self::assertCount(2, $repository->rows);
     }
+
+    public function testEnqueuePersistsPendingRowsWithoutSendingAndDeliverQueuedSendsThem(): void
+    {
+        $repository = new InMemoryContactDeliveryRepository([
+            'name' => 'Guest Borrower',
+            'email' => 'guest@example.com',
+            'phone' => '09170000009',
+        ]);
+        $email = new SpyEmailSender(true);
+        $sms = new SpySmsSender();
+        $service = new BorrowerContactNotificationService($repository, $email, $sms);
+
+        $ids = $service->enqueue(new BorrowerContactNotification(
+            'visitor',
+            9,
+            'borrow_requested',
+            '41',
+            [['title' => 'Clean Code', 'quantity' => 1]],
+            '2026-09-04',
+        ));
+
+        self::assertSame([1, 2], $ids);
+        self::assertCount(0, $email->messages);
+        self::assertCount(0, $sms->messages);
+        self::assertSame(['pending', 'pending'], $repository->statuses());
+
+        $sent = $service->deliverQueued($ids);
+
+        self::assertSame(2, $sent);
+        self::assertCount(1, $email->messages);
+        self::assertCount(1, $sms->messages);
+        self::assertSame(['sent', 'sent'], $repository->statuses());
+    }
+
+    public function testProcessPendingRetriesFailedRowsAndRespectsMaxAttemptsAndClaimConflicts(): void
+    {
+        $repository = new InMemoryContactDeliveryRepository([
+            'name' => 'Guest Borrower',
+            'email' => 'guest@example.com',
+            'phone' => '09170000009',
+        ]);
+        $failingEmail = new SpyEmailSender(false);
+        $workingSms = new SpySmsSender();
+        $service = new BorrowerContactNotificationService($repository, $failingEmail, $workingSms);
+
+        $ids = $service->enqueue(new BorrowerContactNotification(
+            'visitor',
+            9,
+            'borrow_requested',
+            '42',
+            [['title' => 'Clean Code', 'quantity' => 1]],
+        ));
+        self::assertSame(1, $service->deliverQueued($ids));
+        self::assertSame(['failed', 'sent'], $repository->statuses());
+
+        $recoveredEmail = new SpyEmailSender(true);
+        $recoveryService = new BorrowerContactNotificationService($repository, $recoveredEmail, $workingSms);
+        self::assertSame(1, $recoveryService->processPending(10, 3));
+        self::assertSame(['sent', 'sent'], $repository->statuses());
+        self::assertCount(1, $recoveredEmail->messages);
+
+        // Already-sent or claimed rows are never double-sent.
+        self::assertSame(0, $recoveryService->processPending(10, 3));
+        self::assertCount(1, $recoveredEmail->messages);
+
+        $repository->rows[0]['status'] = 'failed';
+        $repository->rows[0]['attempts'] = 3;
+        self::assertSame(0, $recoveryService->processPending(10, 3));
+        self::assertCount(1, $recoveredEmail->messages);
+
+        $repository->rows[0]['attempts'] = 0;
+        $repository->blockedClaimIds[] = 1;
+        self::assertSame(0, $recoveryService->processPending(10, 3));
+        self::assertCount(1, $recoveredEmail->messages);
+    }
 }
 
-final class InMemoryContactDeliveryRepository implements ContactNotificationDeliveryRepositoryInterface
+final class InMemoryContactDeliveryRepository implements ContactNotificationDeliveryRepositoryInterface, ContactNotificationOutboxRepositoryInterface
 {
     /** @var array{name: string, email: ?string, phone: ?string} */
     private array $recipient;
@@ -149,6 +225,9 @@ final class InMemoryContactDeliveryRepository implements ContactNotificationDeli
 
     /** @var list<array{id: int, error: string}> */
     public array $failures = [];
+
+    /** @var list<int> */
+    public array $blockedClaimIds = [];
 
     /** @param array{name: string, email: ?string, phone: ?string} $recipient */
     public function __construct(array $recipient)
@@ -194,6 +273,7 @@ final class InMemoryContactDeliveryRepository implements ContactNotificationDeli
             'subject' => $subject,
             'message' => $message,
             'status' => $status,
+            'attempts' => 0,
             'last_error' => $lastError,
         ];
 
@@ -210,6 +290,97 @@ final class InMemoryContactDeliveryRepository implements ContactNotificationDeli
         $this->rows[$deliveryId - 1]['status'] = 'failed';
         $this->rows[$deliveryId - 1]['last_error'] = $error;
         $this->failures[] = ['id' => $deliveryId, 'error' => $error];
+    }
+
+    public function findPendingByIds(array $deliveryIds, int $maxAttempts = 5): array
+    {
+        $found = [];
+        foreach ($this->rows as $row) {
+            $id = is_int($row['id'] ?? null) ? $row['id'] : 0;
+            if (!in_array($id, $deliveryIds, true)) {
+                continue;
+            }
+            $mapped = $this->recoverableRow($row, $maxAttempts);
+            if ($mapped !== null) {
+                $found[] = $mapped;
+            }
+        }
+
+        return $found;
+    }
+
+    public function findRecoverable(int $limit = 50, int $maxAttempts = 5): array
+    {
+        $found = [];
+        foreach ($this->rows as $row) {
+            $mapped = $this->recoverableRow($row, $maxAttempts);
+            if ($mapped !== null) {
+                $found[] = $mapped;
+            }
+            if (count($found) >= max(1, $limit)) {
+                break;
+            }
+        }
+
+        return $found;
+    }
+
+    public function claimForAttempt(int $deliveryId, int $expectedAttempts, int $maxAttempts = 5): bool
+    {
+        if (in_array($deliveryId, $this->blockedClaimIds, true)) {
+            return false;
+        }
+        $row = $this->rows[$deliveryId - 1] ?? null;
+        if ($row === null) {
+            return false;
+        }
+        $status = $row['status'] ?? null;
+        $attempts = is_int($row['attempts'] ?? null) ? $row['attempts'] : 0;
+        if (!in_array($status, ['pending', 'failed'], true) || $attempts !== $expectedAttempts || $attempts >= $maxAttempts) {
+            return false;
+        }
+
+        $this->rows[$deliveryId - 1]['attempts'] = $attempts + 1;
+
+        return true;
+    }
+
+    public function finishAttemptSent(int $deliveryId, DateTimeImmutable $sentAt): void
+    {
+        $this->rows[$deliveryId - 1]['status'] = 'sent';
+        $this->rows[$deliveryId - 1]['last_error'] = null;
+    }
+
+    public function finishAttemptFailed(int $deliveryId, string $error): void
+    {
+        $this->rows[$deliveryId - 1]['status'] = 'failed';
+        $this->rows[$deliveryId - 1]['last_error'] = $error;
+        $this->failures[] = ['id' => $deliveryId, 'error' => $error];
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     * @return array{id: int, recipient_type: string, recipient_id: int, channel: string, destination: string, subject: ?string, message: string, attempts: int}|null
+     */
+    private function recoverableRow(array $row, int $maxAttempts): ?array
+    {
+        $status = $row['status'] ?? null;
+        $attempts = is_int($row['attempts'] ?? null) ? $row['attempts'] : 0;
+        $destination = is_string($row['destination'] ?? null) ? trim($row['destination']) : '';
+        if (!in_array($status, ['pending', 'failed'], true) || $attempts >= $maxAttempts || $destination === '') {
+            return null;
+        }
+
+        return [
+            'id' => is_int($row['id'] ?? null) ? $row['id'] : 0,
+            'recipient_type' => is_string($row['recipient_type'] ?? null) ? $row['recipient_type'] : '',
+            'recipient_id' => is_int($row['recipient_id'] ?? null) ? $row['recipient_id'] : 0,
+            'channel' => is_string($row['channel'] ?? null) ? $row['channel'] : '',
+            'destination' => $destination,
+            'subject' => is_string($row['subject'] ?? null) ? $row['subject'] : null,
+            'message' => is_string($row['message'] ?? null) ? $row['message'] : '',
+            'attempts' => $attempts,
+        ];
     }
 
     /** @return list<string> */

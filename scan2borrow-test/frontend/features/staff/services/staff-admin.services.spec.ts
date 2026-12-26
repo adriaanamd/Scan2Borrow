@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
-import { ApiClient } from '@app/core/api/api-client';
+import { API_FETCH_IMPL, ApiClient } from '@app/core/api/api-client';
 import {
   AdminStaffService,
+  ApiDocsService,
   ProfileChangeRequestService,
   StaffBookReportService,
   StaffGuestRequestService,
@@ -13,11 +14,18 @@ import {
 } from '@app/features/staff/services/staff-admin.services';
 
 describe('staff admin and queue services', () => {
-  let apiMock: { get: ReturnType<typeof vi.fn>; post: ReturnType<typeof vi.fn> };
+  let apiMock: { get: ReturnType<typeof vi.fn>; post: ReturnType<typeof vi.fn>; csrf: ReturnType<typeof vi.fn> };
+  let fetchMock: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
-    apiMock = { get: vi.fn(), post: vi.fn() };
-    TestBed.configureTestingModule({ providers: [{ provide: ApiClient, useValue: apiMock }] });
+    apiMock = { get: vi.fn(), post: vi.fn(), csrf: vi.fn(() => 'csrf-test-token') };
+    fetchMock = vi.fn();
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: ApiClient, useValue: apiMock },
+        { provide: API_FETCH_IMPL, useValue: fetchMock },
+      ],
+    });
   });
 
   it('calls admin, profile change, guest request, overdue, renewal, reservation, and report endpoints', async () => {
@@ -67,5 +75,43 @@ describe('staff admin and queue services', () => {
 
     await TestBed.inject(StaffNotificationService).send(11, 'email');
     expect(apiMock.post).toHaveBeenCalledWith('/scan2borrow/api/staff/notify', { user_id: 11, channel: 'email' });
+  });
+
+  it('loads the OpenAPI catalog and executes live Try it out requests without throwing on 4xx', async () => {
+    const apiDocs = TestBed.inject(ApiDocsService);
+    await apiDocs.load();
+    expect(apiMock.get).toHaveBeenCalledWith('/scan2borrow/api/admin/api-docs', {});
+
+    fetchMock.mockResolvedValueOnce(
+      new Response(JSON.stringify({ ok: false, errors: ['Forbidden'] }), {
+        status: 403,
+        statusText: 'Forbidden',
+        headers: { 'content-type': 'application/json' },
+      }),
+    );
+
+    const res = await apiDocs.execute(
+      {
+        method: 'POST',
+        path: '/api/preferences/theme',
+        tag: 'Preferences',
+        summary: 'Update theme',
+        description: 'Saves theme.',
+        auth: 'Authenticated session',
+        parameters: ['Body: theme=light|dark, csrf'],
+        response: 'JSON response.',
+      },
+      '/scan2borrow',
+      { theme: 'dark' },
+    );
+
+    expect(res.status).toBe(403);
+    expect(res.ok).toBe(false);
+    expect(res.isJson).toBe(true);
+    expect(res.formattedBody).toContain('"Forbidden"');
+    const [, init] = fetchMock.mock.calls[0];
+    expect(init.method).toBe('POST');
+    expect((init.body as URLSearchParams).get('theme')).toBe('dark');
+    expect((init.body as URLSearchParams).get('csrf')).toBe('csrf-test-token');
   });
 });

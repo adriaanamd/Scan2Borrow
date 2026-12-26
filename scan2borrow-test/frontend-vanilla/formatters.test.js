@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { escapeHtml, safePath } from '../app/core/utils/security.js';
-import { formatDate, formatPeso, statusClass } from '../app/core/utils/formatters.js';
+import { escapeHtml, safePath } from '../../scan2borrow-frontend-vanilla/app/core/utils/security.js';
+import { formatDate, formatPeso, statusClass } from '../../scan2borrow-frontend-vanilla/app/core/utils/formatters.js';
 
 test('shared utilities escape text and preserve internal paths', () => {
   assert.equal(escapeHtml(`<safe> & "quoted"`), '&lt;safe&gt; &amp; &quot;quoted&quot;');

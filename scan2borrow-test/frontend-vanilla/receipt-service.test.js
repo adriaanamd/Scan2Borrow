@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ReceiptService } from '../features/student/services/receipt.service.js';
+import { ReceiptService } from '../../scan2borrow-frontend-vanilla/features/student/services/receipt.service.js';
 
 test('ReceiptService preserves code query and compatibility receipt payload', async () => {
   const calls = [];

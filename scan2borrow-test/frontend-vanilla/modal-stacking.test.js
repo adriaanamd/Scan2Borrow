@@ -6,23 +6,17 @@ import { fileURLToPath } from 'node:url';
 
 const testDirectory = path.dirname(fileURLToPath(import.meta.url));
 const stylesheetPath = path.resolve(
-  testDirectory,
-  '..',
-  'assets',
+  testDirectory, '../../scan2borrow-frontend-vanilla', 'assets',
   'css',
   'borrower-dashboards.css',
 );
 const studentLibraryStylesheetPath = path.resolve(
-  testDirectory,
-  '..',
-  'assets',
+  testDirectory, '../../scan2borrow-frontend-vanilla', 'assets',
   'css',
   'student-library-surfaces.css',
 );
 const teacherLibraryStylesheetPath = path.resolve(
-  testDirectory,
-  '..',
-  'assets',
+  testDirectory, '../../scan2borrow-frontend-vanilla', 'assets',
   'css',
   'teacher-library-surfaces.css',
 );

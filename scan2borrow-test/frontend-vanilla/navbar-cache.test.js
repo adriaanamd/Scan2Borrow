@@ -6,8 +6,8 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const testDirectory = path.dirname(fileURLToPath(import.meta.url));
-const navbarPath = path.resolve(testDirectory, '..', 'assets', 'js', 'core', 'app-navbar.js');
-const appNavbarPath = path.resolve(testDirectory, '..', 'app', 'shared', 'components', 'app-navbar', 'app-navbar.component.js');
+const navbarPath = path.resolve(testDirectory, '../../scan2borrow-frontend-vanilla', 'assets', 'js', 'core', 'app-navbar.js');
+const appNavbarPath = path.resolve(testDirectory, '../../scan2borrow-frontend-vanilla', 'app', 'shared', 'components', 'app-navbar', 'app-navbar.component.js');
 
 function loadNavbar(window, document = { addEventListener() {} }) {
   const context = vm.createContext({ document, window, fetch: window.fetch });

@@ -4,7 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../scan2borrow-frontend-vanilla');
 const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), 'utf8');
 
 const surfaces = [

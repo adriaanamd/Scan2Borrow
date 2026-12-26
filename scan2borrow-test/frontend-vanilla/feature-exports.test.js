@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as student from '../features/student/index.js';
-import * as teacher from '../features/teacher/index.js';
+import * as student from '../../scan2borrow-frontend-vanilla/features/student/index.js';
+import * as teacher from '../../scan2borrow-frontend-vanilla/features/teacher/index.js';
 
 test('student and teacher feature barrels expose only public models and services', () => {
   assert.deepEqual(Object.keys(student).sort(), [

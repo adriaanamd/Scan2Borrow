@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ReservationService } from '../app/core/services/reservation.service.js';
-import { ReservationQueueComponent } from '../app/shared/components/reservation-queue/reservation-queue.component.js';
+import { ReservationService } from '../../scan2borrow-frontend-vanilla/app/core/services/reservation.service.js';
+import { ReservationQueueComponent } from '../../scan2borrow-frontend-vanilla/app/shared/components/reservation-queue/reservation-queue.component.js';
 
 test('reservation service uses the borrower hold API and preserves payloads', async () => {
   const calls = [];

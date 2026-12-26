@@ -1,15 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { guestPageNames } from '../app/bootstrap/guest-page.js';
-import { GuestDashboardPage } from '../features/guest/pages/dashboard/guest-dashboard.page.js';
-import { GuestProfilePage } from '../features/guest/pages/profile/guest-profile.page.js';
-import { GuestBrowsePage } from '../features/guest/pages/browse/guest-browse.page.js';
-import { GuestBorrowedPage } from '../features/guest/pages/borrowed/guest-borrowed.page.js';
-import { GuestHistoryPage } from '../features/guest/pages/history/guest-history.page.js';
-import { GuestBorrowRequestPage } from '../features/guest/pages/borrow-request/guest-borrow-request.page.js';
-import { GuestReturnPage } from '../features/guest/pages/return/guest-return.page.js';
-import { GuestPassPage } from '../features/guest/pages/pass/guest-pass.page.js';
-import { GuestReceiptPage } from '../features/guest/pages/receipt/guest-receipt.page.js';
+import { guestPageNames } from '../../scan2borrow-frontend-vanilla/app/bootstrap/guest-page.js';
+import { GuestDashboardPage } from '../../scan2borrow-frontend-vanilla/features/guest/pages/dashboard/guest-dashboard.page.js';
+import { GuestProfilePage } from '../../scan2borrow-frontend-vanilla/features/guest/pages/profile/guest-profile.page.js';
+import { GuestBrowsePage } from '../../scan2borrow-frontend-vanilla/features/guest/pages/browse/guest-browse.page.js';
+import { GuestBorrowedPage } from '../../scan2borrow-frontend-vanilla/features/guest/pages/borrowed/guest-borrowed.page.js';
+import { GuestHistoryPage } from '../../scan2borrow-frontend-vanilla/features/guest/pages/history/guest-history.page.js';
+import { GuestBorrowRequestPage } from '../../scan2borrow-frontend-vanilla/features/guest/pages/borrow-request/guest-borrow-request.page.js';
+import { GuestReturnPage } from '../../scan2borrow-frontend-vanilla/features/guest/pages/return/guest-return.page.js';
+import { GuestPassPage } from '../../scan2borrow-frontend-vanilla/features/guest/pages/pass/guest-pass.page.js';
+import { GuestReceiptPage } from '../../scan2borrow-frontend-vanilla/features/guest/pages/receipt/guest-receipt.page.js';
 
 test('guest bootstrap registers every guest route and excludes borrower/staff auth pages', () => {
   assert.deepEqual(guestPageNames, [

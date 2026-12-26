@@ -3,13 +3,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { AppNavbarComponent } from '../app/shared/components/app-navbar/app-navbar.component.js';
-import { AideDashboardPage } from '../features/staff/pages/aide-dashboard/aide-dashboard.page.js';
+import { AppNavbarComponent } from '../../scan2borrow-frontend-vanilla/app/shared/components/app-navbar/app-navbar.component.js';
+import { AideDashboardPage } from '../../scan2borrow-frontend-vanilla/features/staff/pages/aide-dashboard/aide-dashboard.page.js';
 
 const testsDirectory = path.dirname(fileURLToPath(import.meta.url));
-const templatePath = path.resolve(testsDirectory, '..', 'features', 'staff', 'pages', 'aide-dashboard', 'aide-dashboard.html');
-const navbarPath = path.resolve(testsDirectory, '..', 'assets', 'js', 'core', 'app-navbar.js');
-const componentNavbarPath = path.resolve(testsDirectory, '..', 'app', 'shared', 'components', 'app-navbar', 'app-navbar.component.js');
+const templatePath = path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla', 'features', 'staff', 'pages', 'aide-dashboard', 'aide-dashboard.html');
+const navbarPath = path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla', 'assets', 'js', 'core', 'app-navbar.js');
+const componentNavbarPath = path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla', 'app', 'shared', 'components', 'app-navbar', 'app-navbar.component.js');
 
 test('library aide dashboard owns the scan-first shell contract', () => {
   const template = fs.readFileSync(templatePath, 'utf8');
@@ -126,8 +126,8 @@ test('aide dashboard persists staged circulation data before navigation', () => 
 });
 
 test('inventory controls mark destructive mutations as system-admin-only', () => {
-  const template = fs.readFileSync(path.resolve(testsDirectory, '..', 'features', 'staff', 'pages', 'inventory', 'inventory.html'), 'utf8');
-  const source = fs.readFileSync(path.resolve(testsDirectory, '..', 'features', 'staff', 'pages', 'inventory', 'inventory.page.js'), 'utf8');
+  const template = fs.readFileSync(path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla', 'features', 'staff', 'pages', 'inventory', 'inventory.html'), 'utf8');
+  const source = fs.readFileSync(path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla', 'features', 'staff', 'pages', 'inventory', 'inventory.page.js'), 'utf8');
 
   assert.match(template, /data-bulk="archive"[^>]*data-system-admin-only/);
   assert.match(template, /data-bulk="delete"[^>]*data-system-admin-only/);

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const testsDirectory = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(testsDirectory, '..');
+const root = path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla');
 
 function read(relativePath) {
   return fs.readFileSync(path.join(root, relativePath), 'utf8');

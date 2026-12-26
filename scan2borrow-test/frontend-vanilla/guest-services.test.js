@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeGuestDashboard, normalizeGuestBook, normalizeGuestHistory, normalizeGuestVisitor } from '../features/guest/models/index.js';
+import { normalizeGuestDashboard, normalizeGuestBook, normalizeGuestHistory, normalizeGuestVisitor } from '../../scan2borrow-frontend-vanilla/features/guest/models/index.js';
 import {
   GuestBorrowRequestService,
   GuestBorrowedService,
@@ -10,7 +10,7 @@ import {
   GuestProfileService,
   GuestReceiptService,
   GuestReturnService,
-} from '../features/guest/services/index.js';
+} from '../../scan2borrow-frontend-vanilla/features/guest/services/index.js';
 
 test('guest models normalize visitor summary and preserve status strings', () => {
   const source = {

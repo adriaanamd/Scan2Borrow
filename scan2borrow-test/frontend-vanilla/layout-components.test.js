@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AppNavbarComponent } from '../app/shared/components/app-navbar/app-navbar.component.js';
-import { AuthBrandComponent } from '../app/shared/components/auth-brand/auth-brand.component.js';
-import { AppShellComponent } from '../app/core/layout/app-shell.component.js';
+import { AppNavbarComponent } from '../../scan2borrow-frontend-vanilla/app/shared/components/app-navbar/app-navbar.component.js';
+import { AuthBrandComponent } from '../../scan2borrow-frontend-vanilla/app/shared/components/auth-brand/auth-brand.component.js';
+import { AppShellComponent } from '../../scan2borrow-frontend-vanilla/app/core/layout/app-shell.component.js';
 
 class ComponentFakeElement {
   constructor(document) {

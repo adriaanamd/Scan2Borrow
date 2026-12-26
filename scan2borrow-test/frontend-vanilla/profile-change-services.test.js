@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeStudentProfileChange } from '../features/student/models/profile-change.model.js';
-import { StudentProfileChangeService } from '../features/student/services/profile-change.service.js';
-import { normalizeTeacherProfileChange } from '../features/teacher/models/profile-change.model.js';
-import { TeacherProfileChangeService } from '../features/teacher/services/profile-change.service.js';
+import { normalizeStudentProfileChange } from '../../scan2borrow-frontend-vanilla/features/student/models/profile-change.model.js';
+import { StudentProfileChangeService } from '../../scan2borrow-frontend-vanilla/features/student/services/profile-change.service.js';
+import { normalizeTeacherProfileChange } from '../../scan2borrow-frontend-vanilla/features/teacher/models/profile-change.model.js';
+import { TeacherProfileChangeService } from '../../scan2borrow-frontend-vanilla/features/teacher/services/profile-change.service.js';
 
 test('profile clients preserve role-specific endpoints and FormData payloads', async () => {
   const calls = [];

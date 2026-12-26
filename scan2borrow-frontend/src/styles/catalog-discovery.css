@@ -21,10 +21,350 @@
   gap: 20px;
 }
 
+.teacher-search-page {
+  --teacher-blue: #002fa7;
+  --teacher-blue-dark: #00227a;
+  --teacher-ink: #102f52;
+  --teacher-text: #23384a;
+  --teacher-muted: #63798b;
+  --teacher-rule: #d4e0e8;
+  --teacher-border-strong: #aebfcb;
+  --teacher-soft: #f7f7f8;
+  background: var(--teacher-soft);
+  color: var(--teacher-text);
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+.teacher-search-page .content {
+  background: var(--teacher-soft);
+  color: var(--teacher-text);
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  min-height: calc(100vh - 76px);
+}
+
+.teacher-search-page h1,
+.teacher-search-page h2,
+.teacher-search-page h3,
+.teacher-search-page h4,
+.teacher-search-page h5,
+.teacher-search-page h6 {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.025em;
+}
+
 .teacher-search-page .opac-shell {
-  --opac-brand-2: #002fa7;
-  --opac-radius: 8px;
-  --opac-radius-sm: 6px;
+  --opac-accent: var(--teacher-blue);
+  --opac-accent-ink: #ffffff;
+  --opac-brand: var(--teacher-blue);
+  --opac-brand-2: var(--teacher-blue);
+  --opac-surface: #ffffff;
+  --opac-surface-soft: var(--teacher-soft);
+  --opac-border: var(--teacher-rule);
+  --opac-border-strong: var(--teacher-border-strong);
+  --opac-ink: var(--teacher-ink);
+  --opac-muted: var(--teacher-muted);
+  --opac-radius: 4px;
+  --opac-radius-sm: 3px;
+  color: var(--teacher-text);
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Faculty Hero Masthead: matches teacher dashboard crisp white + cobalt left rail */
+.teacher-search-page .opac-hero {
+  background: #ffffff;
+  border: 1px solid var(--teacher-rule);
+  border-left: 5px solid var(--teacher-blue);
+  border-radius: 4px;
+  box-shadow: 0 12px 28px rgba(16, 47, 82, 0.08);
+  color: var(--teacher-text);
+}
+
+.teacher-search-page .opac-hero::after {
+  display: none;
+}
+
+.teacher-search-page .opac-eyebrow {
+  color: var(--teacher-blue);
+}
+
+.teacher-search-page .opac-hero__title {
+  color: var(--teacher-ink);
+}
+
+.teacher-search-page .opac-hero__subtitle {
+  color: var(--teacher-muted);
+}
+
+.teacher-search-page .opac-hero-stat {
+  background: var(--teacher-soft);
+  border: 1px solid var(--teacher-rule);
+  border-top: 3px solid var(--teacher-blue);
+  border-radius: 4px;
+  color: var(--teacher-ink);
+}
+
+.teacher-search-page .opac-hero-stat__value {
+  color: var(--teacher-ink);
+}
+
+.teacher-search-page .opac-hero-stat__label {
+  color: var(--teacher-muted);
+  opacity: 1;
+}
+
+.teacher-search-page .opac-hero-stat--action:hover {
+  background: #eef1f5;
+  border-color: var(--teacher-blue);
+}
+
+.teacher-search-page .opac-hero-stat--action.has-items {
+  background: var(--teacher-blue);
+  border-color: var(--teacher-blue);
+  border-top-color: var(--teacher-blue-dark);
+  color: #ffffff;
+}
+
+.teacher-search-page .opac-hero-stat--action.has-items .opac-hero-stat__value,
+.teacher-search-page .opac-hero-stat--action.has-items .opac-hero-stat__label {
+  color: #ffffff;
+}
+
+.teacher-search-page .opac-search-bar__input-wrap {
+  background: #ffffff;
+  border: 1px solid var(--teacher-border-strong);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.teacher-search-page .opac-search-bar__input-wrap:focus-within {
+  border-color: var(--teacher-blue);
+  box-shadow: 0 0 0 0.2rem rgba(0, 47, 167, 0.14);
+}
+
+.teacher-search-page .opac-search-bar__barcode-btn {
+  background: #ffffff;
+  border: 1px solid var(--teacher-border-strong);
+  border-radius: 4px;
+  color: var(--teacher-ink);
+}
+
+.teacher-search-page .opac-search-bar__barcode-btn:hover,
+.teacher-search-page .opac-search-bar__barcode-btn.is-active {
+  background: var(--teacher-blue);
+  border-color: var(--teacher-blue);
+  color: #ffffff;
+}
+
+.teacher-search-page .opac-recent__label {
+  color: var(--teacher-muted);
+}
+
+.teacher-search-page .opac-recent-chip {
+  background: var(--teacher-soft);
+  border: 1px solid var(--teacher-rule);
+  border-radius: 3px;
+}
+
+.teacher-search-page .opac-recent-chip__term,
+.teacher-search-page .opac-recent-chip__remove {
+  color: var(--teacher-ink);
+}
+
+.teacher-search-page .opac-recent-chip__term:hover,
+.teacher-search-page .opac-recent-chip__remove:hover {
+  background: #eaeef3;
+  color: var(--teacher-blue);
+}
+
+.teacher-search-page .opac-recent__clear {
+  color: var(--teacher-blue);
+}
+
+.teacher-search-page .opac-barcode-panel {
+  background: var(--teacher-soft);
+  border: 1px solid var(--teacher-rule);
+  border-radius: 4px;
+  color: var(--teacher-text);
+}
+
+/* Faculty Buttons, Controls & Sharp Radii */
+.teacher-search-page .btn,
+.teacher-search-page .form-control,
+.teacher-search-page .form-select {
+  border-radius: 4px;
+}
+
+.teacher-search-page .form-control:focus,
+.teacher-search-page .form-select:focus {
+  border-color: var(--teacher-blue);
+  box-shadow: 0 0 0 0.2rem rgba(0, 47, 167, 0.14);
+}
+
+.teacher-search-page .btn-accent,
+.teacher-search-page .btn-primary {
+  background: var(--teacher-blue);
+  border-color: var(--teacher-blue);
+  color: #ffffff;
+}
+
+.teacher-search-page .btn-accent:hover,
+.teacher-search-page .btn-accent:focus,
+.teacher-search-page .btn-primary:hover,
+.teacher-search-page .btn-primary:focus {
+  background: var(--teacher-blue-dark);
+  border-color: var(--teacher-blue-dark);
+  color: #ffffff;
+}
+
+.teacher-search-page .btn-outline-primary {
+  border-color: var(--teacher-blue);
+  color: var(--teacher-blue);
+}
+
+.teacher-search-page .btn-outline-primary:hover,
+.teacher-search-page .btn-outline-primary:focus {
+  background: var(--teacher-blue);
+  border-color: var(--teacher-blue);
+  color: #ffffff;
+}
+
+.teacher-search-page .opac-rec-panel {
+  border-color: var(--teacher-rule);
+  border-left: 4px solid var(--teacher-blue);
+  border-radius: 4px;
+  box-shadow: 0 8px 20px rgba(16, 47, 82, 0.05);
+}
+
+.teacher-search-page .opac-facets,
+.teacher-search-page .opac-book-card,
+.teacher-search-page .opac-list-card,
+.teacher-search-page .opac-empty-wrap,
+.teacher-search-page .opac-rec-card {
+  border-color: var(--teacher-rule);
+  border-radius: 4px;
+  box-shadow: 0 5px 14px rgba(16, 47, 82, 0.05);
+}
+
+.teacher-search-page .opac-book-card:hover,
+.teacher-search-page .opac-rec-card:hover {
+  border-color: var(--teacher-blue);
+}
+
+.teacher-search-page .opac-reason-pill,
+.teacher-search-page .opac-chip,
+.teacher-search-page .opac-chip--category,
+.teacher-search-page .opac-filter-chip {
+  background: var(--teacher-soft);
+  border-color: var(--teacher-border-strong);
+  border-radius: 3px;
+  color: var(--teacher-ink);
+}
+
+.teacher-search-page .opac-chip:hover,
+.teacher-search-page .opac-filter-chip:hover {
+  background: #edf1f7;
+  border-color: var(--teacher-blue);
+  color: var(--teacher-blue);
+}
+
+.teacher-search-page .opac-facet-option {
+  border-radius: 3px;
+}
+
+.teacher-search-page .opac-facet-option.is-active {
+  background: #eef2ff;
+  border-color: #b8c7f3;
+  color: var(--teacher-blue);
+}
+
+.teacher-search-page .opac-facet-count {
+  border-radius: 3px;
+}
+
+.teacher-search-page .opac-view-toggle {
+  border-color: var(--teacher-border-strong);
+  border-radius: 4px;
+}
+
+.teacher-search-page .opac-view-toggle__btn {
+  border-radius: 3px;
+}
+
+.teacher-search-page .opac-table thead th {
+  background: var(--teacher-soft);
+  border-bottom: 2px solid var(--teacher-blue);
+  color: var(--teacher-blue);
+}
+
+.teacher-search-page .opac-table tbody td {
+  border-color: var(--teacher-rule);
+}
+
+.teacher-search-page .opac-table tbody tr:hover {
+  --bs-table-hover-bg: var(--teacher-soft);
+}
+
+/* Faculty Drawer & Cart Bar */
+.teacher-search-page .opac-drawer {
+  border-left: 1px solid var(--teacher-border-strong);
+  border-top: 4px solid var(--teacher-blue);
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+.teacher-search-page .opac-drawer__header {
+  border-bottom: 1px solid var(--teacher-rule);
+}
+
+.teacher-search-page .opac-drawer__eyebrow {
+  color: var(--teacher-blue);
+}
+
+.teacher-search-page .opac-drawer__author-link {
+  color: var(--teacher-blue);
+}
+
+.teacher-search-page .opac-drawer__panel,
+.teacher-search-page .opac-citation,
+.teacher-search-page .opac-cart-item,
+.teacher-search-page .opac-similar-item,
+.teacher-search-page .opac-shelf-finder__grid > div {
+  border-color: var(--teacher-rule);
+  border-radius: 3px;
+}
+
+.teacher-search-page .opac-drawer__panel,
+.teacher-search-page .opac-citation,
+.teacher-search-page .opac-cart-item,
+.teacher-search-page .opac-drawer__footer {
+  background: var(--teacher-soft);
+}
+
+.teacher-search-page .opac-similar-item:hover {
+  border-color: var(--teacher-blue);
+}
+
+.teacher-search-page .opac-icon-btn {
+  border-radius: 3px;
+}
+
+.teacher-search-page .opac-cart-bar {
+  background: var(--teacher-blue);
+  border: 1px solid var(--teacher-blue-dark);
+  border-radius: 4px;
+  color: #ffffff;
+}
+
+.teacher-search-page .opac-cart-bar .btn-accent {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--teacher-blue);
+}
+
+.teacher-search-page .opac-cart-bar .btn-accent:hover,
+.teacher-search-page .opac-cart-bar .btn-accent:focus {
+  background: var(--teacher-soft);
+  border-color: var(--teacher-soft);
+  color: var(--teacher-blue-dark);
 }
 
 .opac-shell::before {

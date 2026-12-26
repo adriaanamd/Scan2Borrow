@@ -60,6 +60,10 @@ describe('TeacherBorrowComponent', () => {
     fixture.detectChanges();
 
     const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.teacher-search-page')).toBeTruthy();
+    expect(el.querySelector('.teacher-library-page')).toBeTruthy();
+    expect(el.querySelector('.student-search-page')).toBeNull();
+    expect(el.querySelector('.student-library-page')).toBeNull();
     expect(el.textContent).toContain('Faculty library');
     expect(el.textContent).toContain('Borrow Books');
     expect(searchMock.search).toHaveBeenCalledWith(expect.anything(), 'teacher');

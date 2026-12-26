@@ -102,12 +102,14 @@ final class PdoGuestBorrowingRepository implements GuestBorrowingRepositoryInter
         return $id === false ? null : (int) $id;
     }
 
-    public function markReturnVerification(int $borrowingId, string $photo): void
+    public function markReturnVerification(int $borrowingId, string $photo): bool
     {
         $statement = $this->pdo->prepare(
-            "UPDATE visitor_borrowing SET return_verification_photo = :photo, request_status = 'Return Verification Pending', return_requested_at = CURRENT_TIMESTAMP WHERE id = :id"
+            "UPDATE visitor_borrowing SET return_verification_photo = :photo, request_status = 'Return Verification Pending', return_requested_at = CURRENT_TIMESTAMP WHERE id = :id AND return_date IS NULL AND request_status = 'Released'"
         );
         $statement->execute(['photo' => $photo, 'id' => $borrowingId]);
+
+        return $statement->rowCount() === 1;
     }
 
     private function forUpdate(string $query): string

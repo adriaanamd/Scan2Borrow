@@ -20,5 +20,5 @@ interface GuestBorrowingRepositoryInterface
 
     public function findReleasedByBarcode(int $visitorId, string $bookBarcode): ?int;
 
-    public function markReturnVerification(int $borrowingId, string $photo): void;
+    public function markReturnVerification(int $borrowingId, string $photo): bool;
 }

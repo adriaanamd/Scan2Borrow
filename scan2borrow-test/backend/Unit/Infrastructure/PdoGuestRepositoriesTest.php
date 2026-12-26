@@ -51,7 +51,10 @@ final class PdoGuestRepositoriesTest extends TestCase
         self::assertSame(1, $repository->activeCount(7));
         self::assertFalse($repository->isBookAvailable(12));
 
-        $repository->markReturnVerification($id, 'return-photo');
+        self::assertFalse($repository->markReturnVerification($id, 'premature-photo'));
+        $this->pdo->exec("UPDATE visitor_borrowing SET request_status = 'Released' WHERE id = {$id}");
+        self::assertTrue($repository->markReturnVerification($id, 'return-photo'));
+        self::assertFalse($repository->markReturnVerification($id, 'duplicate-photo'));
         $statement = $this->pdo->query('SELECT request_status, return_verification_photo FROM visitor_borrowing WHERE id = ' . $id);
         self::assertNotFalse($statement);
         $row = $statement->fetch(PDO::FETCH_ASSOC);

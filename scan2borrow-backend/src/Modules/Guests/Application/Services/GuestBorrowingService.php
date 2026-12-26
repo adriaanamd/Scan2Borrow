@@ -96,17 +96,21 @@ final class GuestBorrowingService
             return GuestBorrowingResult::failure('Capture a live photo while holding the returned book.');
         }
 
-        $borrowingId = $this->borrowings->findReleasedByBarcode($visitor->id(), $request->bookBarcode());
-        if ($borrowingId === null) {
-            return GuestBorrowingResult::failure('No active guest loan was found for that barcode.');
-        }
+        return $this->transactions->transactional(function () use ($visitor, $request): GuestBorrowingResult {
+            $borrowingId = $this->borrowings->findReleasedByBarcode($visitor->id(), $request->bookBarcode());
+            if ($borrowingId === null) {
+                return GuestBorrowingResult::failure('No active guest loan was found for that barcode.');
+            }
 
-        $this->borrowings->markReturnVerification($borrowingId, $request->returnPhoto());
+            if (!$this->borrowings->markReturnVerification($borrowingId, $request->returnPhoto())) {
+                return GuestBorrowingResult::failure('No active guest loan was found for that barcode.');
+            }
 
-        return GuestBorrowingResult::success(
-            $borrowingId,
-            GuestBorrowingStatus::RETURN_VERIFICATION_PENDING,
-            'Return verification submitted. Please hand the book to the librarian; staff must verify and approve it before it is marked returned.',
-        );
+            return GuestBorrowingResult::success(
+                $borrowingId,
+                GuestBorrowingStatus::RETURN_VERIFICATION_PENDING,
+                'Return verification submitted. Please hand the book to the librarian; staff must verify and approve it before it is marked returned.',
+            );
+        });
     }
 }

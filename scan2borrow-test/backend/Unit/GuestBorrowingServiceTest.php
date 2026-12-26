@@ -183,10 +183,35 @@ final class GuestBorrowingServiceTest extends TestCase
 
     public function testReturnVerificationRequiresEvidenceAndReleasedOwnedLoan(): void
     {
-        $this->borrowings->expects(self::once())->method('findReleasedByBarcode')->with(7, 'BK-12')->willReturn(99);
-        $this->borrowings->expects(self::once())->method('markReturnVerification')->with(99, 'return-photo');
+        $events = new \ArrayObject();
+        $transactions = new class ($events) implements TransactionManagerInterface {
+            /** @param \ArrayObject<int, string> $events */
+            public function __construct(private readonly \ArrayObject $events) {}
 
-        $service = new GuestBorrowingService($this->borrowings, $this->notifications, 3, $this->transactions);
+            public function transactional(callable $operation): mixed
+            {
+                $this->events->append('tx:begin');
+                $result = $operation();
+                $this->events->append('tx:commit');
+
+                return $result;
+            }
+        };
+
+        $this->borrowings->expects(self::once())->method('findReleasedByBarcode')->with(7, 'BK-12')
+            ->willReturnCallback(static function () use ($events): int {
+                $events->append('find');
+
+                return 99;
+            });
+        $this->borrowings->expects(self::once())->method('markReturnVerification')->with(99, 'return-photo')
+            ->willReturnCallback(static function () use ($events): bool {
+                $events->append('mark');
+
+                return true;
+            });
+
+        $service = new GuestBorrowingService($this->borrowings, $this->notifications, 3, $transactions);
         $missingPhoto = $service->submitReturnVerification($this->visitor, new GuestReturnVerificationRequest('BK-12', ''));
         self::assertSame('Capture a live photo while holding the returned book.', $missingPhoto->message());
 
@@ -194,6 +219,19 @@ final class GuestBorrowingServiceTest extends TestCase
         self::assertTrue($result->isSuccessful());
         self::assertSame(GuestBorrowingStatus::RETURN_VERIFICATION_PENDING, $result->status());
         self::assertSame('Return verification submitted. Please hand the book to the librarian; staff must verify and approve it before it is marked returned.', $result->message());
+        self::assertSame(['tx:begin', 'find', 'mark', 'tx:commit'], $events->getArrayCopy());
+    }
+
+    public function testReturnVerificationRejectsStaleStatusTransition(): void
+    {
+        $this->borrowings->expects(self::once())->method('findReleasedByBarcode')->with(7, 'BK-12')->willReturn(99);
+        $this->borrowings->expects(self::once())->method('markReturnVerification')->with(99, 'return-photo')->willReturn(false);
+        $service = new GuestBorrowingService($this->borrowings, $this->notifications, 3, $this->transactions);
+
+        $result = $service->submitReturnVerification($this->visitor, new GuestReturnVerificationRequest('BK-12', 'return-photo'));
+
+        self::assertFalse($result->isSuccessful());
+        self::assertSame('No active guest loan was found for that barcode.', $result->message());
     }
 
     public function testReturnVerificationRejectsUnknownOwnedLoan(): void

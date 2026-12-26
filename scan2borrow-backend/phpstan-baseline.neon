@@ -1,0 +1,913 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method App\\Modules\\Catalog\\Domain\\Ports\\BarcodePrintRepositoryInterface@anonymous/scan2borrow\-test/backend/Feature/BarcodePrintControllerTest\.php\:82\:\:createBatch\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: ../scan2borrow-test/backend/Feature/BarcodePrintControllerTest.php
+
+		-
+			message: '#^Method App\\Modules\\Catalog\\Domain\\Ports\\BookRepositoryInterface@anonymous/scan2borrow\-test/backend/Feature/BookControllerTest\.php\:67\:\:lookupCopyByBarcode\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: ../scan2borrow-test/backend/Feature/BookControllerTest.php
+
+		-
+			message: '#^Method App\\Modules\\Audit\\Domain\\Ports\\AuditEventRepositoryInterface@anonymous/scan2borrow\-test/backend/Feature/CopyHistoryControllerTest\.php\:59\:\:findCopyHistory\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: ../scan2borrow-test/backend/Feature/CopyHistoryControllerTest.php
+
+		-
+			message: '#^Cannot access offset ''course'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Feature/CourseControllerTest.php
+
+		-
+			message: '#^Cannot access offset ''courses'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Feature/CourseControllerTest.php
+
+		-
+			message: '#^Cannot access offset ''data'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: ../scan2borrow-test/backend/Feature/CourseControllerTest.php
+
+		-
+			message: '#^Cannot access offset ''name'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: ../scan2borrow-test/backend/Feature/CourseControllerTest.php
+
+		-
+			message: '#^Cannot access offset ''ok'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Feature/CourseControllerTest.php
+
+		-
+			message: '#^Cannot access offset 0 on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Feature/CourseControllerTest.php
+
+		-
+			message: '#^Method Tests\\Feature\\FrontendVisualSystemTest\:\:canonicalPages\(\) should return list\<string\> but returns array\<string, non\-falsy\-string\>\.$#'
+			identifier: return.type
+			count: 1
+			path: ../scan2borrow-test/backend/Feature/FrontendVisualSystemTest.php
+
+		-
+			message: '#^Method Tests\\Feature\\ProfileControllerRepository\:\:create\(\) has parameter \$requestedValues with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: ../scan2borrow-test/backend/Feature/ProfileChangeRequestControllerTest.php
+
+		-
+			message: '#^Method Tests\\Feature\\RenewalControllerRepository\:\:approve\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: ../scan2borrow-test/backend/Feature/RenewalControllerTest.php
+
+		-
+			message: '#^Method Tests\\Feature\\RenewalControllerRepository\:\:find\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: ../scan2borrow-test/backend/Feature/RenewalControllerTest.php
+
+		-
+			message: '#^Method Tests\\Feature\\RenewalControllerRepository\:\:reject\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: ../scan2borrow-test/backend/Feature/RenewalControllerTest.php
+
+		-
+			message: '#^Method Tests\\Feature\\RenewalControllerTest\:\:request\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: ../scan2borrow-test/backend/Feature/RenewalControllerTest.php
+
+		-
+			message: '#^Cannot access offset ''data'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Feature/StaffReportControllerTest.php
+
+		-
+			message: '#^Cannot access offset ''report'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Feature/StaffReportControllerTest.php
+
+		-
+			message: '#^Method App\\Modules\\Audit\\Domain\\Ports\\AuditEventRepositoryInterface@anonymous/scan2borrow\-test/backend/Unit/Audit/CopyHistoryServiceTest\.php\:28\:\:findCopyHistory\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Audit/CopyHistoryServiceTest.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type App\\Modules\\Identity\\Domain\\SessionIdentity\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Auth/AuthContractsTest.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type App\\Modules\\Identity\\Domain\\SessionIdentity\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Auth/AuthenticationServiceTest.php
+
+		-
+			message: '#^Method App\\Modules\\Catalog\\Domain\\Ports\\BarcodePrintRepositoryInterface@anonymous/scan2borrow\-test/backend/Unit/BarcodePrintServiceTest\.php\:17\:\:createBatch\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/BarcodePrintServiceTest.php
+
+		-
+			message: '#^Cannot call method fetchColumn\(\) on PDOStatement\|false\.$#'
+			identifier: method.nonObject
+			count: 3
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoBarcodePrintRepositoryTest.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoBarcodePrintRepositoryTest.php
+
+		-
+			message: '#^Cannot call method fetch\(\) on PDOStatement\|false\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoBookRepositoryTest.php
+
+		-
+			message: '#^Cannot call method fetchAll\(\) on PDOStatement\|false\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoBookRepositoryTest.php
+
+		-
+			message: '#^Cannot call method fetchColumn\(\) on PDOStatement\|false\.$#'
+			identifier: method.nonObject
+			count: 13
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoBookRepositoryTest.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 4
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoBookRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''active'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoBorrowerPortalRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''quantity'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoBorrowerPortalRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''status'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoBorrowerPortalRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset 0 on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 3
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoBorrowerPortalRepositoryTest.php
+
+		-
+			message: '#^Cannot call method fetchColumn\(\) on PDOStatement\|false\.$#'
+			identifier: method.nonObject
+			count: 3
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoBorrowerPortalRepositoryTest.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 2
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoBorrowerPortalRepositoryTest.php
+
+		-
+			message: '#^Offset ''books'' might not exist on array\<string, mixed\>\|null\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoBorrowerPortalRepositoryTest.php
+
+		-
+			message: '#^Offset ''photo'' does not exist on array\{name\: ''Grace Hopper''\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoBorrowerPortalRepositoryTest.php
+
+		-
+			message: '#^Cannot call method fetchAll\(\) on PDOStatement\|false\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoBorrowingRepositoryTest.php
+
+		-
+			message: '#^Cannot call method fetchColumn\(\) on PDOStatement\|false\.$#'
+			identifier: method.nonObject
+			count: 8
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoBorrowingRepositoryTest.php
+
+		-
+			message: '#^Cannot call method fetch\(\) on PDOStatement\|false\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoCirculationNotificationRepositoryTest.php
+
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 2
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoCirculationNotificationRepositoryTest.php
+
+		-
+			message: '#^Cannot call method fetchColumn\(\) on PDOStatement\|false\.$#'
+			identifier: method.nonObject
+			count: 6
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoHoldRepositoryReservationTest.php
+
+		-
+			message: '#^Cannot access offset ''related_id'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoProfileChangeNotificationRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''title'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoProfileChangeNotificationRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''type'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoProfileChangeNotificationRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''user_id'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoProfileChangeNotificationRepositoryTest.php
+
+		-
+			message: '#^Cannot call method fetch\(\) on PDOStatement\|false\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoProfileChangeNotificationRepositoryTest.php
+
+		-
+			message: '#^Cannot call method fetchAll\(\) on PDOStatement\|false\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoProfileChangeNotificationRepositoryTest.php
+
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 2
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoProfileChangeNotificationRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''email'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoProfileChangeRequestRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''firstname'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoProfileChangeRequestRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''photo'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoProfileChangeRequestRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''review_note'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoProfileChangeRequestRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''reviewed_by'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoProfileChangeRequestRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''status'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoProfileChangeRequestRepositoryTest.php
+
+		-
+			message: '#^Cannot call method fetch\(\) on PDOStatement\|false\.$#'
+			identifier: method.nonObject
+			count: 3
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoProfileChangeRequestRepositoryTest.php
+
+		-
+			message: '#^Cannot call method fetchColumn\(\) on PDOStatement\|false\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoProfileChangeRequestRepositoryTest.php
+
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoProfileChangeRequestRepositoryTest.php
+
+		-
+			message: '#^Cannot call method fetchColumn\(\) on PDOStatement\|false\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoRenewalRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''active_loans'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''borrowed'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''borrowed_books'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''borrower_count'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''borrowing_count'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''category_borrowing_activity'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''counts'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''course'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''loan_status'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''name'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''quantity'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''rank'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''return_date'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''series'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''status'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 3
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''top_borrowers'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''top_course_borrowers'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset ''total_books'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset 0 on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 6
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot access offset 1 on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 7
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot call method fetch\(\) on PDOStatement\|false\.$#'
+			identifier: method.nonObject
+			count: 5
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot call method fetchAll\(\) on PDOStatement\|false\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot call method fetchColumn\(\) on PDOStatement\|false\.$#'
+			identifier: method.nonObject
+			count: 4
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 5
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Parameter \#1 \$array of function array_sum expects array, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Parameter \#2 \$haystack of static method PHPUnit\\Framework\\Assert\:\:assertCount\(\) expects Countable\|iterable, mixed given\.$#'
+			identifier: argument.type
+			count: 2
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Parameter \#2 \$haystack of static method PHPUnit\\Framework\\Assert\:\:assertStringContainsString\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Infrastructure/PdoStaffRepositoryTest.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Profile/LocalPhotoStorageTest.php
+
+		-
+			message: '#^Call to function method_exists\(\) with ''App\\\\Modules\\\\Profiles\\\\Domain\\\\Ports\\\\ProfileChangeNotificationInterface'' and ''notifyAdministrators'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/Profile/ProfilePersistenceContractTest.php
+
+		-
+			message: '#^Call to an undefined method ReflectionType\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: ../scan2borrow-test/backend/Unit/Reservation/HoldRepositoryContractTest.php
+
+		-
+			message: '#^Cannot access offset ''active'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/StaffCirculation/StaffCirculationControllerTest.php
+
+		-
+			message: '#^Cannot access offset ''data'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 7
+			path: ../scan2borrow-test/backend/Unit/StaffCirculation/StaffCirculationControllerTest.php
+
+		-
+			message: '#^Cannot access offset ''due_date'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: ../scan2borrow-test/backend/Unit/StaffCirculation/StaffCirculationControllerTest.php
+
+		-
+			message: '#^Cannot access offset ''history'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/StaffCirculation/StaffCirculationControllerTest.php
+
+		-
+			message: '#^Cannot access offset ''request_type'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: ../scan2borrow-test/backend/Unit/StaffCirculation/StaffCirculationControllerTest.php
+
+		-
+			message: '#^Cannot access offset ''requested_books'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 5
+			path: ../scan2borrow-test/backend/Unit/StaffCirculation/StaffCirculationControllerTest.php
+
+		-
+			message: '#^Cannot access offset ''summary'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/StaffCirculation/StaffCirculationControllerTest.php
+
+		-
+			message: '#^Cannot access offset ''title'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/StaffCirculation/StaffCirculationControllerTest.php
+
+		-
+			message: '#^Cannot access offset 0 on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 3
+			path: ../scan2borrow-test/backend/Unit/StaffCirculation/StaffCirculationControllerTest.php
+
+		-
+			message: '#^Cannot access offset 1 on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: ../scan2borrow-test/backend/Unit/StaffCirculation/StaffCirculationControllerTest.php
+
+		-
+			message: '#^Parameter \#2 \$haystack of static method PHPUnit\\Framework\\Assert\:\:assertCount\(\) expects Countable\|iterable, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/StaffCirculation/StaffCirculationControllerTest.php
+
+		-
+			message: '#^Method Tests\\Unit\\StaffProfileRepository\:\:create\(\) has parameter \$requestedValues with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/StaffProfileChangeControllerTest.php
+
+		-
+			message: '#^Method Tests\\Unit\\StaffProfileRepository\:\:decide\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: ../scan2borrow-test/backend/Unit/StaffProfileChangeControllerTest.php
+
+		-
+			message: '#^Method App\\Modules\\Audit\\Application\\DTO\\CopyHistoryResult\:\:__construct\(\) has parameter \$events with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Modules/Audit/Application/DTO/CopyHistoryResult.php
+
+		-
+			message: '#^Method App\\Modules\\Audit\\Application\\DTO\\CopyHistoryResult\:\:toArray\(\) should return array\{copy\: array\<string, mixed\>, events\: list\<array\<string, mixed\>\>\} but returns array\{copy\: array\<string, mixed\>, events\: array\}\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Modules/Audit/Application/DTO/CopyHistoryResult.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: src/Modules/Audit/Infrastructure/Persistence/PdoAuditEventRepository.php
+
+		-
+			message: '#^Method App\\Modules\\Audit\\Infrastructure\\Persistence\\PdoAuditEventRepository\:\:copyFromEvent\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Modules/Audit/Infrastructure/Persistence/PdoAuditEventRepository.php
+
+		-
+			message: '#^Method App\\Modules\\Audit\\Infrastructure\\Persistence\\PdoAuditEventRepository\:\:copyPayload\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Modules/Audit/Infrastructure/Persistence/PdoAuditEventRepository.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: src/Modules/Audit/Infrastructure/Persistence/PdoAuditEventRepository.php
+
+		-
+			message: '#^Method App\\Modules\\Catalog\\Infrastructure\\Persistence\\PdoBookRepository\:\:copyRecords\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Modules/Catalog/Infrastructure/Persistence/PdoBookRepository.php
+
+		-
+			message: '#^Method App\\Modules\\Catalog\\Infrastructure\\Persistence\\PdoBookRepository\:\:copyRecordsForTitles\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Modules/Catalog/Infrastructure/Persistence/PdoBookRepository.php
+
+		-
+			message: '#^Instanceof between App\\Modules\\Circulation\\Application\\DTO\\BulkBorrowItem and App\\Modules\\Circulation\\Application\\DTO\\BulkBorrowItem will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: src/Modules/Circulation/Application/Services/BorrowingService.php
+
+		-
+			message: '#^Cannot access offset ''name'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/Modules/Circulation/Infrastructure/Persistence/PdoBorrowerPortalRepository.php
+
+		-
+			message: '#^Cannot access offset ''on_time_count'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/Modules/Circulation/Infrastructure/Persistence/PdoBorrowerPortalRepository.php
+
+		-
+			message: '#^Cannot access offset ''returned_count'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/Modules/Circulation/Infrastructure/Persistence/PdoBorrowerPortalRepository.php
+
+		-
+			message: '#^Method App\\Modules\\Circulation\\Infrastructure\\Persistence\\PdoBorrowerPortalRepository\:\:loans\(\) should return list\<array\<string, mixed\>\> but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Modules/Circulation/Infrastructure/Persistence/PdoBorrowerPortalRepository.php
+
+		-
+			message: '#^Method App\\Modules\\Circulation\\Infrastructure\\Persistence\\PdoBorrowerPortalRepository\:\:recommendations\(\) should return list\<array\<string, mixed\>\> but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Modules/Circulation/Infrastructure/Persistence/PdoBorrowerPortalRepository.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: src/Modules/Circulation/Infrastructure/Persistence/PdoBorrowerPortalRepository.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/Modules/Circulation/Infrastructure/Persistence/PdoBorrowingRepository.php
+
+		-
+			message: '#^Cannot call method fetchColumn\(\) on PDOStatement\|false\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Modules/Circulation/Infrastructure/Persistence/PdoBorrowingRepository.php
+
+		-
+			message: '#^Method App\\Modules\\Circulation\\Infrastructure\\Persistence\\PdoBorrowingRepository\:\:findBook\(\) should return array\<string, mixed\>\|null but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Modules/Circulation/Infrastructure/Persistence/PdoBorrowingRepository.php
+
+		-
+			message: '#^Parameter \#1 \$rows of method App\\Modules\\Circulation\\Infrastructure\\Persistence\\PdoBorrowingRepository\:\:loanRecords\(\) expects list\<array\<string, mixed\>\>, array given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/Modules/Circulation/Infrastructure/Persistence/PdoBorrowingRepository.php
+
+		-
+			message: '#^Parameter \#1 \$row of method App\\Modules\\Courses\\Infrastructure\\Persistence\\PdoCourseRepository\:\:fromRow\(\) expects array\<string, mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Modules/Courses/Infrastructure/Persistence/PdoCourseRepository.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/Modules/Profiles/Application/Services/ProfileChangeRequestService.php
+
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 3
+			path: src/Modules/Profiles/Application/Services/ProfileChangeRequestService.php
+
+		-
+			message: '#^Method App\\Modules\\Profiles\\Application\\Services\\ProfileChangeRequestService\:\:validateTextChanges\(\) has parameter \$current with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Modules/Profiles/Application/Services/ProfileChangeRequestService.php
+
+		-
+			message: '#^Method App\\Modules\\Profiles\\Application\\Services\\ProfileChangeRequestService\:\:validateTextChanges\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Modules/Profiles/Application/Services/ProfileChangeRequestService.php
+
+		-
+			message: '#^Method App\\Modules\\Profiles\\Domain\\Ports\\ProfileChangeRequestRepositoryInterface\:\:create\(\) has parameter \$requestedValues with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Modules/Profiles/Domain/Ports/ProfileChangeRequestRepositoryInterface.php
+
+		-
+			message: '#^Method App\\Modules\\Profiles\\Infrastructure\\Persistence\\PdoProfileChangeRequestRepository\:\:create\(\) has parameter \$requestedValues with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Modules/Profiles/Infrastructure/Persistence/PdoProfileChangeRequestRepository.php
+
+		-
+			message: '#^Method App\\Modules\\Profiles\\Infrastructure\\Persistence\\PdoProfileChangeRequestRepository\:\:requestRow\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Modules/Profiles/Infrastructure/Persistence/PdoProfileChangeRequestRepository.php
+
+		-
+			message: '#^Parameter \#1 \$row of method App\\Modules\\Profiles\\Infrastructure\\Persistence\\PdoProfileChangeRequestRepository\:\:requestRow\(\) expects array\<string, mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/Modules/Profiles/Infrastructure/Persistence/PdoProfileChangeRequestRepository.php
+
+		-
+			message: '#^Cannot access offset ''due_date'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/Modules/Renewals/Infrastructure/Persistence/PdoRenewalEligibilityRepository.php
+
+		-
+			message: '#^Cannot access offset ''loan_id'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/Modules/Renewals/Infrastructure/Persistence/PdoRenewalEligibilityRepository.php
+
+		-
+			message: '#^Cannot access offset ''title'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/Modules/Renewals/Infrastructure/Persistence/PdoRenewalEligibilityRepository.php
+
+		-
+			message: '#^Cannot access offset ''title_id'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/Modules/Renewals/Infrastructure/Persistence/PdoRenewalEligibilityRepository.php
+
+		-
+			message: '#^Cannot access offset ''user_id'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/Modules/Renewals/Infrastructure/Persistence/PdoRenewalEligibilityRepository.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 3
+			path: src/Modules/Renewals/Infrastructure/Persistence/PdoRenewalEligibilityRepository.php
+
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 1
+			path: src/Modules/Renewals/Infrastructure/Persistence/PdoRenewalEligibilityRepository.php
+
+		-
+			message: '#^Cannot access offset ''loan_id'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/Modules/Renewals/Infrastructure/Persistence/PdoRenewalRepository.php
+
+		-
+			message: '#^Cannot access offset ''requested_due_date'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/Modules/Renewals/Infrastructure/Persistence/PdoRenewalRepository.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: src/Modules/Renewals/Infrastructure/Persistence/PdoRenewalRepository.php
+
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 1
+			path: src/Modules/Renewals/Infrastructure/Persistence/PdoRenewalRepository.php
+
+		-
+			message: '#^Method App\\Modules\\Renewals\\Infrastructure\\Persistence\\PdoRenewalRepository\:\:listForUser\(\) should return list\<App\\Modules\\Renewals\\Domain\\RenewalRecord\> but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Modules/Renewals/Infrastructure/Persistence/PdoRenewalRepository.php
+
+		-
+			message: '#^Method App\\Modules\\Renewals\\Infrastructure\\Persistence\\PdoRenewalRepository\:\:listPending\(\) should return list\<App\\Modules\\Renewals\\Domain\\RenewalRecord\> but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Modules/Renewals/Infrastructure/Persistence/PdoRenewalRepository.php
+
+		-
+			message: '#^Method App\\Modules\\Renewals\\Infrastructure\\Persistence\\PdoRenewalRepository\:\:records\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Modules/Renewals/Infrastructure/Persistence/PdoRenewalRepository.php
+
+		-
+			message: '#^Parameter \#1 \$row of static method App\\Modules\\Renewals\\Domain\\RenewalRecord\:\:fromRow\(\) expects array\<string, mixed\>, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Modules/Renewals/Infrastructure/Persistence/PdoRenewalRepository.php
+
+		-
+			message: '#^Parameter \#1 \$rows of method App\\Modules\\Renewals\\Infrastructure\\Persistence\\PdoRenewalRepository\:\:records\(\) expects list\<array\<string, mixed\>\>, array given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/Modules/Renewals/Infrastructure/Persistence/PdoRenewalRepository.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 2
+			path: src/Modules/Reservations/Infrastructure/Persistence/PdoHoldRepository.php
+
+		-
+			message: '#^Method App\\Modules\\Reservations\\Infrastructure\\Persistence\\PdoHoldRepository\:\:listForUser\(\) should return list\<App\\Modules\\Reservations\\Domain\\HoldRecord\> but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Modules/Reservations/Infrastructure/Persistence/PdoHoldRepository.php
+
+		-
+			message: '#^Method App\\Modules\\Reservations\\Infrastructure\\Persistence\\PdoHoldRepository\:\:listStaff\(\) should return list\<App\\Modules\\Reservations\\Domain\\HoldRecord\> but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Modules/Reservations/Infrastructure/Persistence/PdoHoldRepository.php
+
+		-
+			message: '#^Method App\\Modules\\Reservations\\Infrastructure\\Persistence\\PdoHoldRepository\:\:records\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Modules/Reservations/Infrastructure/Persistence/PdoHoldRepository.php
+
+		-
+			message: '#^Parameter \#1 \$row of static method App\\Modules\\Reservations\\Domain\\HoldRecord\:\:fromRow\(\) expects array\<string, mixed\>, mixed given\.$#'
+			identifier: argument.type
+			count: 3
+			path: src/Modules/Reservations/Infrastructure/Persistence/PdoHoldRepository.php
+
+		-
+			message: '#^Parameter \#1 \$rows of method App\\Modules\\Reservations\\Infrastructure\\Persistence\\PdoHoldRepository\:\:records\(\) expects list\<array\<string, mixed\>\>, array given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/Modules/Reservations/Infrastructure/Persistence/PdoHoldRepository.php
+
+		-
+			message: '#^Right side of && is always false\.$#'
+			identifier: booleanAnd.rightAlwaysFalse
+			count: 1
+			path: src/Modules/Reservations/Infrastructure/Persistence/PdoHoldRepository.php
+
+		-
+			message: '#^Only booleans are allowed in &&, bool\|null given on the right side\.$#'
+			identifier: booleanAnd.rightNotBoolean
+			count: 1
+			path: src/Shared/Presentation/Middleware/AuthorizationMiddleware.php

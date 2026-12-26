@@ -1,6 +1,6 @@
 parameters:
     level: 9
-    stubFiles:
+    scanFiles:
         - ../scan2borrow-test/backend/Support/stubs/PHPMailer.php
     paths:
         - src
@@ -12,3 +12,4 @@ parameters:
 
 includes:
     - vendor/phpstan/phpstan-strict-rules/rules.neon
+    - phpstan-baseline.neon

@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { inject, Injectable, signal } from '@angular/core';
 import { ApiClient } from '../api/api-client';
+import { ThemeService } from '../services/theme.service';
 
 export interface SessionIdentity {
   role: string;
@@ -9,6 +10,7 @@ export interface SessionIdentity {
   barcode?: string;
   user_id?: number;
   photo_path?: string;
+  theme_preference?: 'light' | 'dark' | string;
   [key: string]: unknown;
 }
 
@@ -16,16 +18,23 @@ export interface SessionIdentity {
 export class SessionService {
   private readonly api = inject(ApiClient);
   private readonly document = inject(DOCUMENT);
+  private readonly theme = inject(ThemeService);
   readonly identity = signal<SessionIdentity | null>(null);
 
   async load(): Promise<SessionIdentity | null> {
     const response = await this.api.get<SessionIdentity>('/scan2borrow/api/auth/session');
     if (response.ok === false) {
       this.identity.set(null);
+      this.theme.reset();
       return null;
     }
     const value = (response.data ?? (response as unknown as SessionIdentity)) || null;
     this.identity.set(value);
+    if (value?.role) {
+      this.theme.syncFromSession(value.theme_preference);
+    } else {
+      this.theme.reset();
+    }
     this.cacheIdentity(value);
     return value;
   }
@@ -59,6 +68,7 @@ export class SessionService {
 
   clear(): void {
     this.identity.set(null);
+    this.theme.reset();
     try {
       globalThis.sessionStorage?.removeItem('scan2borrow.session');
       globalThis.sessionStorage?.removeItem('scan2borrow.nav.role');

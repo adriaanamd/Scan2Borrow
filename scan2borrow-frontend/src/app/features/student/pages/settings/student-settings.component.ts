@@ -1,86 +1,133 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AppShellComponent } from '../../../../core/layout/app-shell.component';
+import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
+import { StatusBadgeComponent } from '../../../../shared/components/status-badge/status-badge.component';
+import { UiIconComponent } from '../../../../shared/components/ui-icon/ui-icon.component';
 import { StudentProfileChangeRequest, StudentUser } from '../../models/student.models';
 import { StudentSettingsService } from '../../services/student.services';
 
 @Component({
   selector: 'app-student-settings-page',
-  imports: [FormsModule, AppShellComponent],
+  imports: [FormsModule, AppShellComponent, EmptyStateComponent, StatusBadgeComponent, UiIconComponent],
   template: `
-    <app-shell title="Settings" role="student">
-      <div class="page-head">
-        <div>
-          <h2>Profile Settings</h2>
-          <p>Request updates to your contact details, academic info, and photo. Changes require administrator approval.</p>
-        </div>
-      </div>
-
-      @if (feedback()) {
-        <div class="alert" [class.alert-success]="!errorState()" [class.alert-danger]="errorState()" role="status">
-          {{ feedback() }}
-        </div>
-      }
-
-      <div class="row g-4">
-        <div class="col-lg-7">
-          <form class="soft-card" (ngSubmit)="submit()">
-            <h3 class="h5 mb-3">Request Profile Change</h3>
-            <div class="row g-3">
-              <div class="col-md-4">
-                <label class="form-label" for="stu-first">First Name</label>
-                <input id="stu-first" name="firstname" class="form-control" [(ngModel)]="form.firstname" />
-              </div>
-              <div class="col-md-4">
-                <label class="form-label" for="stu-middle">Middle Name</label>
-                <input id="stu-middle" name="middlename" class="form-control" [(ngModel)]="form.middlename" />
-              </div>
-              <div class="col-md-4">
-                <label class="form-label" for="stu-last">Last Name</label>
-                <input id="stu-last" name="lastname" class="form-control" [(ngModel)]="form.lastname" />
-              </div>
-              <div class="col-md-6">
-                <label class="form-label" for="stu-email">Email</label>
-                <input id="stu-email" type="email" name="email" class="form-control" [(ngModel)]="form.email" />
-              </div>
-              <div class="col-md-6">
-                <label class="form-label" for="stu-phone">Contact Number</label>
-                <input id="stu-phone" name="contact_no" class="form-control" [(ngModel)]="form.contact_no" />
-              </div>
-              <div class="col-md-6">
-                <label class="form-label" for="stu-course">Course</label>
-                <input id="stu-course" name="course" class="form-control" [(ngModel)]="form.course" />
-              </div>
-              <div class="col-md-6">
-                <label class="form-label" for="stu-year">Year Level</label>
-                <input id="stu-year" name="year_level" class="form-control" [(ngModel)]="form.year_level" />
-              </div>
+    <div class="student-settings-page">
+      <app-shell title="Settings" role="student">
+        <div class="student-library-page" data-page="student-settings">
+          <div class="student-library-masthead">
+            <div>
+              <div class="student-library-eyebrow">Student account</div>
+              <h2 class="mb-1">Profile Settings</h2>
+              <p class="text-muted mb-0">
+                Request updates to your contact details, academic info, and photo. Changes require administrator approval.
+              </p>
             </div>
-            <button type="submit" class="btn btn-primary mt-4" [disabled]="submitting()">
-              Submit Change Request
-            </button>
-          </form>
-        </div>
+            <div class="student-settings-masthead__mark" aria-hidden="true">
+              <app-ui-icon name="settings" size="lg" />
+            </div>
+          </div>
 
-        <div class="col-lg-5">
-          <section class="soft-card">
-            <h3 class="h5 mb-3">Change Requests</h3>
-            @if (requests().length === 0) {
-              <p class="text-muted mb-0">No profile change requests submitted yet.</p>
-            } @else {
-              <ul class="list-group list-group-flush">
-                @for (req of requests(); track req.id) {
-                  <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
-                    <span>Request #{{ req.id }}<br /><small class="text-muted">{{ req.submitted_at || '' }}</small></span>
-                    <span class="badge bg-secondary text-uppercase">{{ req.status }}</span>
-                  </li>
-                }
-              </ul>
-            }
-          </section>
+          @if (feedback()) {
+            <div
+              class="alert profile-request-alert"
+              [class.alert-success]="!errorState()"
+              [class.alert-danger]="errorState()"
+              role="status"
+            >
+              {{ feedback() }}
+            </div>
+          }
+
+          <div class="profile-request-shell">
+            <form class="profile-request-card" (ngSubmit)="submit()">
+              <div class="profile-request-card__head">
+                <div>
+                  <span class="profile-request-kicker">Editable profile</span>
+                  <h3>Request Profile Change</h3>
+                </div>
+                <span class="profile-request-lock">
+                  <app-ui-icon name="info" size="sm" />
+                  <span>Admin approval required</span>
+                </span>
+              </div>
+
+              <div class="profile-request-grid profile-request-grid--names">
+                <div>
+                  <label class="form-label" for="stu-first">First Name</label>
+                  <input id="stu-first" name="firstname" class="form-control" [(ngModel)]="form.firstname" />
+                </div>
+                <div>
+                  <label class="form-label" for="stu-middle">Middle Name</label>
+                  <input id="stu-middle" name="middlename" class="form-control" [(ngModel)]="form.middlename" />
+                </div>
+                <div>
+                  <label class="form-label" for="stu-last">Last Name</label>
+                  <input id="stu-last" name="lastname" class="form-control" [(ngModel)]="form.lastname" />
+                </div>
+              </div>
+
+              <div class="profile-request-grid">
+                <div>
+                  <label class="form-label" for="stu-email">Email</label>
+                  <input id="stu-email" type="email" name="email" class="form-control" [(ngModel)]="form.email" />
+                </div>
+                <div>
+                  <label class="form-label" for="stu-phone">Contact Number</label>
+                  <input id="stu-phone" name="contact_no" class="form-control" [(ngModel)]="form.contact_no" />
+                </div>
+                <div>
+                  <label class="form-label" for="stu-course">Course</label>
+                  <input id="stu-course" name="course" class="form-control" [(ngModel)]="form.course" />
+                </div>
+                <div>
+                  <label class="form-label" for="stu-year">Year Level</label>
+                  <input id="stu-year" name="year_level" class="form-control" [(ngModel)]="form.year_level" />
+                </div>
+              </div>
+
+              <div class="profile-request-form__foot">
+                <p class="profile-request-note">Changes remain pending until an administrator approves them.</p>
+                <button type="submit" class="btn" [disabled]="submitting()">
+                  Submit Change Request
+                </button>
+              </div>
+            </form>
+
+            <aside class="profile-request-status" aria-live="polite">
+              <div class="profile-request-status__head">
+                <span class="profile-request-kicker">Request status</span>
+                <h3>Change Requests</h3>
+              </div>
+
+              @if (requests().length === 0) {
+                <app-empty-state
+                  icon="inbox"
+                  title="No pending requests"
+                  message="No profile change requests submitted yet."
+                />
+              } @else {
+                <ul class="profile-request-list">
+                  @for (req of requests(); track req.id) {
+                    <li class="profile-request-item">
+                      <div class="min-w-0">
+                        <span class="profile-request-item__title">Request #{{ req.id }}</span>
+                        @if (req.submitted_at) {
+                          <span class="profile-request-item__meta">
+                            <app-ui-icon name="clock" size="sm" />
+                            <span>{{ req.submitted_at }}</span>
+                          </span>
+                        }
+                      </div>
+                      <app-status-badge [status]="req.status" />
+                    </li>
+                  }
+                </ul>
+              }
+            </aside>
+          </div>
         </div>
-      </div>
-    </app-shell>
+      </app-shell>
+    </div>
   `,
 })
 export class StudentSettingsComponent implements OnInit {

@@ -33,12 +33,18 @@ describe('StudentSettingsComponent', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
+    const host = fixture.nativeElement as HTMLElement;
+    expect(host.querySelector('[data-page="student-settings"]')).not.toBeNull();
+    expect(host.querySelector('.student-library-page .student-library-masthead')).not.toBeNull();
+    expect(host.querySelector('.profile-request-card')).not.toBeNull();
+    expect(host.querySelector('.profile-request-status .inst-badge--warning')).not.toBeNull();
+
     expect(fixture.componentInstance.form.firstname).toBe('Ada');
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('pending');
+    expect(host.textContent).toContain('pending');
 
     await fixture.componentInstance.submit();
     fixture.detectChanges();
     expect(settingsMock.submitProfile).toHaveBeenCalled();
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('submitted for approval');
+    expect(host.textContent).toContain('submitted for approval');
   });
 });

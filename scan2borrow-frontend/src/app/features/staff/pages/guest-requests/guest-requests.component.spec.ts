@@ -6,11 +6,26 @@ import { StaffGuestRequestService } from '../../services/staff-admin.services';
 import { GuestRequestsComponent } from './guest-requests.component';
 
 describe('GuestRequestsComponent', () => {
-  it('loads pending guest requests and approves/rejects entries', async () => {
+  it('renders live guest request fields, opens review modal, requires reject reason, and approves entries', async () => {
     const mock = {
       load: vi.fn().mockResolvedValue({
         ok: true,
-        data: { requests: [{ id: 14, visitor_name: 'Juan Cruz', title: 'Rizal Biography', status: 'pending' }] },
+        data: {
+          requests: [
+            {
+              id: 14,
+              name: 'Juan Cruz',
+              visitor_number: 'VIS-014',
+              id_barcode: 'GID-014',
+              title: 'Rizal Biography',
+              author: 'Leon Ma. Guerrero',
+              accession: 'ACC-999',
+              requested_at: '2026-12-26 09:00:00',
+              request_status: 'Pending',
+              verification_photo: 'uploads/verif.jpg',
+            },
+          ],
+        },
       }),
       review: vi.fn().mockResolvedValue({ ok: true, message: 'Approved.' }),
     };
@@ -29,9 +44,17 @@ describe('GuestRequestsComponent', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Juan Cruz');
-    expect((fixture.nativeElement as HTMLElement).querySelector('app-status-badge .inst-badge--warning')).toBeTruthy();
-    await fixture.componentInstance.review(14, 'approve');
-    expect(mock.review).toHaveBeenCalledWith(14, 'approve', '');
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.textContent).toContain('Juan Cruz');
+    expect(el.textContent).toContain('VIS-014');
+    expect(el.textContent).toContain('ACC-999');
+    expect(el.textContent).toContain('Leon Ma. Guerrero');
+    expect(el.querySelector('app-status-badge .inst-badge--warning')).toBeTruthy();
+
+    await fixture.componentInstance.review(14, 'reject', '');
+    expect(mock.review).not.toHaveBeenCalled();
+
+    await fixture.componentInstance.review(14, 'approve', 'Verified ID');
+    expect(mock.review).toHaveBeenCalledWith(14, 'approve', 'Verified ID');
   });
 });

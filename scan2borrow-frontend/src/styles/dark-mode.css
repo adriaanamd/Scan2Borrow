@@ -748,6 +748,187 @@ html[data-theme='dark'] .staff-management-page {
   --staff-red-soft: rgba(248, 113, 113, 0.14);
 }
 
+/* Teacher Borrow Books, Borrowing History & Activity Logs (override scoped tokens) */
+html[data-theme='dark'] .teacher-search-page {
+  --teacher-blue: #60a5fa;
+  --teacher-blue-dark: #93c5fd;
+  --teacher-ink: #eef3f9;
+  --teacher-text: #d6e0ec;
+  --teacher-muted: #94a3b8;
+  --teacher-rule: #243247;
+  --teacher-border-strong: #334660;
+  --teacher-soft: #0b1220;
+  background: var(--app-bg);
+  color: var(--text);
+}
+html[data-theme='dark'] .teacher-search-page .content,
+html[data-theme='dark'] .teacher-history-page .content,
+html[data-theme='dark'] .teacher-activity-page .content {
+  background: var(--app-bg);
+  color: var(--text);
+}
+html[data-theme='dark'] .teacher-search-page .opac-shell {
+  --opac-accent: #38bdf8;
+  --opac-accent-ink: #0b1220;
+  --opac-brand: #0369a1;
+  --opac-brand-2: #0284c7;
+  --opac-surface: #111b2e;
+  --opac-surface-soft: #152137;
+  --opac-border: #243247;
+  --opac-border-strong: #334660;
+  --opac-ink: #eef3f9;
+  --opac-muted: #94a3b8;
+  color: var(--text);
+}
+html[data-theme='dark'] .teacher-search-page .opac-hero-stat,
+html[data-theme='dark'] .teacher-search-page .opac-recent-chip,
+html[data-theme='dark'] .teacher-search-page .opac-barcode-panel,
+html[data-theme='dark'] .teacher-search-page .opac-reason-pill,
+html[data-theme='dark'] .teacher-search-page .opac-chip,
+html[data-theme='dark'] .teacher-search-page .opac-chip--category,
+html[data-theme='dark'] .teacher-search-page .opac-filter-chip,
+html[data-theme='dark'] .teacher-search-page .opac-table thead th,
+html[data-theme='dark'] .teacher-search-page .opac-drawer__panel,
+html[data-theme='dark'] .teacher-search-page .opac-citation,
+html[data-theme='dark'] .teacher-search-page .opac-cart-item,
+html[data-theme='dark'] .teacher-search-page .opac-drawer__footer {
+  background: #152137 !important;
+  border-color: var(--border-strong) !important;
+  color: var(--ink) !important;
+}
+html[data-theme='dark'] .teacher-search-page .opac-hero-stat--action.has-items {
+  background: #0369a1 !important;
+  border-color: #38bdf8 !important;
+  color: #ffffff !important;
+}
+html[data-theme='dark'] .teacher-search-page .opac-hero-stat--action.has-items .opac-hero-stat__value,
+html[data-theme='dark'] .teacher-search-page .opac-hero-stat--action.has-items .opac-hero-stat__label {
+  color: #ffffff !important;
+}
+html[data-theme='dark'] .teacher-search-page .opac-rec-panel,
+html[data-theme='dark'] .teacher-search-page .opac-facets,
+html[data-theme='dark'] .teacher-search-page .opac-book-card,
+html[data-theme='dark'] .teacher-search-page .opac-list-card,
+html[data-theme='dark'] .teacher-search-page .opac-empty-wrap,
+html[data-theme='dark'] .teacher-search-page .opac-rec-card {
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+html[data-theme='dark'] .teacher-search-page .opac-recent-chip__term,
+html[data-theme='dark'] .teacher-search-page .opac-recent-chip__remove {
+  color: var(--ink);
+}
+html[data-theme='dark'] .teacher-search-page .opac-recent-chip__term:hover,
+html[data-theme='dark'] .teacher-search-page .opac-recent-chip__remove:hover,
+html[data-theme='dark'] .teacher-search-page .opac-chip:hover,
+html[data-theme='dark'] .teacher-search-page .opac-filter-chip:hover {
+  background: #1e2f4a !important;
+  border-color: var(--primary) !important;
+  color: #7dd3fc !important;
+}
+html[data-theme='dark'] .teacher-search-page .opac-table tbody tr:hover {
+  --bs-table-hover-bg: rgba(56, 189, 248, 0.08);
+}
+html[data-theme='dark'] .teacher-search-page .btn-accent,
+html[data-theme='dark'] .teacher-search-page .btn-primary {
+  background: #0369a1;
+  border-color: #0284c7;
+  color: #ffffff;
+}
+html[data-theme='dark'] .teacher-search-page .btn-accent:hover,
+html[data-theme='dark'] .teacher-search-page .btn-accent:focus,
+html[data-theme='dark'] .teacher-search-page .btn-primary:hover,
+html[data-theme='dark'] .teacher-search-page .btn-primary:focus {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+html[data-theme='dark'] .teacher-search-page .btn-outline-primary {
+  border-color: #38bdf8;
+  color: #7dd3fc;
+}
+html[data-theme='dark'] .teacher-search-page .opac-cart-bar {
+  background: #0e213b;
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+html[data-theme='dark'] .teacher-search-page .opac-cart-bar .btn-accent {
+  background: #0369a1 !important;
+  border-color: #38bdf8 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme='dark'] .teacher-history-page {
+  --teacher-history-blue: #60a5fa;
+  --teacher-history-blue-dark: #93c5fd;
+  --teacher-history-ink: #eef3f9;
+  --teacher-history-text: #d6e0ec;
+  --teacher-history-muted: #94a3b8;
+  --teacher-history-rule: #243247;
+  --teacher-history-border-strong: #334660;
+  --teacher-history-soft: #152137;
+  background: var(--app-bg);
+  color: var(--text);
+}
+html[data-theme='dark'] .teacher-history-table thead th {
+  background: #152137;
+  border-bottom-color: #38bdf8;
+  color: #7dd3fc;
+}
+html[data-theme='dark'] .teacher-history-table tbody td {
+  border-bottom-color: var(--border);
+  color: var(--text);
+}
+html[data-theme='dark'] .teacher-history-table tbody tr:hover {
+  --bs-table-hover-bg: rgba(56, 189, 248, 0.08);
+}
+html[data-theme='dark'] .teacher-history-table code {
+  background: #152137;
+  border-color: var(--border-strong);
+  color: #7dd3fc;
+}
+html[data-theme='dark'] .teacher-history-fine,
+html[data-theme='dark'] .teacher-history-state--error {
+  color: #f87171;
+}
+html[data-theme='dark'] .teacher-history-library-state {
+  background: #152137;
+  border-color: var(--border-strong);
+  color: var(--muted);
+}
+
+html[data-theme='dark'] .teacher-activity-page {
+  --teacher-activity-blue: #60a5fa;
+  --teacher-activity-blue-dark: #93c5fd;
+  --teacher-activity-ink: #eef3f9;
+  --teacher-activity-text: #d6e0ec;
+  --teacher-activity-muted: #94a3b8;
+  --teacher-activity-rule: #243247;
+  --teacher-activity-border-strong: #334660;
+  --teacher-activity-soft: #152137;
+  background: var(--app-bg);
+  color: var(--text);
+}
+html[data-theme='dark'] .teacher-activity-page .activity-rec-status {
+  background: #152137 !important;
+  border-color: var(--border-strong) !important;
+  color: var(--ink) !important;
+}
+html[data-theme='dark'] .teacher-activity-page .teacher-activity__state {
+  background: #152137;
+  border-color: var(--border-strong);
+  color: var(--muted);
+}
+html[data-theme='dark'] .teacher-activity-page .teacher-activity__state--error {
+  border-color: #f87171;
+  color: #f87171;
+}
+html[data-theme='dark'] .teacher-activity-page .activity-rec-cover {
+  background: #0369a1;
+  color: #ffffff;
+}
+
 /* Teacher dashboard hero readability in dark mode */
 html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__hero .borrower-dashboard__hero-title,
 html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__hero h2 {

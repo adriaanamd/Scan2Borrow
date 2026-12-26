@@ -16,7 +16,8 @@ import { InventoryService } from '../services/staff-operations.services';
     }
 
     .inv-drawer {
-      background: #fff;
+      background: var(--card);
+      color: var(--text);
       bottom: 0;
       box-shadow: -12px 0 36px rgba(16, 47, 82, 0.22);
       display: flex;
@@ -69,7 +70,7 @@ import { InventoryService } from '../services/staff-operations.services';
 
     .inv-drawer__footer {
       align-items: center;
-      background: #f8fafc;
+      background: var(--inst-surface-subtle);
       border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
@@ -79,14 +80,14 @@ import { InventoryService } from '../services/staff-operations.services';
     }
 
     .inv-copy-card {
-      background: #fff;
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 0.5rem;
       padding: 0.9rem 1rem;
     }
 
     .inv-copy-card--archived {
-      background: #f1f5f9;
+      background: var(--inst-surface-subtle);
       opacity: 0.85;
     }
 

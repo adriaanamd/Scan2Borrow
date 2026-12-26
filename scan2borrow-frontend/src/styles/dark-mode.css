@@ -1,0 +1,822 @@
+/* ============================================================================
+   Scan2Borrow Dark Mode Layer
+   Activated via <html data-theme="dark" data-bs-theme="dark">.
+   Preserves Binalbagan Catholic College's navy + sky + gold identity while
+   ensuring accessible contrast across every role and surface.
+   ============================================================================ */
+
+:root[data-theme='dark'],
+html[data-bs-theme='dark'] {
+  color-scheme: dark;
+
+  /* Core tokens (keep --navy dark for sidebar, modal headers, hero cards, drawers) */
+  --primary: #38bdf8;
+  --primary-dark: #7dd3fc;
+  --navy: #0e213b;
+  --ink: #eef3f9;
+  --text: #d6e0ec;
+  --muted: #94a3b8;
+  --app-bg: #0b1220;
+  --card: #111b2e;
+  --sky: rgba(56, 189, 248, 0.14);
+  --border: #243247;
+  --border-strong: #334660;
+  --accent: #d4a72c;
+  --accent-2: #e7c35a;
+  --success: #4ade80;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --shadow: 0 1px 2px rgba(2, 6, 23, 0.45), 0 8px 24px rgba(2, 6, 23, 0.35);
+  --shadow-lg: 0 16px 40px rgba(2, 6, 23, 0.6);
+
+  /* Institutional tokens */
+  --inst-surface-subtle: #152137;
+  --inst-border-muted: #243247;
+  --inst-focus-ring: 0 0 0 3px rgba(212, 167, 44, 0.55);
+  --inst-elevation-sm: 0 1px 2px rgba(2, 6, 23, 0.45), 0 4px 12px rgba(2, 6, 23, 0.3);
+  --inst-elevation-md: 0 8px 24px rgba(2, 6, 23, 0.5);
+
+  /* Feature stylesheet custom properties */
+  --aide-ink: #eef3f9;
+  --aide-muted: #94a3b8;
+  --aide-rule: #243247;
+  --aide-blue: #60a5fa;
+  --aide-paper: #0b1220;
+
+  --activity-ink: #eef3f9;
+  --activity-muted: #94a3b8;
+  --activity-rule: #243247;
+
+  --copy-history-surface: #0b1220;
+  --copy-history-white: #111b2e;
+  --copy-history-blue: #60a5fa;
+  --copy-history-ink: #eef3f9;
+  --copy-history-muted: #94a3b8;
+  --copy-history-rule: #243247;
+
+  --guest-ink: #eef3f9;
+  --guest-muted: #94a3b8;
+  --guest-rule: #243247;
+  --guest-blue: #60a5fa;
+  --guest-blue-soft: rgba(96, 165, 250, 0.14);
+
+  --staff-ink: #eef3f9;
+  --staff-muted: #94a3b8;
+  --staff-rule: #243247;
+  --staff-blue: #60a5fa;
+  --staff-blue-soft: rgba(96, 165, 250, 0.14);
+  --staff-green: #4ade80;
+  --staff-green-soft: rgba(74, 222, 128, 0.14);
+  --staff-red: #f87171;
+  --staff-red-soft: rgba(248, 113, 113, 0.14);
+
+  --reservation-ink: #eef3f9;
+  --reservation-paper: #0b1220;
+
+  --student-settings-panel: #111b2e;
+  --student-settings-deep: #eef3f9;
+  --student-settings-rule: #243247;
+  --student-settings-muted: #94a3b8;
+
+  --teacher-activity-blue: #60a5fa;
+  --teacher-activity-blue-dark: #93c5fd;
+  --teacher-activity-ink: #eef3f9;
+  --teacher-activity-text: #d6e0ec;
+  --teacher-activity-muted: #94a3b8;
+  --teacher-activity-rule: #243247;
+  --teacher-activity-border-strong: #334660;
+  --teacher-activity-soft: #152137;
+
+  --teacher-history-blue: #60a5fa;
+  --teacher-history-blue-dark: #93c5fd;
+  --teacher-history-ink: #eef3f9;
+  --teacher-history-text: #d6e0ec;
+  --teacher-history-muted: #94a3b8;
+  --teacher-history-rule: #243247;
+  --teacher-history-border-strong: #334660;
+  --teacher-history-soft: #152137;
+
+  --profile-blue: #60a5fa;
+  --profile-ink: #eef3f9;
+  --profile-rule: #243247;
+  --profile-muted: #94a3b8;
+
+  /* Bootstrap variable alignment */
+  --bs-body-bg: var(--app-bg);
+  --bs-body-color: var(--text);
+  --bs-border-color: var(--border);
+  --bs-secondary-color: var(--muted);
+  --bs-tertiary-bg: #152137;
+  --bs-card-bg: var(--card);
+  --bs-card-border-color: var(--border);
+}
+
+/* Global base & grid */
+html[data-theme='dark'] body {
+  background-color: var(--app-bg);
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  color: var(--text);
+}
+
+html[data-theme='dark'] h1,
+html[data-theme='dark'] h2,
+html[data-theme='dark'] h3,
+html[data-theme='dark'] h4,
+html[data-theme='dark'] h5,
+html[data-theme='dark'] h6,
+html[data-theme='dark'] .topbar-title,
+html[data-theme='dark'] .user-name,
+html[data-theme='dark'] .stat-card .value,
+html[data-theme='dark'] .form-label,
+html[data-theme='dark'] .section-title,
+html[data-theme='dark'] .theme-pref-card__title,
+html[data-theme='dark'] .borrower-notification__title,
+html[data-theme='dark'] .rec .rec-t,
+html[data-theme='dark'] .ach .ach-t {
+  color: var(--ink);
+}
+
+/* Sidebar */
+html[data-theme='dark'] .sidebar {
+  background: #0a1628;
+  border-right-color: #1c2c42;
+}
+html[data-theme='dark'] .sidebar-nav a.active {
+  background: #172b47;
+  border-left-color: var(--accent);
+  color: #f8fafc;
+}
+html[data-theme='dark'] .sidebar-nav a.active::before {
+  background: var(--accent);
+}
+html[data-theme='dark'] .sidebar-toggle {
+  background: #152137;
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+/* Topbar, footer & notifications */
+html[data-theme='dark'] .topbar {
+  background: rgba(11, 18, 32, 0.94);
+  border-bottom-color: var(--border);
+}
+html[data-theme='dark'] .app-footer {
+  border-top-color: var(--border);
+  color: var(--muted);
+}
+html[data-theme='dark'] .borrower-notifications__toggle {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+html[data-theme='dark'] .borrower-notifications__toggle:hover {
+  background: var(--sky);
+}
+html[data-theme='dark'] .borrower-notifications__panel {
+  background: var(--card);
+  border-color: var(--border-strong);
+}
+html[data-theme='dark'] .borrower-notifications__header {
+  border-bottom-color: var(--border);
+  color: var(--ink);
+}
+html[data-theme='dark'] .borrower-notification {
+  background: var(--card);
+  border-bottom-color: var(--border);
+  color: var(--text);
+}
+html[data-theme='dark'] .borrower-notification.is-unread {
+  background: var(--sky);
+}
+
+/* Buttons with strong contrast */
+html[data-theme='dark'] .btn-primary,
+html[data-theme='dark'] .btn-gradient {
+  background: #0369a1;
+  border-color: #0284c7;
+  color: #ffffff;
+}
+html[data-theme='dark'] .btn-primary:hover,
+html[data-theme='dark'] .btn-primary:focus,
+html[data-theme='dark'] .btn-gradient:hover,
+html[data-theme='dark'] .btn-gradient:focus {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+html[data-theme='dark'] .btn-accent,
+html[data-theme='dark'] .btn-warning {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0b1220;
+}
+html[data-theme='dark'] .btn-outline-secondary {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+html[data-theme='dark'] .btn-outline-secondary:hover,
+html[data-theme='dark'] .btn-outline-secondary:focus {
+  background: var(--sky);
+  border-color: var(--primary);
+  color: var(--ink);
+}
+html[data-theme='dark'] .btn-outline-primary {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+html[data-theme='dark'] .btn-outline-primary:hover,
+html[data-theme='dark'] .btn-outline-primary:focus {
+  background: #0369a1;
+  border-color: #0284c7;
+  color: #ffffff;
+}
+html[data-theme='dark'] .btn-info {
+  background: var(--sky);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+}
+html[data-theme='dark'] .btn-light {
+  background: #1a2740;
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+html[data-theme='dark'] .btn-light:hover {
+  background: #223352;
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+/* Tables & Bootstrap utility overrides */
+html[data-theme='dark'] .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text);
+  --bs-table-border-color: var(--border);
+  --bs-table-hover-bg: rgba(56, 189, 248, 0.08);
+  --bs-table-hover-color: var(--ink);
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.025);
+  color: var(--text);
+}
+html[data-theme='dark'] .table thead th {
+  background: #152137;
+  border-bottom-color: var(--border-strong);
+  color: #cbd5e1;
+}
+html[data-theme='dark'] .table tbody td {
+  border-color: var(--border);
+  color: var(--text);
+}
+html[data-theme='dark'] .row-overdue {
+  background: rgba(248, 113, 113, 0.12) !important;
+}
+html[data-theme='dark'] .bg-white,
+html[data-theme='dark'] .bg-light {
+  background-color: var(--card) !important;
+  color: var(--text) !important;
+}
+html[data-theme='dark'] .text-dark {
+  color: var(--ink) !important;
+}
+html[data-theme='dark'] .border,
+html[data-theme='dark'] .border-top,
+html[data-theme='dark'] .border-bottom,
+html[data-theme='dark'] .border-start,
+html[data-theme='dark'] .border-end {
+  border-color: var(--border) !important;
+}
+html[data-theme='dark'] .list-group-item {
+  background-color: var(--card);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+/* Forms & inputs */
+html[data-theme='dark'] .form-control,
+html[data-theme='dark'] .form-select,
+html[data-theme='dark'] .input-group-text {
+  background-color: #0d1626;
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+html[data-theme='dark'] .form-control::placeholder {
+  color: #64748b;
+}
+html[data-theme='dark'] .form-control:focus,
+html[data-theme='dark'] .form-select:focus {
+  background-color: #0d1626;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.2);
+  color: var(--ink);
+}
+html[data-theme='dark'] .form-check-input {
+  background-color: #0d1626;
+  border-color: var(--border-strong);
+}
+
+/* Alerts, chips & semantic badges */
+html[data-theme='dark'] .alert-info {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #bae6fd;
+}
+html[data-theme='dark'] .alert-success {
+  background: rgba(74, 222, 128, 0.14);
+  border-color: rgba(74, 222, 128, 0.35);
+  color: #bbf7d0;
+}
+html[data-theme='dark'] .alert-danger {
+  background: rgba(248, 113, 113, 0.14);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+}
+html[data-theme='dark'] .alert-warning {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.35);
+  color: #fde68a;
+}
+html[data-theme='dark'] .inst-badge--success {
+  background: rgba(74, 222, 128, 0.14);
+  border-color: rgba(74, 222, 128, 0.35);
+  color: #86efac;
+}
+html[data-theme='dark'] .inst-badge--primary {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+}
+html[data-theme='dark'] .inst-badge--warning {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.35);
+  color: #fde68a;
+}
+html[data-theme='dark'] .inst-badge--danger {
+  background: rgba(248, 113, 113, 0.14);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+}
+html[data-theme='dark'] .inst-badge--neutral {
+  background: rgba(148, 163, 184, 0.16);
+  border-color: rgba(148, 163, 184, 0.32);
+  color: #cbd5e1;
+}
+html[data-theme='dark'] .due-chip {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.35);
+  color: #fde68a;
+}
+html[data-theme='dark'] .due-chip.is-today {
+  background: rgba(248, 113, 113, 0.16);
+  border-color: rgba(248, 113, 113, 0.38);
+  color: #fecaca;
+}
+html[data-theme='dark'] .due-chip.is-ok {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #bae6fd;
+}
+
+/* Modals & confirmations */
+html[data-theme='dark'] .modal-content,
+html[data-theme='dark'] .offcanvas,
+html[data-theme='dark'] [data-confirm-modal][data-confirm-mode='fallback'] .modal-content {
+  background: var(--card);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+html[data-theme='dark'] .modal-body,
+html[data-theme='dark'] .offcanvas-body,
+html[data-theme='dark'] [data-confirm-modal][data-confirm-mode='fallback'] .modal-body {
+  color: var(--text);
+}
+html[data-theme='dark'] .modal-footer,
+html[data-theme='dark'] [data-confirm-modal][data-confirm-mode='fallback'] .modal-footer {
+  border-top-color: var(--border);
+}
+html[data-theme='dark'] [data-confirm-modal][data-confirm-mode='fallback'] .modal-footer .btn-light {
+  background: #1a2740;
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+html[data-theme='dark'] .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Keep scannable barcode cards crisp white so optical scanners work reliably */
+html[data-theme='dark'] .libcard {
+  background: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #102f52;
+}
+html[data-theme='dark'] .libcard .libcard-id {
+  color: #475569;
+}
+
+/* Achievements, empty states, pagination */
+html[data-theme='dark'] .ach {
+  background: var(--card);
+  border-color: var(--border);
+}
+html[data-theme='dark'] .ach.locked .ach-ic {
+  background: #1a263a;
+  border-color: var(--border);
+  color: var(--muted);
+}
+html[data-theme='dark'] .inst-state {
+  background: var(--inst-surface-subtle);
+  border-color: var(--border-strong);
+}
+html[data-theme='dark'] .inst-state__icon {
+  background: var(--card);
+  border-color: var(--border);
+  color: var(--primary);
+}
+html[data-theme='dark'] .pagination .page-link {
+  background: var(--card);
+  border-color: var(--border);
+  color: var(--primary);
+}
+html[data-theme='dark'] .pagination .active .page-link {
+  background: #0369a1;
+  border-color: #0284c7;
+  color: #ffffff;
+}
+html[data-theme='dark'] .pagination .page-link:hover {
+  background: var(--sky);
+}
+
+/* Theme switch card dark polish */
+html[data-theme='dark'] .theme-switch {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+html[data-theme='dark'] .theme-switch__track {
+  background: #334155;
+}
+html[data-theme='dark'] .theme-switch.is-dark .theme-switch__track {
+  background: var(--accent);
+}
+html[data-theme='dark'] .theme-switch.is-dark .theme-switch__thumb {
+  background: #0b1220;
+}
+
+/* Auth screens */
+html[data-theme='dark'] .auth-head {
+  background: #111b2e;
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+}
+html[data-theme='dark'] .auth-head h2,
+html[data-theme='dark'] .auth-head h3 {
+  color: var(--ink);
+}
+html[data-theme='dark'] .registration-progress-step b {
+  background: #152137;
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+html[data-theme='dark'] .registration-progress-step.is-complete b {
+  background: rgba(74, 222, 128, 0.14);
+  border-color: rgba(74, 222, 128, 0.4);
+  color: var(--success);
+}
+
+/* Feature pages: Admin overview, Aide dashboard, Reports, Borrowers, Staff, Guest requests */
+html[data-theme='dark'] .overview-panel,
+html[data-theme='dark'] .overview-card,
+html[data-theme='dark'] .aide-panel,
+html[data-theme='dark'] .aide-stat-card,
+html[data-theme='dark'] .report-document,
+html[data-theme='dark'] .borrower-activity__panel,
+html[data-theme='dark'] .activity-print-mode,
+html[data-theme='dark'] #borrower-lookup-modal .borrower-lookup-modal__content,
+html[data-theme='dark'] #borrower-lookup-modal .modal-header,
+html[data-theme='dark'] .staff-management-page .staff-management__section,
+html[data-theme='dark'] .guest-requests-page .guest-request-card {
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+html[data-theme='dark'] .overview-course-borrower-track {
+  background: #1e2d45;
+}
+html[data-theme='dark'] .staff-management-page,
+html[data-theme='dark'] .guest-requests-page,
+html[data-theme='dark'] .borrower-activity,
+html[data-theme='dark'] .copy-history-page {
+  background: var(--app-bg);
+}
+html[data-theme='dark'] .staff-management__table thead th,
+html[data-theme='dark'] .guest-requests__table thead th {
+  background: #152137 !important;
+  border-color: var(--border) !important;
+  color: #cbd5e1 !important;
+}
+html[data-theme='dark'] .staff-management__role,
+html[data-theme='dark'] .staff-management__status--inactive,
+html[data-theme='dark'] .staff-management__barcode {
+  background: #1a2940 !important;
+  border-color: var(--border-strong) !important;
+  color: var(--ink) !important;
+}
+
+/* Circulation badges */
+html[data-theme='dark'] .circulation-verified,
+html[data-theme='dark'] .circulation-badge--returned,
+html[data-theme='dark'] .circulation-badge--borrowed {
+  background: rgba(74, 222, 128, 0.14);
+  color: #86efac;
+}
+html[data-theme='dark'] .circulation-badge--pending {
+  background: rgba(251, 191, 36, 0.14);
+  color: #fde68a;
+}
+html[data-theme='dark'] .circulation-badge--overdue,
+html[data-theme='dark'] .circulation-reject:hover {
+  background: rgba(248, 113, 113, 0.16);
+  color: #fca5a5;
+}
+html[data-theme='dark'] .circulation-badge--neutral {
+  background: rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+}
+
+/* Borrower dashboards (student & teacher) */
+html[data-theme='dark'] .borrower-dashboard--student,
+html[data-theme='dark'] .borrower-dashboard--teacher {
+  --borrower-surface: #152137;
+  --borrower-panel: #111b2e;
+  --borrower-accent: #38bdf8;
+  --borrower-deep: #eef3f9;
+}
+html[data-theme='dark'] .borrower-dashboard--student .student-dashboard__panel,
+html[data-theme='dark'] .borrower-dashboard--student .student-dashboard__stat,
+html[data-theme='dark'] .borrower-dashboard--student .student-dashboard__loans,
+html[data-theme='dark'] .borrower-dashboard--teacher .borrower-dashboard__panel,
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__hero,
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__stat,
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__panel,
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__activity,
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__loans,
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__modal,
+html[data-theme='dark'] .borrower-dashboard--teacher .borrower-dashboard__renewal-status {
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__hero .btn-light,
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__hero .btn-light:focus,
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__stat .icon,
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-borrow-modal__scan .btn,
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-borrow-cart-row,
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__modal .form-select {
+  background: #152137 !important;
+  border-color: var(--border-strong) !important;
+  color: var(--ink) !important;
+}
+
+/* Catalog discovery, student/teacher search, activity, history & settings */
+html[data-theme='dark'] .student-search-page,
+html[data-theme='dark'] .teacher-search-page,
+html[data-theme='dark'] .student-activity,
+html[data-theme='dark'] .teacher-activity-page,
+html[data-theme='dark'] .teacher-history-page,
+html[data-theme='dark'] [data-page='student-settings'],
+html[data-theme='dark'] [data-page='teacher-settings'] {
+  --opac-surface: #111b2e;
+  --opac-surface-soft: #152137;
+  --opac-border: #243247;
+  --opac-border-strong: #334660;
+  --opac-ink: #eef3f9;
+  --opac-muted: #94a3b8;
+  --opac-accent-ink: #0b1220;
+  --teacher-blue: #60a5fa;
+  --teacher-blue-dark: #93c5fd;
+  --teacher-ink: #eef3f9;
+  --teacher-text: #d6e0ec;
+  --teacher-muted: #94a3b8;
+  --teacher-rule: #243247;
+  --teacher-border-strong: #334660;
+  --teacher-soft: #152137;
+}
+
+html[data-theme='dark'] .book-face-back,
+html[data-theme='dark'] .student-library-panel,
+html[data-theme='dark'] .teacher-library-panel,
+html[data-theme='dark'] .student-activity .borrower-activity__item,
+html[data-theme='dark'] [data-page='student-settings'] .profile-request-item,
+html[data-theme='dark'] [data-page='teacher-settings'] .profile-request-card,
+html[data-theme='dark'] [data-page='teacher-settings'] .profile-request-status,
+html[data-theme='dark'] .teacher-activity-masthead,
+html[data-theme='dark'] .teacher-activity-panel,
+html[data-theme='dark'] .teacher-activity-page .teacher-activity__item,
+html[data-theme='dark'] .teacher-history-masthead,
+html[data-theme='dark'] .teacher-history-ledger,
+html[data-theme='dark'] .teacher-search-page .teacher-library-masthead,
+html[data-theme='dark'] .teacher-search-page .teacher-library-panel,
+html[data-theme='dark'] .teacher-search-page .teacher-search-card .book-face-back,
+html[data-theme='dark'] .teacher-search-page .teacher-borrow-modal .modal-content,
+html[data-theme='dark'] .teacher-search-page .opac-hero,
+html[data-theme='dark'] .teacher-search-page .opac-search-bar__input-wrap,
+html[data-theme='dark'] .teacher-search-page .opac-search-bar__barcode-btn,
+html[data-theme='dark'] .teacher-search-page .opac-cart-bar .btn-accent,
+html[data-theme='dark'] .opac-search-bar__input-wrap,
+html[data-theme='dark'] .opac-barcode-panel,
+html[data-theme='dark'] .opac-view-toggle,
+html[data-theme='dark'] .opac-drawer,
+html[data-theme='dark'] .opac-shelf-finder__grid > div,
+html[data-theme='dark'] .opac-similar-item {
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+
+html[data-theme='dark'] .opac-search-bar__clear,
+html[data-theme='dark'] .opac-kbd,
+html[data-theme='dark'] .opac-reason-pill,
+html[data-theme='dark'] .opac-chip:hover,
+html[data-theme='dark'] .opac-chip--category,
+html[data-theme='dark'] .opac-facet-option.is-active,
+html[data-theme='dark'] .teacher-search-page .opac-facet-option.is-active,
+html[data-theme='dark'] .opac-facet-count,
+html[data-theme='dark'] .opac-filter-chip,
+html[data-theme='dark'] .teacher-search-page .opac-filter-chip:hover,
+html[data-theme='dark'] .teacher-search-page .opac-hero-stat--action:hover,
+html[data-theme='dark'] .teacher-search-page .opac-recent-chip__remove:hover,
+html[data-theme='dark'] .opac-icon-btn,
+html[data-theme='dark'] .opac-icon-btn:hover,
+html[data-theme='dark'] .opac-drawer__panel,
+html[data-theme='dark'] .opac-drawer__footer,
+html[data-theme='dark'] .opac-citation,
+html[data-theme='dark'] .opac-similar-item:hover,
+html[data-theme='dark'] .opac-cart-item,
+html[data-theme='dark'] .teacher-search-page .teacher-search-clear:focus {
+  background: #152137 !important;
+  border-color: var(--border-strong) !important;
+  color: var(--ink) !important;
+}
+
+/* Reservation queues (teacher, student, and staff) */
+html[data-theme='dark'] .reservation-queue,
+html[data-theme='dark'] .staff-reservations {
+  --reservation-ink: #eef3f9;
+  --reservation-paper: #111b2e;
+  --reservation-red: #f87171;
+  background: var(--card);
+  border-color: var(--border);
+  color: var(--ink);
+}
+html[data-theme='dark'] .reservation-queue__header,
+html[data-theme='dark'] .staff-reservations__rule,
+html[data-theme='dark'] .staff-reservations .table th {
+  border-bottom-color: var(--border-strong);
+}
+html[data-theme='dark'] .reservation-queue h2,
+html[data-theme='dark'] .reservation-queue h3,
+html[data-theme='dark'] .staff-reservations__rule h3 {
+  color: var(--ink);
+}
+html[data-theme='dark'] .reservation-queue__header p,
+html[data-theme='dark'] .reservation-queue__author,
+html[data-theme='dark'] .reservation-queue__expiry,
+html[data-theme='dark'] .reservation-queue__empty,
+html[data-theme='dark'] .reservation-queue__loading,
+html[data-theme='dark'] .staff-reservations__window,
+html[data-theme='dark'] .staff-reservations .table th {
+  color: var(--muted);
+}
+html[data-theme='dark'] .reservation-queue__item,
+html[data-theme='dark'] .staff-reservations .table td {
+  border-color: var(--border);
+}
+html[data-theme='dark'] .reservation-queue__status,
+html[data-theme='dark'] .reservation-queue__button,
+html[data-theme='dark'] .staff-reservations__status {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+html[data-theme='dark'] .reservation-queue__button:hover:not(:disabled) {
+  background: var(--sky);
+  border-color: var(--primary);
+}
+html[data-theme='dark'] .reservation-queue__button--primary {
+  background: #dc2626;
+  border-color: #ef4444;
+  color: #ffffff;
+}
+html[data-theme='dark'] .staff-reservations__status--offered {
+  border-color: var(--reservation-red);
+  color: var(--reservation-red);
+}
+
+/* Re-override component-scoped CSS variables that shadow :root */
+html[data-theme='dark'] .aide-dashboard {
+  --aide-ink: #eef3f9;
+  --aide-muted: #94a3b8;
+  --aide-rule: #243247;
+  --aide-blue: #60a5fa;
+  --aide-paper: #0b1220;
+}
+html[data-theme='dark'] .copy-history-page {
+  --copy-history-surface: #0b1220;
+  --copy-history-white: #111b2e;
+  --copy-history-blue: #60a5fa;
+  --copy-history-ink: #eef3f9;
+  --copy-history-muted: #94a3b8;
+  --copy-history-rule: #243247;
+}
+html[data-theme='dark'] .borrower-activity {
+  --activity-ink: #eef3f9;
+  --activity-muted: #94a3b8;
+  --activity-rule: #243247;
+}
+html[data-theme='dark'] .guest-requests-page {
+  --guest-ink: #eef3f9;
+  --guest-muted: #94a3b8;
+  --guest-rule: #243247;
+  --guest-blue: #60a5fa;
+  --guest-blue-soft: rgba(96, 165, 250, 0.14);
+}
+html[data-theme='dark'] .staff-management-page {
+  --staff-ink: #eef3f9;
+  --staff-muted: #94a3b8;
+  --staff-rule: #243247;
+  --staff-blue: #60a5fa;
+  --staff-blue-soft: rgba(96, 165, 250, 0.14);
+  --staff-green: #4ade80;
+  --staff-green-soft: rgba(74, 222, 128, 0.14);
+  --staff-red: #f87171;
+  --staff-red-soft: rgba(248, 113, 113, 0.14);
+}
+
+/* Teacher dashboard hero readability in dark mode */
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__hero .borrower-dashboard__hero-title,
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__hero h2 {
+  color: var(--ink) !important;
+}
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__hero .text-muted,
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__hero .borrower-dashboard__eyebrow {
+  color: var(--muted) !important;
+}
+
+/* API docs dark mode */
+html[data-theme='dark'] .overview-course-borrower-name,
+html[data-theme='dark'] .overview-course-borrower-count {
+  color: var(--ink) !important;
+}
+html[data-theme='dark'] .overview-course-borrower-rank,
+html[data-theme='dark'] #borrower-lookup-modal .modal-title,
+html[data-theme='dark'] .teacher-search-page .teacher-library-masthead h2,
+html[data-theme='dark'] .teacher-search-page .teacher-library-eyebrow {
+  color: #7dd3fc !important;
+}
+html[data-theme='dark'] .opac-drawer__eyebrow,
+html[data-theme='dark'] .opac-drawer__meta-label,
+html[data-theme='dark'] .opac-citation__title,
+html[data-theme='dark'] .opac-drawer__title {
+  color: var(--ink) !important;
+}
+html[data-theme='dark'] .circulation-status[data-state='success'] {
+  color: #86efac;
+}
+html[data-theme='dark'] .api-docs-page code,
+html[data-theme='dark'] code {
+  color: #7dd3fc;
+}
+
+/* Barcode print page preview keeps printable sheet crisp white */
+html[data-theme='dark'] .barcode-sheet,
+html[data-theme='dark'] .barcode-label {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+/* Always force light ink-on-paper when printing receipts, reports, or barcodes */
+@media print {
+  html[data-theme='dark'],
+  html[data-bs-theme='dark'] {
+    color-scheme: light;
+    --app-bg: #ffffff;
+    --card: #ffffff;
+    --ink: #172b3d;
+    --text: #172b3d;
+    --muted: #475569;
+    --border: #cbd5e1;
+  }
+  html[data-theme='dark'] body,
+  html[data-theme='dark'] .card,
+  html[data-theme='dark'] .table-card,
+  html[data-theme='dark'] .soft-card {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+  }
+  html[data-theme='dark'] h1,
+  html[data-theme='dark'] h2,
+  html[data-theme='dark'] h3,
+  html[data-theme='dark'] h4,
+  html[data-theme='dark'] .table tbody td,
+  html[data-theme='dark'] .table thead th {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}

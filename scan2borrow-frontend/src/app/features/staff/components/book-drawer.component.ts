@@ -16,7 +16,8 @@ import { InventoryService } from '../services/staff-operations.services';
     }
 
     .inv-drawer {
-      background: #fff;
+      background: var(--card);
+      color: var(--text);
       bottom: 0;
       box-shadow: -12px 0 36px rgba(16, 47, 82, 0.22);
       display: flex;
@@ -63,7 +64,7 @@ import { InventoryService } from '../services/staff-operations.services';
 
     .inv-drawer__footer {
       align-items: center;
-      background: #f8fafc;
+      background: var(--inst-surface-subtle);
       border-top: 1px solid var(--border);
       display: flex;
       gap: 0.5rem;

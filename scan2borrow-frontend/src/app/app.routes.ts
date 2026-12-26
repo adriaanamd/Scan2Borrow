@@ -276,6 +276,12 @@ export const routes: Routes = [
     loadComponent: () => import('./features/staff/pages/guest-requests/guest-requests.component').then((m) => m.GuestRequestsComponent),
     title: 'Guest Requests | Scan2Borrow',
   },
+  {
+    path: 'staff/settings',
+    canActivate: [staffGuard],
+    loadComponent: () => import('./features/staff/pages/settings/staff-settings.component').then((m) => m.StaffSettingsComponent),
+    title: 'Settings | Scan2Borrow',
+  },
 
   // System Admin routes
   {

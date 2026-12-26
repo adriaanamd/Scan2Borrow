@@ -101,6 +101,7 @@ export class AppNavbarComponent {
         { path: '/staff/books', label: 'Inventory', icon: 'books' },
         { path: '/staff/reports', label: 'Reports', icon: 'report' },
         { path: '/staff/notify', label: 'Notifications', icon: 'bell' },
+        { path: '/staff/settings', label: 'Settings', icon: 'settings' },
       ];
     }
 
@@ -119,6 +120,7 @@ export class AppNavbarComponent {
       if (role === 'admin') {
         list.push({ path: '/admin/api-docs', label: 'API Docs', icon: 'docs' });
       }
+      list.push({ path: '/staff/settings', label: 'Settings', icon: 'settings' });
       return list;
     }
 

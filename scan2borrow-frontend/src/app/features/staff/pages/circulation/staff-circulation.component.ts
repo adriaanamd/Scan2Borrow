@@ -1,15 +1,18 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { AppShellComponent } from '../../../../core/layout/app-shell.component';
 import { formatDate, formatPeso } from '../../../../core/utils/formatters';
 import { resolveMediaUrl } from '../../../../core/utils/media';
 import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
 import {
+  BookReportData,
   BorrowerSummary,
   CirculationLoan,
   CirculationRequestedBook,
   CirculationSummary,
 } from '../../models/staff.models';
+import { StaffBookReportService } from '../../services/staff-admin.services';
 import {
   clearCirculationHandoff,
   readCirculationHandoff,
@@ -224,92 +227,242 @@ import {
           </section>
         }
 
-        <section class="circulation-section circulation-transaction">
-          <div class="circulation-panel">
-            <div class="circulation-panel__heading">
-              <div>
-                <span class="circulation-panel__index">BORROW QUEUE</span>
-                <h2>
-                  Scan Copy Barcodes
-                  <span class="badge bg-primary ms-2" data-queue-count="true">{{ queuedBarcodes().length }}</span>
-                </h2>
-              </div>
-              @if (queuedBarcodes().length > 0) {
-                <button type="button" class="circulation-secondary" (click)="clearQueue()">Clear queue</button>
-              }
-            </div>
-
-            <form class="circulation-book-form" (ngSubmit)="addBookBarcode()">
-              <div>
-                <label for="circulation-book-barcode">Physical Copy Barcode</label>
-                <input id="circulation-book-barcode" name="book_barcode" placeholder="Scan physical copy barcode" [(ngModel)]="bookBarcode" />
-              </div>
-              <button type="submit" class="circulation-secondary">Add Copy</button>
-            </form>
-
-            @if (queuedBarcodes().length === 0) {
-              <app-empty-state
-                icon="circulation"
-                title="Queue is empty"
-                message="Scan one or more physical book copy barcodes to begin checkout."
-              />
-            } @else {
-              <ul class="circulation-copy-list mt-3">
-                @for (code of queuedBarcodes(); track code) {
-                  <li>
-                    <code>{{ code }}</code>
-                    <button type="button" (click)="removeBarcode(code)">Remove</button>
-                  </li>
-                }
-              </ul>
-            }
-
-            <div class="circulation-panel__footer mt-3">
-              <div>
-                <label class="form-label small fw-semibold mb-1" for="circ-due">Due Date (optional)</label>
-                <input id="circ-due" type="date" name="due_date" [(ngModel)]="dueDate" />
-              </div>
-              <button
-                type="button"
-                class="circulation-primary"
-                [disabled]="!borrower() || queuedBarcodes().length === 0"
-                (click)="checkout()"
-              >
-                Complete Checkout
-              </button>
-            </div>
-          </div>
-
-          @if (activeLoans().length > 0) {
-            <div class="circulation-panel mt-3">
+        @if (bookReport(); as br) {
+          <section id="circulation-book-report-section" class="circulation-section">
+            <div class="circulation-panel">
               <div class="circulation-panel__heading">
-                <h2>Active Loans</h2>
+                <div>
+                  <span class="circulation-panel__index">BOOK REPORT</span>
+                  <h2 id="circulation-book-report-title">{{ br.book?.title || 'Book report' }}</h2>
+                  <p class="small text-muted mb-0" id="circulation-book-report-meta">
+                    {{ br.book?.author || 'Author not provided' }} &middot; {{ br.book?.category_name || 'Uncategorized' }}
+                  </p>
+                </div>
+                <button type="button" class="circulation-secondary" (click)="bookReport.set(null)">Close</button>
               </div>
-              <div class="circulation-loan-list mt-2">
-                @for (loan of activeLoans(); track returnLoanKey(loan)) {
-                  <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                    <div>
-                      <strong>{{ loan.title || 'Book copy' }}</strong>
-                      <div class="small text-muted">{{ loan.copy_barcode || loan.barcode || '' }} &middot; due {{ fmtDate(loan.due_date) || '—' }}</div>
-                    </div>
-                    <button type="button" class="btn btn-sm btn-outline-success" (click)="returnSingle(loan)">Return</button>
-                  </div>
+              <div class="circulation-summary__grid circulation-book-report__metrics">
+                <div><span>Total Copies</span><strong>{{ br.summary?.total_copies ?? 0 }}</strong></div>
+                <div><span>Available</span><strong>{{ br.summary?.available_copies ?? 0 }}</strong></div>
+                <div><span>Borrowed</span><strong>{{ br.summary?.borrowed_copies ?? 0 }}</strong></div>
+                <div><span>Reserved</span><strong>{{ br.summary?.reserved_copies ?? 0 }}</strong></div>
+              </div>
+              <div class="circulation-history-list mt-3">
+                @if ((br.history || []).length === 0) {
+                  <p class="circulation-empty">No circulation history recorded.</p>
+                } @else {
+                  @for (row of br.history; track $index) {
+                    <article class="circulation-history-card">
+                      <div class="circulation-book-mark circulation-book-mark--history" aria-hidden="true">&#128214;</div>
+                      <div class="circulation-history-card__body">
+                        <h3>{{ row.borrower || 'Unknown borrower' }}</h3>
+                        <p>Copy: {{ row.copy_barcode || 'Copy barcode unavailable' }}</p>
+                        <small>
+                          Borrowed: {{ row.borrow_date || '—' }} &middot;
+                          Due: {{ row.due_date || '—' }} &middot;
+                          Returned: {{ row.return_date || 'Not returned' }} &middot;
+                          Fine: {{ peso(row.fine_amount || 0) }}
+                        </small>
+                      </div>
+                      <span class="circulation-badge" [class]="'circulation-badge circulation-badge--' + statusClass(row.status)">
+                        {{ row.status || 'Recorded' }}
+                      </span>
+                    </article>
+                  }
                 }
+              </div>
+            </div>
+          </section>
+        }
+
+        <div class="circulation-mode" role="tablist" aria-label="Circulation desk mode">
+          <button
+            type="button"
+            class="circulation-mode__button"
+            [class.is-active]="mode() === 'borrow'"
+            [attr.aria-selected]="mode() === 'borrow'"
+            role="tab"
+            (click)="mode.set('borrow')"
+          >
+            Borrow Books
+          </button>
+          <button
+            type="button"
+            class="circulation-mode__button"
+            [class.is-active]="mode() === 'return'"
+            [attr.aria-selected]="mode() === 'return'"
+            role="tab"
+            (click)="mode.set('return')"
+          >
+            Return Books ({{ activeLoans().length }})
+          </button>
+        </div>
+
+        <section class="circulation-section circulation-transaction">
+          @if (mode() === 'borrow') {
+            <div id="circulation-borrow-panel" class="circulation-panel">
+              <div class="circulation-panel__heading">
+                <div>
+                  <span class="circulation-panel__index">BORROW QUEUE</span>
+                  <h2>
+                    Scan Copy Barcodes
+                    <span class="badge bg-primary ms-2" data-queue-count="true">{{ queuedBarcodes().length }}</span>
+                  </h2>
+                </div>
+                @if (queuedBarcodes().length > 0) {
+                  <button type="button" class="circulation-secondary" (click)="clearQueue()">Clear queue</button>
+                }
+              </div>
+
+              <form class="circulation-book-form" (ngSubmit)="addBookBarcode()">
+                <div>
+                  <label for="circulation-book-barcode">Physical Copy Barcode</label>
+                  <input id="circulation-book-barcode" name="book_barcode" placeholder="Scan physical copy barcode" [(ngModel)]="bookBarcode" />
+                </div>
+                <button type="submit" class="circulation-secondary">Add Copy</button>
+              </form>
+
+              @if (queuedBarcodes().length === 0) {
+                <app-empty-state
+                  icon="circulation"
+                  title="Queue is empty"
+                  message="Scan one or more physical book copy barcodes to begin checkout."
+                />
+              } @else {
+                <ul class="circulation-copy-list mt-3">
+                  @for (code of queuedBarcodes(); track code) {
+                    <li>
+                      <code>{{ code }}</code>
+                      <button type="button" (click)="removeBarcode(code)">Remove</button>
+                    </li>
+                  }
+                </ul>
+              }
+
+              <div class="circulation-panel__footer mt-3">
+                <div>
+                  <label class="form-label small fw-semibold mb-1" for="circ-due">Due Date (optional)</label>
+                  <input id="circ-due" type="date" name="due_date" [(ngModel)]="dueDate" />
+                </div>
+                <div class="d-flex gap-2">
+                  <button
+                    type="button"
+                    class="circulation-secondary"
+                    [disabled]="!borrower() || queuedBarcodes().length === 0"
+                    (click)="showReviewModal.set(true)"
+                  >
+                    Review
+                  </button>
+                  <button
+                    type="button"
+                    class="circulation-primary"
+                    [disabled]="!borrower() || queuedBarcodes().length === 0"
+                    (click)="checkout()"
+                  >
+                    Complete Checkout
+                  </button>
+                </div>
+              </div>
+            </div>
+          } @else {
+            <div id="circulation-return-panel" class="circulation-panel">
+              <div class="circulation-panel__heading">
+                <div>
+                  <span class="circulation-panel__index">RETURN QUEUE</span>
+                  <h2>Process Returns</h2>
+                </div>
+                <span class="circulation-count">{{ selectedReturnKeys().size }} selected</span>
+              </div>
+
+              <form class="circulation-book-form" (ngSubmit)="selectReturnByBarcode()">
+                <div>
+                  <label for="circulation-return-book-barcode">Scan Copy Barcode to Return</label>
+                  <input
+                    id="circulation-return-book-barcode"
+                    name="return_book_barcode"
+                    placeholder="Scan active loan copy barcode"
+                    [(ngModel)]="returnBarcode"
+                  />
+                </div>
+                <button type="submit" class="circulation-secondary">Select Copy</button>
+              </form>
+
+              <div id="circulation-return-loans" class="circulation-loan-list mt-3">
+                @if (activeLoans().length === 0) {
+                  <p class="circulation-empty">Scan a borrower ID to load active loans.</p>
+                } @else {
+                  @for (loan of activeLoans(); track returnLoanKey(loan)) {
+                    <div class="d-flex justify-content-between align-items-center border-bottom py-2 gap-2">
+                      <label class="circulation-loan border-0 py-0 flex-grow-1 mb-0">
+                        <input
+                          type="checkbox"
+                          [checked]="selectedReturnKeys().has(returnLoanKey(loan))"
+                          (change)="toggleReturnLoan(loan, $event)"
+                        />
+                        <span>
+                          <strong>{{ loan.title || 'Book copy' }}</strong>
+                          <small>{{ loan.copy_barcode || loan.barcode || '' }} &middot; due {{ fmtDate(loan.due_date) || '—' }}</small>
+                        </span>
+                      </label>
+                      <button type="button" class="btn btn-sm btn-outline-success" (click)="returnSingle(loan)">Return</button>
+                    </div>
+                  }
+                }
+              </div>
+
+              <div class="circulation-panel__footer mt-3">
+                <p>Select one or more active loans to process return together.</p>
+                <button
+                  type="button"
+                  class="circulation-primary"
+                  [disabled]="!borrower() || selectedReturnKeys().size === 0"
+                  (click)="returnSelected()"
+                >
+                  Process Selected Returns
+                </button>
               </div>
             </div>
           }
         </section>
+
+        @if (showReviewModal()) {
+          <div id="circulation-review-modal" class="circulation-review" role="dialog" aria-modal="true" aria-labelledby="circulation-review-title">
+            <div class="circulation-review__card">
+              <div class="circulation-review__head">
+                <h2 id="circulation-review-title">Review Borrowing Draft</h2>
+                <button type="button" class="btn-close" aria-label="Close" (click)="showReviewModal.set(false)"></button>
+              </div>
+              <p class="mt-2 mb-2">
+                Confirm checkout of <strong>{{ queuedBarcodes().length }}</strong> copy/copies for
+                <strong>{{ borrower()?.name || borrower()?.full_name || 'borrower' }}</strong>.
+              </p>
+              <ul id="circulation-review-items" class="circulation-copy-list">
+                @for (code of queuedBarcodes(); track code) {
+                  <li><code>{{ code }}</code></li>
+                }
+              </ul>
+              <div class="circulation-review__actions">
+                <button type="button" class="circulation-secondary" (click)="showReviewModal.set(false)">Back</button>
+                <button type="button" class="circulation-reject" (click)="rejectBorrowDraft()">Clear Draft</button>
+                <button type="button" class="circulation-primary" (click)="confirmBorrowDraft()">Approve Borrowing</button>
+              </div>
+            </div>
+          </div>
+        }
       </div>
     </app-shell>
   `,
 })
 export class StaffCirculationComponent implements OnInit {
   private readonly service = inject(StaffCirculationService);
+  private readonly reportService = inject(StaffBookReportService);
+  private readonly route = inject(ActivatedRoute);
 
   borrowerBarcode = '';
   bookBarcode = '';
+  returnBarcode = '';
   dueDate = '';
 
+  readonly mode = signal<'borrow' | 'return'>('borrow');
   readonly borrower = signal<BorrowerSummary | null>(null);
   readonly activeLoans = signal<CirculationLoan[]>([]);
   readonly requestedBooks = signal<CirculationRequestedBook[]>([]);
@@ -317,6 +470,9 @@ export class StaffCirculationComponent implements OnInit {
   readonly summary = signal<CirculationSummary>({});
   readonly historyFilter = signal<'all' | 'returned'>('all');
   readonly queuedBarcodes = signal<string[]>([]);
+  readonly selectedReturnKeys = signal<Set<string>>(new Set());
+  readonly showReviewModal = signal(false);
+  readonly bookReport = signal<BookReportData | null>(null);
   readonly feedback = signal('');
   readonly errorState = signal(false);
   readonly returnNotes: Record<string, string> = {};
@@ -338,6 +494,20 @@ export class StaffCirculationComponent implements OnInit {
       this.queuedBarcodes.set([...handoff.copyBarcodes]);
       clearCirculationHandoff(globalThis.sessionStorage);
       void this.lookupBorrower();
+    }
+    const rawTitleId = Number(this.route.snapshot?.queryParamMap?.get('title_id') || 0);
+    if (Number.isInteger(rawTitleId) && rawTitleId > 0) {
+      void this.loadBookReport(rawTitleId);
+    }
+  }
+
+  async loadBookReport(titleId: number): Promise<void> {
+    try {
+      const response = await this.reportService.load(titleId);
+      const data = (response.data || {}) as { report?: BookReportData };
+      this.bookReport.set(data.report || null);
+    } catch (error) {
+      this.showError(error instanceof Error ? error.message : 'Book report could not be loaded.');
     }
   }
 
@@ -363,6 +533,7 @@ export class StaffCirculationComponent implements OnInit {
       this.history.set(Array.isArray(data.history) ? data.history : []);
       this.summary.set(data.summary && typeof data.summary === 'object' ? data.summary : {});
       this.historyFilter.set('all');
+      this.selectedReturnKeys.set(new Set());
       this.errorState.set(false);
       if (data.borrower) {
         this.feedback.set(`${data.borrower.name || data.borrower.full_name || 'Borrower'} is ready for circulation.`);
@@ -384,6 +555,7 @@ export class StaffCirculationComponent implements OnInit {
     this.history.set([]);
     this.summary.set({});
     this.queuedBarcodes.set([]);
+    this.selectedReturnKeys.set(new Set());
     this.historyFilter.set('all');
     this.borrowerBarcode = '';
     this.errorState.set(false);
@@ -403,6 +575,80 @@ export class StaffCirculationComponent implements OnInit {
 
   clearQueue(): void {
     this.queuedBarcodes.set([]);
+  }
+
+  rejectBorrowDraft(): void {
+    this.queuedBarcodes.set([]);
+    this.showReviewModal.set(false);
+    this.errorState.set(false);
+    this.feedback.set('Borrowing draft rejected and cleared.');
+  }
+
+  async confirmBorrowDraft(): Promise<void> {
+    this.showReviewModal.set(false);
+    await this.checkout();
+  }
+
+  selectReturnByBarcode(): void {
+    const code = this.returnBarcode.trim();
+    if (!code) return;
+    if (!this.borrower()) {
+      this.showError('Scan a borrower ID before selecting returns.');
+      return;
+    }
+    const loan = this.activeLoans().find(
+      (candidate) => String(candidate.copy_barcode || candidate.barcode || '').trim() === code,
+    );
+    if (!loan) {
+      this.showError('That copy is not an active loan for this borrower.');
+      return;
+    }
+    this.selectedReturnKeys.update((current) => {
+      const next = new Set(current);
+      next.add(this.returnLoanKey(loan));
+      return next;
+    });
+    this.returnBarcode = '';
+    this.errorState.set(false);
+    this.feedback.set(`${this.selectedReturnKeys().size} return(s) selected.`);
+  }
+
+  toggleReturnLoan(loan: CirculationLoan, event: Event): void {
+    const checked = (event.target as HTMLInputElement).checked;
+    const key = this.returnLoanKey(loan);
+    this.selectedReturnKeys.update((current) => {
+      const next = new Set(current);
+      if (checked) next.add(key);
+      else next.delete(key);
+      return next;
+    });
+  }
+
+  async returnSelected(): Promise<void> {
+    const b = this.borrower();
+    if (!b) return;
+    const selected = this.activeLoans().filter((loan) =>
+      this.selectedReturnKeys().has(this.returnLoanKey(loan)),
+    );
+    if (!selected.length) {
+      this.showError('Select or scan at least one active book to return.');
+      return;
+    }
+    try {
+      const response = await this.service.returnBooks({
+        borrowerId: b.id,
+        loanIds: selected.map((loan) => loan.id),
+        copyBarcodes: selected
+          .map((loan) => String(loan.copy_barcode || loan.barcode || '').trim())
+          .filter(Boolean),
+      });
+      this.errorState.set(false);
+      this.feedback.set(response.message || 'Return processed successfully.');
+      this.selectedReturnKeys.set(new Set());
+      await this.lookupBorrower();
+    } catch (error) {
+      this.showError(error instanceof Error ? error.message : 'Return failed.');
+    }
   }
 
   async checkout(): Promise<void> {

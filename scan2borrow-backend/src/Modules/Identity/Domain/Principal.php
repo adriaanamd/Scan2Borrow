@@ -10,6 +10,7 @@ final readonly class Principal
         private int $id,
         private Role $role,
         private ?StaffAccessProfile $accessProfile = null,
+        private ?string $name = null,
     ) {
     }
 
@@ -26,5 +27,10 @@ final readonly class Principal
     public function accessProfile(): ?StaffAccessProfile
     {
         return $this->accessProfile;
+    }
+
+    public function name(): ?string
+    {
+        return $this->name ?? null;
     }
 }

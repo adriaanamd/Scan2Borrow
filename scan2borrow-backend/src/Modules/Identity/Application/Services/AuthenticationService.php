@@ -105,7 +105,7 @@ final class AuthenticationService implements AuthenticationServiceInterface
 
     private function completeLogin(UserAccount $user, string $redirect): AuthenticationResult
     {
-        $this->sessions->login(new Principal($user->id(), $user->role(), $user->accessProfile()));
+        $this->sessions->login(new Principal($user->id(), $user->role(), $user->accessProfile(), $user->name()));
 
         return AuthenticationResult::success($redirect);
     }

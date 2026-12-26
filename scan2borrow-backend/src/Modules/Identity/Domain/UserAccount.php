@@ -15,6 +15,7 @@ final readonly class UserAccount
         private int $failedAttempts = 0,
         private bool $isLocked = false,
         private ?StaffAccessProfile $accessProfile = null,
+        private ?string $name = null,
     ) {
     }
 
@@ -58,6 +59,11 @@ final readonly class UserAccount
         return $this->accessProfile;
     }
 
+    public function name(): ?string
+    {
+        return $this->name;
+    }
+
     public function withFailedAttempts(int $attempts): self
     {
         return new self(
@@ -69,6 +75,7 @@ final readonly class UserAccount
             $attempts,
             $this->isLocked,
             $this->accessProfile,
+            $this->name,
         );
     }
 
@@ -83,6 +90,7 @@ final readonly class UserAccount
             $this->failedAttempts,
             true,
             $this->accessProfile,
+            $this->name,
         );
     }
 }

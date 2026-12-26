@@ -11,6 +11,8 @@ interface UserRepositoryInterface
 {
     public function findByBarcode(string $barcode): ?UserAccount;
 
+    public function findById(int $id): ?UserAccount;
+
     public function isLocked(string $barcode): bool;
 
     public function recordLoginFailure(?int $userId, string $barcode): void;

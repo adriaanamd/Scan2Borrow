@@ -21,9 +21,22 @@ final class PdoUserRepository implements UserRepositoryInterface
 
     public function findByBarcode(string $barcode): ?UserAccount
     {
-        $statement = $this->pdo->prepare('SELECT id, barcode, role, status, password_hash, failed_attempts, locked_until, access_profile FROM users WHERE barcode = :barcode LIMIT 1');
+        $statement = $this->pdo->prepare('SELECT id, barcode, firstname, lastname, role, status, password_hash, failed_attempts, locked_until, access_profile FROM users WHERE barcode = :barcode LIMIT 1');
         $statement->execute(['barcode' => $barcode]);
-        $row = $statement->fetch();
+
+        return $this->hydrateUser($statement->fetch());
+    }
+
+    public function findById(int $id): ?UserAccount
+    {
+        $statement = $this->pdo->prepare('SELECT id, barcode, firstname, lastname, role, status, password_hash, failed_attempts, locked_until, access_profile FROM users WHERE id = :id LIMIT 1');
+        $statement->execute(['id' => $id]);
+
+        return $this->hydrateUser($statement->fetch());
+    }
+
+    private function hydrateUser(mixed $row): ?UserAccount
+    {
         if (!is_array($row)) {
             return null;
         }
@@ -32,6 +45,8 @@ final class PdoUserRepository implements UserRepositoryInterface
         if ($role === null) {
             return null;
         }
+
+        $name = trim($this->stringValue($row['firstname'] ?? '') . ' ' . $this->stringValue($row['lastname'] ?? ''));
 
         return new UserAccount(
             $this->intValue($row['id'] ?? 0),
@@ -42,6 +57,7 @@ final class PdoUserRepository implements UserRepositoryInterface
             $this->intValue($row['failed_attempts'] ?? 0),
             is_string($row['locked_until'] ?? null) && $row['locked_until'] > date('Y-m-d H:i:s'),
             is_string($row['access_profile'] ?? null) ? StaffAccessProfile::tryFrom($row['access_profile']) : null,
+            $name !== '' ? $name : null,
         );
     }
 

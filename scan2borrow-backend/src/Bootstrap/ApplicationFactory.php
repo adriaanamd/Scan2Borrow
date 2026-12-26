@@ -147,8 +147,9 @@ final class ApplicationFactory
             $csrf,
         );
         $guestVisitors = new PdoVisitorRegistrationRepository($pdo);
-        $authentication = new AuthenticationService(new PdoUserRepository($pdo), $sessions, new PdoGuestIdentityRepository($pdo));
-        $authController = new AuthController($sessions, $csrf, $authentication);
+        $userRepository = new PdoUserRepository($pdo);
+        $authentication = new AuthenticationService($userRepository, $sessions, new PdoGuestIdentityRepository($pdo));
+        $authController = new AuthController($sessions, $csrf, $authentication, $userRepository);
         $auditRepository = new PdoAuditEventRepository($pdo);
         $bookRepository = new PdoBookRepository($pdo, $auditRepository);
         $bookController = new BookController(

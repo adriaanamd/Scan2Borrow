@@ -46,6 +46,7 @@ final class SessionService
                 $principal->role(),
                 $this->store->id(),
                 $principal->accessProfile(),
+                $principal->name(),
             ),
         );
     }

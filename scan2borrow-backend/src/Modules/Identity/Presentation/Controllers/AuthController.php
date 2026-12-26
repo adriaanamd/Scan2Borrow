@@ -11,6 +11,7 @@ use App\Modules\Identity\Application\DTO\AuthenticationResult;
 use App\Modules\Identity\Application\Ports\AuthenticationServiceInterface;
 use App\Modules\Identity\Application\Services\CsrfService;
 use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Identity\Domain\Ports\UserRepositoryInterface;
 use App\Modules\Identity\Domain\Role;
 use App\Modules\Identity\Domain\SessionIdentity;
 use InvalidArgumentException;
@@ -22,6 +23,7 @@ final readonly class AuthController
         private SessionService $sessions,
         private CsrfService $csrf,
         private AuthenticationServiceInterface $authentication,
+        private ?UserRepositoryInterface $users = null,
     ) {
     }
 
@@ -88,7 +90,7 @@ final readonly class AuthController
     }
 
     /**
-     * @return array{authenticated: bool, csrf: string, user_id?: int, role?: string, access_profile?: string}
+     * @return array{authenticated: bool, csrf: string, user_id?: int, role?: string, name?: string, access_profile?: string}
      */
     private function sessionData(?SessionIdentity $identity): array
     {
@@ -103,6 +105,14 @@ final readonly class AuthController
             'user_id' => $identity->userId(),
             'role' => $identity->role()->value,
         ];
+
+        $name = trim($identity->name() ?? '');
+        if ($name === '' && $this->users !== null) {
+            $name = trim($this->users->findById($identity->userId())?->name() ?? '');
+        }
+        if ($name !== '') {
+            $data['name'] = $name;
+        }
 
         if (in_array($identity->role(), [Role::ADMIN, Role::LIBRARIAN], true)
             && $identity->accessProfile() !== null) {

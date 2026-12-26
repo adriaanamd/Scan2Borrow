@@ -11,6 +11,7 @@ final readonly class SessionIdentity
         private Role $role,
         private string $sessionId,
         private ?StaffAccessProfile $accessProfile = null,
+        private ?string $name = null,
     ) {
     }
 
@@ -32,5 +33,10 @@ final readonly class SessionIdentity
     public function accessProfile(): ?StaffAccessProfile
     {
         return $this->accessProfile;
+    }
+
+    public function name(): ?string
+    {
+        return $this->name ?? null;
     }
 }

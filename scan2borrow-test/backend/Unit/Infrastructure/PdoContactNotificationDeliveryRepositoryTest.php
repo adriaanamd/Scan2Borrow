@@ -107,4 +107,45 @@ final class PdoContactNotificationDeliveryRepositoryTest extends TestCase
         self::assertSame('1', (string) $rows[1]['attempts']);
         self::assertSame('Provider timed out', $rows[1]['last_error']);
     }
+
+    public function testFindsRecoverableAndClaimsOptimisticallyWithoutDoubleClaim(): void
+    {
+        $repository = new PdoContactNotificationDeliveryRepository($this->pdo);
+        $pendingId = $repository->createDelivery('visitor', 9, 'borrow_requested', '10', 'sms', '09170000009', null, 'Pending body', 'pending');
+        $failedId = $repository->createDelivery('user', 7, 'borrow_requested', '11', 'email', 'juan@example.com', 'Subject', 'Failed body', 'failed');
+        $sentId = $repository->createDelivery('user', 7, 'borrow_approved', '12', 'email', 'juan@example.com', 'Subject', 'Sent body', 'sent');
+        $skippedId = $repository->createDelivery('visitor', 9, 'borrow_requested', '13', 'email', null, 'Subject', 'Skipped body', 'skipped');
+        $exhaustedId = $repository->createDelivery('user', 7, 'borrow_approved', '14', 'sms', '09170000001', null, 'Exhausted body', 'failed');
+        self::assertIsInt($pendingId);
+        self::assertIsInt($failedId);
+        self::assertIsInt($sentId);
+        self::assertIsInt($skippedId);
+        self::assertIsInt($exhaustedId);
+
+        $this->pdo->exec("UPDATE contact_notification_deliveries SET attempts = 5 WHERE id = {$exhaustedId}");
+
+        $recoverable = $repository->findRecoverable(10, 5);
+        self::assertSame([$pendingId, $failedId], array_column($recoverable, 'id'));
+        self::assertSame([$pendingId], array_column($repository->findPendingByIds([$pendingId, $sentId, $skippedId, $exhaustedId], 5), 'id'));
+
+        self::assertTrue($repository->claimForAttempt($pendingId, 0, 5));
+        self::assertFalse($repository->claimForAttempt($pendingId, 0, 5));
+
+        $repository->finishAttemptSent($pendingId, new DateTimeImmutable('2026-11-10 12:30:00'));
+        self::assertTrue($repository->claimForAttempt($failedId, 0, 5));
+        $repository->finishAttemptFailed($failedId, 'SMTP unavailable');
+
+        $rowsStatement = $this->pdo->query(
+            "SELECT id, status, attempts, last_error, sent_at FROM contact_notification_deliveries WHERE id IN ({$pendingId}, {$failedId}) ORDER BY id",
+        );
+        self::assertNotFalse($rowsStatement);
+        $rows = $rowsStatement->fetchAll(PDO::FETCH_ASSOC);
+        self::assertSame('sent', $rows[0]['status']);
+        self::assertSame('1', (string) $rows[0]['attempts']);
+        self::assertNull($rows[0]['last_error']);
+        self::assertSame('2026-11-10 12:30:00', $rows[0]['sent_at']);
+        self::assertSame('failed', $rows[1]['status']);
+        self::assertSame('1', (string) $rows[1]['attempts']);
+        self::assertSame('SMTP unavailable', $rows[1]['last_error']);
+    }
 }

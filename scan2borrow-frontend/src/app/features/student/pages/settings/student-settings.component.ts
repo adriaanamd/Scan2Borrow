@@ -3,13 +3,14 @@ import { FormsModule } from '@angular/forms';
 import { AppShellComponent } from '../../../../core/layout/app-shell.component';
 import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
 import { StatusBadgeComponent } from '../../../../shared/components/status-badge/status-badge.component';
+import { ThemeToggleCardComponent } from '../../../../shared/components/theme-toggle-card/theme-toggle-card.component';
 import { UiIconComponent } from '../../../../shared/components/ui-icon/ui-icon.component';
 import { StudentProfileChangeRequest, StudentUser } from '../../models/student.models';
 import { StudentSettingsService } from '../../services/student.services';
 
 @Component({
   selector: 'app-student-settings-page',
-  imports: [FormsModule, AppShellComponent, EmptyStateComponent, StatusBadgeComponent, UiIconComponent],
+  imports: [FormsModule, AppShellComponent, EmptyStateComponent, StatusBadgeComponent, ThemeToggleCardComponent, UiIconComponent],
   template: `
     <div class="student-settings-page">
       <app-shell title="Settings" role="student">
@@ -37,6 +38,8 @@ import { StudentSettingsService } from '../../services/student.services';
               {{ feedback() }}
             </div>
           }
+
+          <app-theme-toggle-card />
 
           <div class="profile-request-shell">
             <form class="profile-request-card" (ngSubmit)="submit()">

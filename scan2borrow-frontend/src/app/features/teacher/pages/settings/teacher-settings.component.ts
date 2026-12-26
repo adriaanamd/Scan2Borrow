@@ -1,12 +1,13 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AppShellComponent } from '../../../../core/layout/app-shell.component';
+import { ThemeToggleCardComponent } from '../../../../shared/components/theme-toggle-card/theme-toggle-card.component';
 import { TeacherProfileChangeRequest, TeacherUser } from '../../models/teacher.models';
 import { TeacherSettingsService } from '../../services/teacher.services';
 
 @Component({
   selector: 'app-teacher-settings-page',
-  imports: [FormsModule, AppShellComponent],
+  imports: [FormsModule, AppShellComponent, ThemeToggleCardComponent],
   template: `
     <app-shell title="Settings" role="teacher">
       <div class="page-head">
@@ -21,6 +22,8 @@ import { TeacherSettingsService } from '../../services/teacher.services';
           {{ feedback() }}
         </div>
       }
+
+      <app-theme-toggle-card />
 
       <div class="row g-4">
         <div class="col-lg-7">

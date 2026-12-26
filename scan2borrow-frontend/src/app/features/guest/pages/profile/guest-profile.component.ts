@@ -1,12 +1,13 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AppShellComponent } from '../../../../core/layout/app-shell.component';
+import { ThemeToggleCardComponent } from '../../../../shared/components/theme-toggle-card/theme-toggle-card.component';
 import { GuestVisitor } from '../../models/guest.models';
 import { GuestProfileService } from '../../services/guest.services';
 
 @Component({
   selector: 'app-guest-profile-page',
-  imports: [FormsModule, AppShellComponent],
+  imports: [FormsModule, AppShellComponent, ThemeToggleCardComponent],
   template: `
     <app-shell title="Settings" role="guest">
       <div class="page-head">
@@ -18,6 +19,12 @@ import { GuestProfileService } from '../../services/guest.services';
           {{ feedback() }}
         </div>
       }
+
+      <div style="max-width: 640px">
+        <app-theme-toggle-card
+          description="Saved to your visitor account so dark mode stays active whenever you sign in with your pass."
+        />
+      </div>
 
       <form class="soft-card" style="max-width: 640px" (ngSubmit)="submit()">
         <div class="row g-3">

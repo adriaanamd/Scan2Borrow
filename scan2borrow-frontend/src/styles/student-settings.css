@@ -1,18 +1,31 @@
 [data-page="student-settings"] {
-  --student-settings-surface: var(--app-bg);
-  --student-settings-panel: var(--card);
+  --student-settings-surface: transparent;
+  --student-settings-panel: rgba(255, 255, 255, .94);
   --student-settings-deep: var(--navy);
   --student-settings-accent: var(--accent);
   --student-settings-primary: var(--primary);
   --student-settings-rule: var(--border);
   --student-settings-muted: var(--muted);
-  --profile-blue: #002fa7;
-  --profile-ink: #162033;
-  --profile-rule: #d8dde5;
-  --profile-muted: #667085;
   background: var(--student-settings-surface);
   color: var(--student-settings-deep);
   font-family: Epilogue, "Segoe UI", system-ui, sans-serif;
+}
+
+[data-page="student-settings"] .student-settings-masthead__mark {
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 18px;
+  color: var(--accent);
+  display: flex;
+  flex: 0 0 72px;
+  height: 72px;
+  justify-content: center;
+  width: 72px;
+}
+
+[data-page="student-settings"] .profile-request-alert {
+  border-radius: 14px;
+  margin-bottom: 20px;
 }
 
 [data-page="student-settings"] h2,
@@ -34,11 +47,10 @@
 
 [data-page="student-settings"] .profile-request-card,
 [data-page="student-settings"] .profile-request-status {
-  background: #fff;
   background: var(--student-settings-panel);
   border: 1px solid var(--student-settings-rule);
   border-radius: 22px;
-  box-shadow: 0 12px 30px rgba(16, 47, 82, .08);
+  box-shadow: var(--shadow);
   min-width: 0;
 }
 
@@ -73,12 +85,16 @@
 }
 
 [data-page="student-settings"] .profile-request-lock {
+  align-items: center;
   background: var(--sky);
   border: 1px solid var(--border);
   border-radius: 999px;
   color: var(--student-settings-deep);
+  display: inline-flex;
   font-size: .72rem;
-  padding: 6px 10px;
+  font-weight: 700;
+  gap: 6px;
+  padding: 6px 12px;
   white-space: nowrap;
 }
 
@@ -86,6 +102,11 @@
   display: grid;
   gap: 16px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+[data-page="student-settings"] .profile-request-grid--names {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 16px;
 }
 
 [data-page="student-settings"] .profile-request-grid > * {
@@ -181,6 +202,7 @@
   border-radius: 999px;
   color: var(--student-settings-deep);
   font-weight: 800;
+  padding: 10px 22px;
 }
 
 [data-page="student-settings"] .profile-request-form__foot .btn:hover,
@@ -197,8 +219,51 @@
   top: 24px;
 }
 
+[data-page="student-settings"] .profile-request-status__head {
+  border-bottom: 1px solid var(--student-settings-rule);
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+}
+
 [data-page="student-settings"] .profile-request-status p {
   margin-bottom: 0;
+}
+
+[data-page="student-settings"] .profile-request-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-page="student-settings"] .profile-request-item {
+  align-items: center;
+  background: rgba(255, 255, 255, .72);
+  border: 1px solid var(--student-settings-rule);
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(16, 47, 82, .05);
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 12px 14px;
+}
+
+[data-page="student-settings"] .profile-request-item__title {
+  color: var(--student-settings-deep);
+  display: block;
+  font-size: .9rem;
+  font-weight: 750;
+}
+
+[data-page="student-settings"] .profile-request-item__meta {
+  align-items: center;
+  color: var(--student-settings-muted);
+  display: inline-flex;
+  font-size: .76rem;
+  font-variant-numeric: tabular-nums;
+  gap: 4px;
+  margin-top: 2px;
 }
 
 [data-page="student-settings"] .profile-request-diff {
@@ -222,10 +287,23 @@
   }
 }
 
+@media (max-width: 680px) {
+  [data-page="student-settings"] .student-settings-masthead__mark {
+    display: none;
+  }
+}
+
 @media (max-width: 620px) {
   [data-page="student-settings"] .profile-request-grid,
+  [data-page="student-settings"] .profile-request-grid--names,
   [data-page="student-settings"] .profile-request-photo-row {
     grid-template-columns: 1fr;
+  }
+
+  [data-page="student-settings"] .profile-request-card__head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
   }
 
   [data-page="student-settings"] .profile-request-form__foot {

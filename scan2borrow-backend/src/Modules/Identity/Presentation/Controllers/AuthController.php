@@ -11,9 +11,11 @@ use App\Modules\Identity\Application\DTO\AuthenticationResult;
 use App\Modules\Identity\Application\Ports\AuthenticationServiceInterface;
 use App\Modules\Identity\Application\Services\CsrfService;
 use App\Modules\Identity\Application\Services\SessionService;
+use App\Modules\Guests\Domain\Ports\GuestIdentityProviderInterface;
 use App\Modules\Identity\Domain\Ports\UserRepositoryInterface;
 use App\Modules\Identity\Domain\Role;
 use App\Modules\Identity\Domain\SessionIdentity;
+use App\Modules\Preferences\Domain\Ports\ThemePreferenceRepositoryInterface;
 use InvalidArgumentException;
 
 
@@ -24,6 +26,8 @@ final readonly class AuthController
         private CsrfService $csrf,
         private AuthenticationServiceInterface $authentication,
         private ?UserRepositoryInterface $users = null,
+        private ?ThemePreferenceRepositoryInterface $themePreferences = null,
+        private ?GuestIdentityProviderInterface $guestIdentity = null,
     ) {
     }
 
@@ -90,12 +94,32 @@ final readonly class AuthController
     }
 
     /**
-     * @return array{authenticated: bool, csrf: string, user_id?: int, role?: string, name?: string, access_profile?: string}
+     * @return array{authenticated: bool, csrf: string, user_id?: int, role?: string, name?: string, access_profile?: string, theme_preference?: string}
      */
     private function sessionData(?SessionIdentity $identity): array
     {
         $csrfToken = $this->csrf->token();
         if ($identity === null) {
+            $guestId = $this->sessions->currentGuestId();
+            if ($guestId !== null) {
+                $guest = $this->guestIdentity?->current();
+                $guestData = [
+                    'authenticated' => true,
+                    'csrf' => $csrfToken,
+                    'user_id' => $guestId,
+                    'role' => Role::GUEST->value,
+                ];
+                $guestName = trim($guest?->name() ?? '');
+                if ($guestName !== '') {
+                    $guestData['name'] = $guestName;
+                }
+                if ($this->themePreferences !== null) {
+                    $guestData['theme_preference'] = $this->themePreferences->getVisitorTheme($guestId)->value;
+                }
+
+                return $guestData;
+            }
+
             return ['authenticated' => false, 'csrf' => $csrfToken];
         }
 
@@ -117,6 +141,10 @@ final readonly class AuthController
         if (in_array($identity->role(), [Role::ADMIN, Role::LIBRARIAN], true)
             && $identity->accessProfile() !== null) {
             $data['access_profile'] = $identity->accessProfile()->value;
+        }
+
+        if ($this->themePreferences !== null) {
+            $data['theme_preference'] = $this->themePreferences->getUserTheme($identity->userId())->value;
         }
 
         return $data;

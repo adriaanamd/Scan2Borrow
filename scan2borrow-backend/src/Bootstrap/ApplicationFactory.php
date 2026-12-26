@@ -69,6 +69,9 @@ use App\Modules\Notifications\Application\Services\BorrowerContactNotificationSe
 use App\Modules\Notifications\Application\Services\BorrowerNotificationService;
 use App\Modules\Notifications\Infrastructure\Persistence\PdoCirculationNotificationRepository;
 use App\Modules\Notifications\Infrastructure\Persistence\PdoContactNotificationDeliveryRepository;
+use App\Modules\Preferences\Infrastructure\Persistence\PdoThemePreferenceRepository;
+use App\Modules\Preferences\Presentation\Controllers\ThemePreferenceController;
+use App\Modules\Preferences\Presentation\Routing\ThemePreferenceRouteTable;
 use App\Modules\Profiles\Application\Services\LocalPhotoStorage;
 use App\Modules\Profiles\Application\Services\ProfileChangeRequestService;
 use App\Modules\Profiles\Application\Validators\ProfileChangeRequestValidator;
@@ -147,9 +150,12 @@ final class ApplicationFactory
             $csrf,
         );
         $guestVisitors = new PdoVisitorRegistrationRepository($pdo);
+        $guestIdentity = new PdoGuestIdentityProvider($sessions, $pdo);
+        $themePreferences = new PdoThemePreferenceRepository($pdo);
+        $themePreferenceController = new ThemePreferenceController($sessions, $csrf, $themePreferences);
         $userRepository = new PdoUserRepository($pdo);
         $authentication = new AuthenticationService($userRepository, $sessions, new PdoGuestIdentityRepository($pdo));
-        $authController = new AuthController($sessions, $csrf, $authentication, $userRepository);
+        $authController = new AuthController($sessions, $csrf, $authentication, $userRepository, $themePreferences, $guestIdentity);
         $auditRepository = new PdoAuditEventRepository($pdo);
         $bookRepository = new PdoBookRepository($pdo, $auditRepository);
         $bookController = new BookController(
@@ -243,7 +249,6 @@ final class ApplicationFactory
         $staffReservationController = new StaffReservationController($sessions, $csrf, $reservationService);
         $renewalController = new RenewalController($sessions, $csrf, $renewalService);
         $staffRenewalController = new StaffRenewalController($sessions, $csrf, $renewalRepository, $renewalApproval);
-        $guestIdentity = new PdoGuestIdentityProvider($sessions, $pdo);
         $guestBorrowing = new GuestBorrowingController(
             $guestIdentity,
             new GuestPortalService(new PdoGuestPortalRepository($pdo)),
@@ -296,6 +301,7 @@ final class ApplicationFactory
         $apiDocumentationController = new ApiDocumentationController($sessions, new ApiEndpointCatalog(), $accessPolicy);
         $apiRouter = new Router(array_merge(
             (new AuthRouteTable())->routes($authController),
+            (new ThemePreferenceRouteTable())->routes($themePreferenceController),
             (new RegistrationRouteTable())->routes($registration),
             (new BookRouteTable())->routes($bookController, $bookCopyController),
             (new RecommendationRouteTable())->routes($recommendationController),

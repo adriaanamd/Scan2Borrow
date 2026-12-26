@@ -19,6 +19,14 @@ describe('TeacherActivityComponent', () => {
     const fixture = TestBed.createComponent(TeacherActivityComponent);
     fixture.detectChanges();
     await fixture.whenStable();
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
     expect(apiMock.get).toHaveBeenCalledWith('/scan2borrow/api/teacher/activity', {});
+    expect(el.querySelector('.teacher-activity-page')).toBeTruthy();
+    expect(el.querySelector('.teacher-activity-page__content')).toBeTruthy();
+    expect(el.querySelector('.teacher-activity-masthead')).toBeTruthy();
+    expect(el.querySelector('.teacher-activity-panel')).toBeTruthy();
+    expect(el.querySelector('.student-library-page')).toBeNull();
+    expect(el.querySelector('.student-library-masthead')).toBeNull();
   });
 });

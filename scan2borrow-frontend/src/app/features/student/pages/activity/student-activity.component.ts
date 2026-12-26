@@ -10,21 +10,28 @@ import {
   selector: 'app-student-activity-page',
   imports: [AppShellComponent, ActivityTimelineComponent],
   template: `
-    <div [class]="role() === 'teacher' ? 'teacher-activity-page' : 'student-activity-page'">
+    <div [class]="isTeacher() ? 'teacher-activity-page' : 'student-activity-page'">
       <app-shell title="Activity Logs" [role]="role()">
-        <div class="student-library-page">
-          <div class="student-library-masthead">
+        <div [class]="isTeacher() ? 'teacher-activity-page__content' : 'student-library-page'">
+          <div [class]="isTeacher() ? 'teacher-activity-masthead' : 'student-library-masthead'">
             <div>
-              <div class="student-library-eyebrow">{{ role() === 'teacher' ? 'Faculty account' : 'Student account' }}</div>
-              <h2 class="mb-1">Activity Logs</h2>
-              <p class="text-muted mb-0">Recent borrowing, return, reservation, and account events.</p>
+              <div [class]="isTeacher() ? 'teacher-activity-eyebrow' : 'student-library-eyebrow'">
+                {{ isTeacher() ? 'Faculty account' : 'Student account' }}
+              </div>
+              <h2 [class]="isTeacher() ? 'teacher-activity-masthead__title' : 'mb-1'">Activity Logs</h2>
+              <p [class]="isTeacher() ? 'teacher-activity-masthead__description' : 'text-muted mb-0'">
+                Recent borrowing, return, reservation, and account events.
+              </p>
             </div>
+            @if (isTeacher()) {
+              <span class="teacher-activity-masthead__folio" aria-hidden="true">FACULTY</span>
+            }
           </div>
-          <section class="student-library-panel">
+          <section [class]="isTeacher() ? 'teacher-activity-panel' : 'student-library-panel'">
             <app-activity-timeline
               [rows]="rows()"
               [error]="error()"
-              classPrefix="borrower-activity"
+              [classPrefix]="isTeacher() ? 'teacher-activity' : 'borrower-activity'"
             />
           </section>
         </div>
@@ -36,6 +43,7 @@ export class StudentActivityComponent implements OnInit {
   private readonly api = inject(ApiClient);
 
   readonly role = input<'student' | 'teacher'>('student');
+  readonly isTeacher = () => this.role() === 'teacher';
   readonly rows = signal<ActivityRow[]>([]);
   readonly error = signal('');
 

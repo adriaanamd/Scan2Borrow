@@ -941,6 +941,155 @@ html[data-theme='dark'] .teacher-activity-page .activity-rec-cover {
   color: #ffffff;
 }
 
+/* Student Settings, Student Dashboard & Student Search Books dark mode fixes */
+html[data-theme='dark'] [data-page='student-settings'] {
+  --student-settings-surface: transparent;
+  --student-settings-panel: #111b2e;
+  --student-settings-deep: #eef3f9;
+  --student-settings-accent: var(--accent);
+  --student-settings-primary: #38bdf8;
+  --student-settings-rule: #243247;
+  --student-settings-muted: #94a3b8;
+  color: var(--text);
+}
+html[data-theme='dark'] [data-page='student-settings'] .profile-request-card,
+html[data-theme='dark'] [data-page='student-settings'] .profile-request-status {
+  background: var(--card);
+  border-color: var(--border);
+  color: var(--text);
+}
+html[data-theme='dark'] [data-page='student-settings'] .profile-request-card h3,
+html[data-theme='dark'] [data-page='student-settings'] .profile-request-status h3,
+html[data-theme='dark'] [data-page='student-settings'] .profile-request-grid .form-label,
+html[data-theme='dark'] [data-page='student-settings'] .profile-request-photo .form-label,
+html[data-theme='dark'] [data-page='student-settings'] .profile-request-item__title,
+html[data-theme='dark'] [data-page='student-settings'] .profile-request-lock {
+  color: var(--ink);
+}
+html[data-theme='dark'] [data-page='student-settings'] .profile-request-form__foot .btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0b1220;
+}
+html[data-theme='dark'] [data-page='student-settings'] .profile-request-form__foot .btn:hover,
+html[data-theme='dark'] [data-page='student-settings'] .profile-request-form__foot .btn:focus {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: #0b1220;
+}
+html[data-theme='dark'] [data-page='student-settings'] .profile-request-item {
+  background: #152137 !important;
+  border-color: var(--border) !important;
+}
+
+/* Student Dashboard hero, table header, links & stats */
+html[data-theme='dark'] .borrower-dashboard--student .student-dashboard__hero {
+  background: #0e213b !important;
+  border: 1px solid #243247 !important;
+  color: #eef3f9 !important;
+}
+html[data-theme='dark'] .borrower-dashboard--student .student-dashboard__hero h2,
+html[data-theme='dark'] .borrower-dashboard--student .student-dashboard__hero strong,
+html[data-theme='dark'] .borrower-dashboard--student .student-dashboard__hero .borrower-dashboard__hero-title {
+  color: #eef3f9 !important;
+}
+html[data-theme='dark'] .borrower-dashboard--student .student-dashboard__hero .text-muted,
+html[data-theme='dark'] .borrower-dashboard--student .student-dashboard__hero #borrower-meta {
+  color: rgba(238, 243, 249, 0.78) !important;
+}
+html[data-theme='dark'] .borrower-dashboard--student .student-dashboard__hero .btn-accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0b1220;
+}
+html[data-theme='dark'] .borrower-dashboard--student .student-dashboard__hero .btn-light {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #eef3f9;
+}
+html[data-theme='dark'] .borrower-dashboard--student .student-dashboard__hero .btn-light:hover,
+html[data-theme='dark'] .borrower-dashboard--student .student-dashboard__hero .btn-light:focus {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+html[data-theme='dark'] .borrower-dashboard--student .student-dashboard__table .table thead th {
+  background: #152137;
+  color: #cbd5e1;
+}
+html[data-theme='dark'] .borrower-dashboard--student .content a:not(.btn):not(.stat-card) {
+  color: #7dd3fc;
+}
+
+/* Student library surfaces & Search Books (OPAC) */
+html[data-theme='dark'] .student-library-page {
+  color: var(--text);
+}
+html[data-theme='dark'] .student-library-page .student-library-state strong {
+  color: var(--ink);
+}
+html[data-theme='dark'] .student-search-page .opac-shell,
+html[data-theme='dark'] .opac-shell {
+  --opac-accent: var(--accent);
+  --opac-accent-ink: #0b1220;
+  --opac-brand: #0e213b;
+  --opac-brand-2: #0369a1;
+  --opac-surface: #111b2e;
+  --opac-surface-soft: #152137;
+  --opac-border: #243247;
+  --opac-border-strong: #334660;
+  --opac-ink: #eef3f9;
+  --opac-muted: #94a3b8;
+  color: var(--text);
+}
+html[data-theme='dark'] .opac-reason-pill,
+html[data-theme='dark'] .opac-chip--category,
+html[data-theme='dark'] .opac-filter-chip,
+html[data-theme='dark'] .opac-search-bar__clear:hover,
+html[data-theme='dark'] .opac-filter-chip:hover {
+  background: #152137 !important;
+  border-color: var(--border-strong) !important;
+  color: #7dd3fc !important;
+}
+html[data-theme='dark'] .opac-drawer__author-link,
+html[data-theme='dark'] .opac-shelf-finder__value,
+html[data-theme='dark'] .opac-similar-item__title,
+html[data-theme='dark'] .opac-citation,
+html[data-theme='dark'] .opac-drawer__body h3,
+html[data-theme='dark'] .opac-drawer__body h4,
+html[data-theme='dark'] .opac-drawer__body p,
+html[data-theme='dark'] .opac-drawer__copy,
+html[data-theme='dark'] .opac-book-card__title,
+html[data-theme='dark'] .opac-list-card__title,
+html[data-theme='dark'] .opac-rec-card__title {
+  color: var(--ink) !important;
+}
+html[data-theme='dark'] .opac-drawer__author-link {
+  color: #7dd3fc !important;
+}
+html[data-theme='dark'] .student-search-page .opac-rec-panel,
+html[data-theme='dark'] .student-search-page .opac-facets,
+html[data-theme='dark'] .student-search-page .opac-book-card,
+html[data-theme='dark'] .student-search-page .opac-list-card,
+html[data-theme='dark'] .student-search-page .opac-empty-wrap,
+html[data-theme='dark'] .student-search-page .opac-rec-card {
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+html[data-theme='dark'] .student-search-page .opac-table thead th {
+  background: #152137;
+  border-bottom-color: var(--primary);
+  color: #7dd3fc;
+}
+html[data-theme='dark'] .student-search-page .opac-table tbody td {
+  border-color: var(--border);
+  color: var(--text);
+}
+html[data-theme='dark'] .student-search-page .opac-table tbody tr:hover {
+  --bs-table-hover-bg: rgba(56, 189, 248, 0.08);
+}
+
 /* Teacher dashboard hero readability in dark mode */
 html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__hero {
   background: var(--card) !important;

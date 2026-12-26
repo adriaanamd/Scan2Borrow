@@ -1,16 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { AuthService } from '../features/auth/services/auth.service.js';
-import { LoginPage } from '../features/auth/pages/login/login.page.js';
-import { RegistrationPage } from '../features/auth/pages/register/register.page.js';
-import { OtpPage } from '../features/auth/pages/otp/otp.page.js';
-import { GuestRegistrationPage } from '../features/auth/pages/guest-registration/guest-registration.page.js';
-import { GuestOtpPage } from '../features/auth/pages/guest-otp/guest-otp.page.js';
-import { ProfileOtpPage } from '../features/auth/pages/profile-otp/profile-otp.page.js';
-import { boot as bootGuestRegistration } from '../features/auth/pages/guest-registration/entry.js';
-import { boot as bootGuestOtp } from '../features/auth/pages/guest-otp/entry.js';
-import { boot as bootProfileOtp } from '../features/auth/pages/profile-otp/entry.js';
+import { AuthService } from '../../scan2borrow-frontend-vanilla/features/auth/services/auth.service.js';
+import { LoginPage } from '../../scan2borrow-frontend-vanilla/features/auth/pages/login/login.page.js';
+import { RegistrationPage } from '../../scan2borrow-frontend-vanilla/features/auth/pages/register/register.page.js';
+import { OtpPage } from '../../scan2borrow-frontend-vanilla/features/auth/pages/otp/otp.page.js';
+import { GuestRegistrationPage } from '../../scan2borrow-frontend-vanilla/features/auth/pages/guest-registration/guest-registration.page.js';
+import { GuestOtpPage } from '../../scan2borrow-frontend-vanilla/features/auth/pages/guest-otp/guest-otp.page.js';
+import { ProfileOtpPage } from '../../scan2borrow-frontend-vanilla/features/auth/pages/profile-otp/profile-otp.page.js';
+import { boot as bootGuestRegistration } from '../../scan2borrow-frontend-vanilla/features/auth/pages/guest-registration/entry.js';
+import { boot as bootGuestOtp } from '../../scan2borrow-frontend-vanilla/features/auth/pages/guest-otp/entry.js';
+import { boot as bootProfileOtp } from '../../scan2borrow-frontend-vanilla/features/auth/pages/profile-otp/entry.js';
 
 test('AuthService preserves borrower and staff login endpoints', async () => {
   const calls = [];
@@ -82,8 +82,8 @@ test('RegistrationPage preserves preselected role and details step', () => {
 });
 
 test('RegistrationPage loads student courses from the public catalog endpoint', () => {
-  const source = readFileSync(new URL('../features/auth/pages/register/register.page.js', import.meta.url), 'utf8');
-  const template = readFileSync(new URL('../features/auth/pages/register/register.html', import.meta.url), 'utf8');
+  const source = readFileSync(new URL('../../scan2borrow-frontend-vanilla/features/auth/pages/register/register.page.js', import.meta.url), 'utf8');
+  const template = readFileSync(new URL('../../scan2borrow-frontend-vanilla/features/auth/pages/register/register.html', import.meta.url), 'utf8');
   assert.equal(typeof RegistrationPage.prototype.loadCourses, 'function');
   assert.match(source, /\/scan2borrow\/api\/courses/);
   assert.match(source, /data\.courses/);
@@ -93,10 +93,10 @@ test('RegistrationPage loads student courses from the public catalog endpoint', 
 
 test('photo pages expose native camera fallbacks', () => {
   for (const template of [
-    '../features/auth/pages/register/register.html',
-    '../features/auth/pages/guest-registration/guest-registration.html',
-    '../features/guest/pages/borrow-request/borrow-request.html',
-    '../features/guest/pages/return/return.html',
+    '../../scan2borrow-frontend-vanilla/features/auth/pages/register/register.html',
+    '../../scan2borrow-frontend-vanilla/features/auth/pages/guest-registration/guest-registration.html',
+    '../../scan2borrow-frontend-vanilla/features/guest/pages/borrow-request/borrow-request.html',
+    '../../scan2borrow-frontend-vanilla/features/guest/pages/return/return.html',
   ]) {
     const source = readFileSync(new URL(template, import.meta.url), 'utf8');
     assert.match(source, /id="camera-file"[^>]*accept="image\/\*"[^>]*capture="user"/);
@@ -359,8 +359,8 @@ test('guest auth pages expose browser-loadable entry modules', () => {
 
 test('guest and profile OTP templates advertise the one-minute expiry', () => {
   for (const template of [
-    new URL('../features/auth/pages/guest-otp/guest-otp.html', import.meta.url),
-    new URL('../features/auth/pages/profile-otp/profile-otp.html', import.meta.url),
+    new URL('../../scan2borrow-frontend-vanilla/features/auth/pages/guest-otp/guest-otp.html', import.meta.url),
+    new URL('../../scan2borrow-frontend-vanilla/features/auth/pages/profile-otp/profile-otp.html', import.meta.url),
   ]) {
     const source = readFileSync(template, 'utf8');
     assert.match(source, /1:00/);

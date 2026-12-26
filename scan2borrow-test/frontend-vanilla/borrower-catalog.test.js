@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { BorrowerSearchPage } from '../app/shared/pages/borrower-search.page.js';
+import { BorrowerSearchPage } from '../../scan2borrow-frontend-vanilla/app/shared/pages/borrower-search.page.js';
 
-const root = path.resolve('frontend');
+const root = path.resolve('scan2borrow-frontend-vanilla');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 
 test('borrower catalog templates expose recommendations and an all-books pager', () => {

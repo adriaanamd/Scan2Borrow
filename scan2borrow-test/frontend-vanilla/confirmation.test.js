@@ -6,8 +6,8 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const testsDirectory = path.dirname(fileURLToPath(import.meta.url));
-const servicePath = path.resolve(testsDirectory, '..', 'assets', 'js', 'core', 'confirmation.js');
-const stylePath = path.resolve(testsDirectory, '..', 'assets', 'css', 'style.css');
+const servicePath = path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla', 'assets', 'js', 'core', 'confirmation.js');
+const stylePath = path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla', 'assets', 'css', 'style.css');
 
 class FakeElement {
   constructor(tagName) {
@@ -205,7 +205,7 @@ function htmlFiles(rootDirectory) {
 }
 
 test('session templates load confirmation before the navbar', () => {
-  const templateRoot = path.resolve(testsDirectory, '..');
+  const templateRoot = path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla');
   const templates = htmlFiles(path.join(templateRoot, 'features'));
 
   for (const template of templates) {

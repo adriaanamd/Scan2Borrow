@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { BulkBorrowCart } from "../app/core/models/bulk-borrow-cart.js";
+import { BulkBorrowCart } from "../../scan2borrow-frontend-vanilla/app/core/models/bulk-borrow-cart.js";
 
 test("repeated scans merge into one title line and retain barcodes", () => {
   const cart = new BulkBorrowCart();

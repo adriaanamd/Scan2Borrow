@@ -5,13 +5,13 @@ import {
   bootDocument,
   pageNameFromDocument,
   registerPage,
-} from '../app/bootstrap/page-registry.js';
+} from '../../scan2borrow-frontend-vanilla/app/bootstrap/page-registry.js';
 import {
   clear,
   optionalElement,
   requiredElement,
   setText,
-} from '../app/core/utils/dom.js';
+} from '../../scan2borrow-frontend-vanilla/app/core/utils/dom.js';
 
 test('page name comes from the body marker', () => {
   const document = { body: { dataset: { appPage: 'student-dashboard' } } };
@@ -74,7 +74,7 @@ test('requiredElement reports its missing selector', () => {
 
 test('role bootstrap entrypoints export boot', async () => {
   for (const name of ['auth-page', 'student-page', 'teacher-page', 'staff-page', 'guest-page']) {
-    const entrypoint = await import('../app/bootstrap/' + name + '.js');
+    const entrypoint = await import('../../scan2borrow-frontend-vanilla/app/bootstrap/' + name + '.js');
     assert.equal(typeof entrypoint.boot, 'function', name);
   }
 });

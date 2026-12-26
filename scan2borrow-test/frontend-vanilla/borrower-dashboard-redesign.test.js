@@ -4,7 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../scan2borrow-frontend-vanilla');
 const read = (relative) => fs.readFileSync(path.join(root, relative), 'utf8');
 
 test('student and teacher dashboards expose their redesign scopes and shared stylesheet', () => {

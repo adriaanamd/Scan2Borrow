@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ProfileChangeRequestService } from '../features/staff/services/profile-change-request.service.js';
-import { AdminStaffPage } from '../features/staff/pages/admin-staff/admin-staff.page.js';
+import { ProfileChangeRequestService } from '../../scan2borrow-frontend-vanilla/features/staff/services/profile-change-request.service.js';
+import { AdminStaffPage } from '../../scan2borrow-frontend-vanilla/features/staff/pages/admin-staff/admin-staff.page.js';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'features', 'staff', 'pages', 'admin-staff');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../scan2borrow-frontend-vanilla', 'features', 'staff', 'pages', 'admin-staff');
 
 test('admin profile service preserves review endpoints and note payload', async () => {
   const calls = [];

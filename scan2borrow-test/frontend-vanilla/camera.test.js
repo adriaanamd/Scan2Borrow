@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CameraCaptureComponent } from '../app/shared/components/camera-capture/camera-capture.component.js';
+import { CameraCaptureComponent } from '../../scan2borrow-frontend-vanilla/app/shared/components/camera-capture/camera-capture.component.js';
 
 test('CameraCaptureComponent preserves user camera constraints and JPEG capture flow', async () => {
   let constraints;

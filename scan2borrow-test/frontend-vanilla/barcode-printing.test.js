@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CopyPanelComponent } from '../features/staff/components/copy-panel/copy-panel.component.js';
-import { BarcodePrintPage } from '../features/staff/pages/barcodes/barcodes.page.js';
+import { CopyPanelComponent } from '../../scan2borrow-frontend-vanilla/features/staff/components/copy-panel/copy-panel.component.js';
+import { BarcodePrintPage } from '../../scan2borrow-frontend-vanilla/features/staff/pages/barcodes/barcodes.page.js';
 
 const testsDirectory = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(testsDirectory, '..');
+const root = path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla');
 const inventoryTemplate = path.join(root, 'features', 'staff', 'pages', 'inventory', 'inventory.html');
 const printTemplate = path.join(root, 'features', 'staff', 'pages', 'barcodes', 'barcodes.html');
 const printController = path.join(root, 'features', 'staff', 'pages', 'barcodes', 'barcodes.page.js');

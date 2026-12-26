@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { StaffBookReportService } from '../features/staff/services/book-report.service.js';
+import { StaffBookReportService } from '../../scan2borrow-frontend-vanilla/features/staff/services/book-report.service.js';
 
 test('StaffBookReportService loads one title report with the title ID query', async () => {
   const calls = [];

@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BorrowerActivityPage } from '../app/shared/pages/borrower-activity.page.js';
+import { BorrowerActivityPage } from '../../scan2borrow-frontend-vanilla/app/shared/pages/borrower-activity.page.js';
 
 const testsDirectory = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(testsDirectory, '..');
+const root = path.resolve(testsDirectory, '../../scan2borrow-frontend-vanilla');
 
 function read(relativePath) {
   return fs.readFileSync(path.join(root, relativePath), 'utf8');

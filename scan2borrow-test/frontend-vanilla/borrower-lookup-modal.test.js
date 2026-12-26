@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BorrowerLookupModal } from '../features/staff/components/borrower-lookup-modal/borrower-lookup-modal.component.js';
+import { BorrowerLookupModal } from '../../scan2borrow-frontend-vanilla/features/staff/components/borrower-lookup-modal/borrower-lookup-modal.component.js';
 
 function borrowerLookupFixture() {
   const nodes = {};

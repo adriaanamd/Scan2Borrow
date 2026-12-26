@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const root = path.resolve('frontend');
+const root = path.resolve('scan2borrow-frontend-vanilla');
 const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), 'utf8');
 
 test('student and teacher dashboards expose the self-service reservation mount', () => {

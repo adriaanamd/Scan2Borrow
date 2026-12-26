@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CopyHistoryPage } from '../features/staff/pages/copy-history/copy-history.page.js';
+import { CopyHistoryPage } from '../../scan2borrow-frontend-vanilla/features/staff/pages/copy-history/copy-history.page.js';
 
 class Element {
   constructor() {
@@ -62,7 +62,7 @@ test('copy history page requests a barcode and renders safe event text', async (
 });
 
 test('copy history page template and styles keep the dedicated staff surface contract', () => {
-  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../scan2borrow-frontend-vanilla');
   const template = fs.readFileSync(path.join(root, 'features/staff/pages/copy-history/copy-history.html'), 'utf8');
   const styles = fs.readFileSync(path.join(root, 'features/staff/pages/copy-history/copy-history.css'), 'utf8');
   assert.match(template, /data-app-page="staff-copy-history"/);

@@ -6,7 +6,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const testDirectory = path.dirname(fileURLToPath(import.meta.url));
-const navbarPath = path.resolve(testDirectory, '..', 'assets', 'js', 'core', 'app-navbar.js');
+const navbarPath = path.resolve(testDirectory, '../../scan2borrow-frontend-vanilla', 'assets', 'js', 'core', 'app-navbar.js');
 const navbarSource = fs.readFileSync(navbarPath, 'utf8');
 
 function loadNavbar(window, document) {

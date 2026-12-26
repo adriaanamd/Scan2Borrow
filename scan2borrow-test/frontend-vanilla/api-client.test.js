@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ApiError } from '../app/core/api/api-error.js';
-import { ApiClient } from '../app/core/api/api-client.js';
-import { createPageContext } from '../app/bootstrap/page-context.js';
+import { ApiError } from '../../scan2borrow-frontend-vanilla/app/core/api/api-error.js';
+import { ApiClient } from '../../scan2borrow-frontend-vanilla/app/core/api/api-client.js';
+import { createPageContext } from '../../scan2borrow-frontend-vanilla/app/bootstrap/page-context.js';
 
 test('ApiError preserves HTTP status and compatibility payload', () => {
   const error = new ApiError('Denied', {

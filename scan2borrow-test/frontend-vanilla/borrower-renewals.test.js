@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { RenewalService } from '../app/core/services/renewal.service.js';
-import { RenewalModalComponent } from '../app/shared/components/renewal-modal/renewal-modal.component.js';
-import { StudentDashboardPage } from '../features/student/pages/dashboard/student-dashboard.page.js';
-import { TeacherDashboardPage } from '../features/teacher/pages/dashboard/teacher-dashboard.page.js';
+import { RenewalService } from '../../scan2borrow-frontend-vanilla/app/core/services/renewal.service.js';
+import { RenewalModalComponent } from '../../scan2borrow-frontend-vanilla/app/shared/components/renewal-modal/renewal-modal.component.js';
+import { StudentDashboardPage } from '../../scan2borrow-frontend-vanilla/features/student/pages/dashboard/student-dashboard.page.js';
+import { TeacherDashboardPage } from '../../scan2borrow-frontend-vanilla/features/teacher/pages/dashboard/teacher-dashboard.page.js';
 
-const root = path.resolve('frontend');
+const root = path.resolve('scan2borrow-frontend-vanilla');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 
 test('renewal service uses the role-specific borrower endpoint', async () => {

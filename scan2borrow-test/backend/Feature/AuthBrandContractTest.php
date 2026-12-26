@@ -6,6 +6,7 @@ namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
 use Tests\Support\FrontendPagePaths;
+use Tests\Support\ProjectPaths;
 
 final class AuthBrandContractTest extends TestCase
 {
@@ -23,7 +24,7 @@ final class AuthBrandContractTest extends TestCase
 
     public function testCentralAuthBrandOwnsTheSharedIdentityMarkup(): void
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'js' . DIRECTORY_SEPARATOR . 'core' . DIRECTORY_SEPARATOR . 'auth-brand.js';
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'js' . DIRECTORY_SEPARATOR . 'core' . DIRECTORY_SEPARATOR . 'auth-brand.js';
         $source = (string) file_get_contents($path);
 
         self::assertStringContainsString('class AuthBrand', $source);

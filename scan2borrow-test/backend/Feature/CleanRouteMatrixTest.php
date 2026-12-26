@@ -6,14 +6,13 @@ namespace Tests\Feature;
 
 use App\Shared\Presentation\Routing\PageRouteTable;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ProjectPaths;
 
 final class CleanRouteMatrixTest extends TestCase
 {
     public function testMatrixRecordsCanonicalOwnershipAndRetiredTrees(): void
     {
-        $matrixPath = dirname(__DIR__, 3)
-            . DIRECTORY_SEPARATOR . 'frontend'
-            . DIRECTORY_SEPARATOR . 'parity'
+        $matrixPath = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'parity'
             . DIRECTORY_SEPARATOR . 'page-matrix.md';
         $matrix = (string) file_get_contents($matrixPath);
 
@@ -27,9 +26,7 @@ final class CleanRouteMatrixTest extends TestCase
 
     public function testEveryCurrentRouteIsListedInTheFrontendMatrix(): void
     {
-        $matrixPath = dirname(__DIR__, 3)
-            . DIRECTORY_SEPARATOR . 'frontend'
-            . DIRECTORY_SEPARATOR . 'parity'
+        $matrixPath = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'parity'
             . DIRECTORY_SEPARATOR . 'page-matrix.md';
         self::assertFileExists($matrixPath);
 
@@ -52,7 +49,7 @@ final class CleanRouteMatrixTest extends TestCase
 
     public function testAllExtractedPageRoutesHaveExplicitPolicies(): void
     {
-        $table = new PageRouteTable(dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend');
+        $table = new PageRouteTable(ProjectPaths::vanillaFrontend());
 
         foreach (['/login', '/register'] as $path) {
             self::assertTrue($table->forPath($path)->isPublic());

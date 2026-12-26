@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ProjectPaths;
 
 final class CopyAuditSchemaContractTest extends TestCase
 {
@@ -28,7 +29,7 @@ final class CopyAuditSchemaContractTest extends TestCase
 
     private function readSql(string $filename): string
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'sql' . DIRECTORY_SEPARATOR . $filename;
+        $path = ProjectPaths::sql() . DIRECTORY_SEPARATOR . $filename;
         $contents = file_get_contents($path);
         self::assertIsString($contents);
 

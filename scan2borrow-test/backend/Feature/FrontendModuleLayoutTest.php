@@ -6,16 +6,13 @@ namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
 use Tests\Support\FrontendPagePaths;
+use Tests\Support\ProjectPaths;
 
 final class FrontendModuleLayoutTest extends TestCase
 {
     public function testBootstrapFixtureUsesOnePageMarkerAndModuleEntry(): void
     {
-        $path = dirname(__DIR__, 3)
-            . DIRECTORY_SEPARATOR . 'frontend'
-            . DIRECTORY_SEPARATOR . 'tests'
-            . DIRECTORY_SEPARATOR . 'fixtures'
-            . DIRECTORY_SEPARATOR . 'student-dashboard.html';
+        $path = ProjectPaths::tests('frontend-vanilla', 'fixtures', 'student-dashboard.html');
         self::assertFileExists($path);
 
         $source = (string) file_get_contents($path);
@@ -25,11 +22,11 @@ final class FrontendModuleLayoutTest extends TestCase
 
     public function testAngularLikeFrontendBoundariesExist(): void
     {
-        $root = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR;
+        $root = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR;
 
         self::assertDirectoryExists($root . 'app');
         self::assertDirectoryExists($root . 'features');
-        self::assertDirectoryExists($root . 'tests');
+        self::assertDirectoryExists(ProjectPaths::tests('frontend-vanilla'));
     }
 
     public function testCanonicalPagesExposeOneFeatureModuleAndNoLegacyPageControllers(): void

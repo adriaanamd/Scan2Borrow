@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ProjectPaths;
 
 final class BorrowerBrowserParityTest extends TestCase
 {
@@ -24,7 +25,7 @@ final class BorrowerBrowserParityTest extends TestCase
 
     public function testStudentDashboardKeepsBrowserInteractionHooks(): void
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'student' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'dashboard' . DIRECTORY_SEPARATOR . 'student-dashboard.page.js';
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'student' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'dashboard' . DIRECTORY_SEPARATOR . 'student-dashboard.page.js';
         self::assertFileExists($path);
         $script = file_get_contents($path);
         self::assertIsString($script);
@@ -44,7 +45,7 @@ final class BorrowerBrowserParityTest extends TestCase
             ['borrowers/borrowers.html', 'staff-borrowers', 'borrowers/entry.js', ['Borrowers', 'name="search"']],
             ['borrower-detail/borrower-detail.html', 'staff-borrower-detail', 'borrower-detail/entry.js', ['Borrower Details', 'borrower-history', 'change-photo']],
         ] as [$relativePath, $pageName, $entry, $markers]) {
-            $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
+            $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
             self::assertFileExists($path);
             $html = file_get_contents($path);
             self::assertIsString($html);
@@ -56,7 +57,7 @@ final class BorrowerBrowserParityTest extends TestCase
 
     public function testBorrowerServicePreservesPhotoPermissionAndNotificationBoundaries(): void
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'services' . DIRECTORY_SEPARATOR . 'borrower.service.js';
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'services' . DIRECTORY_SEPARATOR . 'borrower.service.js';
         $script = file_get_contents($path);
         self::assertIsString($script);
         foreach (['/api/staff/borrowers', '/api/staff/borrower', '/api/staff/borrower/photo', 'photo_data', '/api/staff/notify'] as $marker) self::assertStringContainsString($marker, $script);

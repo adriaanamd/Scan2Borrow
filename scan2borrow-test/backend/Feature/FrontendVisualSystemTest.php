@@ -6,6 +6,7 @@ namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
 use Tests\Support\FrontendPagePaths;
+use Tests\Support\ProjectPaths;
 
 final class FrontendVisualSystemTest extends TestCase
 {
@@ -166,7 +167,7 @@ final class FrontendVisualSystemTest extends TestCase
 
     private function read(string $relativePath): string
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
+        $path = ProjectPaths::root(str_starts_with($relativePath, 'frontend/') ? 'scan2borrow-frontend-vanilla/' . substr($relativePath, 9) : $relativePath);
         $source = file_get_contents($path);
         self::assertIsString($source);
 
@@ -177,9 +178,7 @@ final class FrontendVisualSystemTest extends TestCase
     private function canonicalPages(): array
     {
         return array_map(
-            static fn (string $relativePath): string => dirname(__DIR__, 3)
-                . DIRECTORY_SEPARATOR . 'frontend'
-                . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath),
+            static fn (string $relativePath): string => ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath),
             FrontendPagePaths::all(),
         );
     }

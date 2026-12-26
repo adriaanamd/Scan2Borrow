@@ -6,6 +6,7 @@ namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
 use Tests\Support\FrontendPagePaths;
+use Tests\Support\ProjectPaths;
 
 final class BorrowerPagesParityTest extends TestCase
 {
@@ -39,7 +40,7 @@ final class BorrowerPagesParityTest extends TestCase
             'id="borrow-error"',
             'Borrow Now',
         ]);
-        $script = file_get_contents(dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'app' . DIRECTORY_SEPARATOR . 'shared' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'borrower-search.page.js');
+        $script = file_get_contents(ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'app' . DIRECTORY_SEPARATOR . 'shared' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'borrower-search.page.js');
         self::assertIsString($script);
         foreach (['book-card-shell', 'book-face-front', 'book-face-back', 'body.append("action", "borrow")', 'body.append("csrf"'] as $marker) {
             self::assertStringContainsString($marker, $script);
@@ -48,7 +49,7 @@ final class BorrowerPagesParityTest extends TestCase
 
     public function testCanonicalStudentSearchUsesFeatureOwnedModule(): void
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'student' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'search' . DIRECTORY_SEPARATOR . 'search.html';
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'student' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'search' . DIRECTORY_SEPARATOR . 'search.html';
         self::assertFileExists($path);
         $html = file_get_contents($path);
         self::assertIsString($html);
@@ -93,7 +94,7 @@ final class BorrowerPagesParityTest extends TestCase
             'class="no-print',
             'window.print()',
         ]);
-        $script = file_get_contents(dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'student' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'receipt' . DIRECTORY_SEPARATOR . 'receipt.page.js');
+        $script = file_get_contents(ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'student' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'receipt' . DIRECTORY_SEPARATOR . 'receipt.page.js');
         self::assertIsString($script);
         foreach (['Transaction', 'Accession Number', 'Validity of the Book'] as $marker) {
             self::assertStringContainsString($marker, $script);
@@ -107,7 +108,7 @@ final class BorrowerPagesParityTest extends TestCase
             ['receipt/receipt.html', 'student-receipt', 'frontend/features/student/pages/receipt/receipt.page.js', ['Borrowing Receipt', 'class="no-print', 'window.print()']],
         ];
         foreach ($pages as [$relativePath, $pageName, $modulePath, $markers]) {
-            $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'student' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . $relativePath;
+            $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'student' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . $relativePath;
             self::assertFileExists($path);
             $html = file_get_contents($path);
             self::assertIsString($html);
@@ -121,7 +122,7 @@ final class BorrowerPagesParityTest extends TestCase
 
     public function testStudentAndTeacherCirculationPagesUseRoleOwnedModules(): void
     {
-        $root = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features';
+        $root = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features';
         $studentSearch = (string) file_get_contents($root . DIRECTORY_SEPARATOR . 'student' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'search' . DIRECTORY_SEPARATOR . 'search.html');
         $studentHistory = (string) file_get_contents($root . DIRECTORY_SEPARATOR . 'student' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'history' . DIRECTORY_SEPARATOR . 'history.html');
         $teacherBorrow = (string) file_get_contents($root . DIRECTORY_SEPARATOR . 'teacher' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'borrow' . DIRECTORY_SEPARATOR . 'borrow.html');

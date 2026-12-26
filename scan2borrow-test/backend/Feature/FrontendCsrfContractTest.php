@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ProjectPaths;
 
 final class FrontendCsrfContractTest extends TestCase
 {
@@ -41,7 +42,7 @@ final class FrontendCsrfContractTest extends TestCase
 
     private function read(string $relativePath): string
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
+        $path = ProjectPaths::root(str_starts_with($relativePath, 'frontend/') ? 'scan2borrow-frontend-vanilla/' . substr($relativePath, 9) : $relativePath);
         self::assertFileExists($path);
         $source = file_get_contents($path);
         self::assertIsString($source);

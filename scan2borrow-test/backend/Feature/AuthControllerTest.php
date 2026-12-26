@@ -57,7 +57,12 @@ final class AuthControllerTest extends TestCase
         self::assertSame(
             [
                 'ok' => true,
-                'data' => ['authenticated' => true, 'user_id' => 33, 'role' => 'teacher'],
+                'data' => [
+                    'authenticated' => true,
+                    'csrf' => (new CsrfService($this->store))->token(),
+                    'user_id' => 33,
+                    'role' => 'teacher',
+                ],
             ],
             json_decode($response->toString(), true, 512, JSON_THROW_ON_ERROR),
         );
@@ -75,6 +80,7 @@ final class AuthControllerTest extends TestCase
                 'ok' => true,
                 'data' => [
                     'authenticated' => true,
+                    'csrf' => (new CsrfService($this->store))->token(),
                     'user_id' => 37,
                     'role' => 'admin',
                     'access_profile' => 'library_aide',
@@ -96,6 +102,7 @@ final class AuthControllerTest extends TestCase
                 'ok' => true,
                 'data' => [
                     'authenticated' => true,
+                    'csrf' => (new CsrfService($this->store))->token(),
                     'user_id' => 38,
                     'role' => 'student',
                     'name' => 'Claire Abad',
@@ -126,6 +133,7 @@ final class AuthControllerTest extends TestCase
                 'ok' => true,
                 'data' => [
                     'authenticated' => true,
+                    'csrf' => (new CsrfService($this->store))->token(),
                     'user_id' => 39,
                     'role' => 'student',
                     'name' => 'Ada Lovelace',

@@ -44,7 +44,7 @@ final class PageRouteTableTest extends TestCase
         $table = new PageRouteTable(ProjectPaths::vanillaFrontend());
         foreach (['/login', '/register', '/verify-otp', '/student/dashboard', '/student/search', '/student/activity', '/teacher/dashboard', '/teacher/borrow', '/teacher/history', '/teacher/activity', '/staff/dashboard', '/staff/books', '/staff/copy-history', '/staff/circulation', '/staff/barcodes/print', '/guest/dashboard', '/guest/registration', '/guest/receipt', '/admin/api-docs'] as $path) {
             $template = $table->forPath($path)->templatePath();
-            self::assertStringContainsString(DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR, $template, $path);
+            self::assertStringContainsString(DIRECTORY_SEPARATOR . 'scan2borrow-frontend-vanilla' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR, $template, $path);
             self::assertFileExists($template, $path);
         }
     }

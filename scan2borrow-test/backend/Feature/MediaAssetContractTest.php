@@ -53,9 +53,9 @@ final class MediaAssetContractTest extends TestCase
 
     public function testGuestRequestInlinePhotoHandlersUseTheSharedResolver(): void
     {
-        $path = FrontendPagePaths::path('staff-guest-requests');
+        $path = ProjectPaths::vanillaFrontend('features/staff/pages/guest-requests/guest-requests.page.js');
         $source = (string) file_get_contents($path);
 
-        self::assertStringContainsString('Scan2BorrowMedia.resolve', $source);
+        self::assertStringContainsString('Scan2BorrowMedia?.resolve', $source);
     }
 }

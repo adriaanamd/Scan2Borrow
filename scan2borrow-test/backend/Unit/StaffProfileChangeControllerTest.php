@@ -58,7 +58,7 @@ final class StaffProfileChangeControllerTest extends TestCase
     }
 
     /** @param array<string, mixed> $body */
-    private function request(string $method, string $uri, array $body): ServerRequest
+    private function request(string $method, string $uri, array $body = []): ServerRequest
     {
         $_SERVER['REQUEST_METHOD'] = $method;
         $_SERVER['REQUEST_URI'] = $uri;

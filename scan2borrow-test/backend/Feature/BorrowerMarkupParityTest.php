@@ -26,7 +26,7 @@ final class BorrowerMarkupParityTest extends TestCase
         'id="successTxnCode"',
         'id="successReceiptLink"',
         'Book Capacity',
-        'Achievements',
+        'Recent Activity',
         'Recommended for You',
     ];
 

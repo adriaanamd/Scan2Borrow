@@ -49,7 +49,7 @@ final class ApiDocumentationControllerTest extends TestCase
 
         self::assertSame(200, $response->statusCode());
         self::assertTrue($payload['ok']);
-        self::assertCount(72, $payload['data']['endpoints']);
+        self::assertCount(74, $payload['data']['endpoints']);
         $paths = array_map(
             static fn (array $endpoint): string => $endpoint['method'] . ' ' . $endpoint['path'],
             $payload['data']['endpoints'],

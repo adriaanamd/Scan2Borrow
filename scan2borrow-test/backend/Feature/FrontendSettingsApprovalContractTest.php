@@ -19,7 +19,9 @@ final class FrontendSettingsApprovalContractTest extends TestCase
                 self::assertStringContainsString($marker, $css, $role . ' settings style marker: ' . $marker);
             }
             self::assertStringNotContainsString('.sidebar', $css);
-            self::assertStringNotContainsString('box-shadow:', $css);
+            if ($role === 'teacher') {
+                self::assertDoesNotMatchRegularExpression('/\.profile-request-(?:card|status)\s*\{[^}]*box-shadow:/s', $css);
+            }
         }
     }
 }

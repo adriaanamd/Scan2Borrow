@@ -22,7 +22,7 @@ final class PdoAuditEventRepositoryTest extends TestCase
         $this->pdo->exec('CREATE TABLE users (id INTEGER PRIMARY KEY, firstname TEXT, lastname TEXT)');
         $this->pdo->exec('CREATE TABLE book_titles (id INTEGER PRIMARY KEY, title TEXT, author TEXT)');
         $this->pdo->exec('CREATE TABLE book_copies (id INTEGER PRIMARY KEY, title_id INTEGER, barcode TEXT, accession_no TEXT, floor_no TEXT, section_name TEXT, shelf_no TEXT, row_no TEXT, status TEXT, deleted_at TEXT)');
-        $this->pdo->exec('CREATE TABLE audit_events (id INTEGER PRIMARY KEY AUTOINCREMENT, copy_id INTEGER, actor_user_id INTEGER, event_type TEXT, from_status TEXT, to_status TEXT, reason TEXT, transaction_id INTEGER, borrowing_item_id INTEGER, print_batch_id INTEGER, metadata TEXT, occurred_at TEXT)');
+        $this->pdo->exec('CREATE TABLE audit_events (id INTEGER PRIMARY KEY AUTOINCREMENT, copy_id INTEGER, actor_user_id INTEGER, event_type TEXT, from_status TEXT, to_status TEXT, reason TEXT, transaction_id INTEGER, borrowing_item_id INTEGER, print_batch_id INTEGER, legacy_source TEXT, metadata TEXT, occurred_at TEXT)');
         $this->pdo->exec("INSERT INTO users (id, firstname, lastname) VALUES (7, 'Ada', 'Lovelace')");
         $this->pdo->exec("INSERT INTO book_titles (id, title, author) VALUES (3, 'Clean Code', 'Robert Martin')");
         $this->pdo->exec("INSERT INTO book_copies (id, title_id, barcode, accession_no, floor_no, section_name, shelf_no, row_no, status) VALUES (12, 3, 'BC-12', 'ACC-12', '2', 'IT', 'A1', '3', 'Lost')");

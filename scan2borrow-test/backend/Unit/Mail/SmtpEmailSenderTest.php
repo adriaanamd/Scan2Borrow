@@ -12,6 +12,10 @@ final class SmtpEmailSenderTest extends TestCase
 {
     public function testConfiguredRequiresGmailCredentials(): void
     {
+        if (!class_exists(\PHPMailer\PHPMailer\PHPMailer::class)) {
+            self::markTestSkipped('Optional PHPMailer dependency is not installed in this environment.');
+        }
+
         $this->withEnvironment([
             'MAIL_USERNAME' => 'mailer@example.test',
             'MAIL_PASSWORD' => 'app-password',

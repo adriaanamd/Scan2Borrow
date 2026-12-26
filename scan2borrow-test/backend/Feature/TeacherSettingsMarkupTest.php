@@ -39,7 +39,7 @@ final class TeacherSettingsMarkupTest extends TestCase
     {
         $pages = [
             ['frontend/features/teacher/pages/dashboard/dashboard.html', 'teacher-dashboard', 'frontend/features/teacher/pages/dashboard/teacher-dashboard.page.js', ['Teacher Card', 'name="due_date"', 'data-scan-target="book_barcode"']],
-            ['frontend/features/teacher/pages/settings/settings.html', 'teacher-settings', 'frontend/features/teacher/pages/settings/teacher-settings.page.js', ['id="student-settings-form"', 'data-navbar-role="teacher"']],
+            ['frontend/features/teacher/pages/settings/settings.html', 'teacher-settings', 'frontend/features/teacher/pages/settings/teacher-settings.page.js', ['id="teacher-settings-form"', 'data-navbar-role="teacher"']],
         ];
         foreach ($pages as [$relativePath, $pageName, $module, $markers]) {
             $html = $this->read($relativePath);

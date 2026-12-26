@@ -79,7 +79,7 @@ final class BorrowerPagesParityTest extends TestCase
             'Fine Risk Prediction',
             'Subject Expertise',
             'Teacher Profile',
-            'Smart Insights',
+            'Recent Activity',
             'name="due_date"',
             'Teachers can borrow books for up to',
             'data-scan-target="book_barcode"',

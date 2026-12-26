@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace Tests\Unit\Mail;
 
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ProjectPaths;
 
 final class GmailConfigurationDocumentationTest extends TestCase
 {
     public function testExampleContainsSafeGmailMailerConfiguration(): void
     {
-        $path = dirname(__DIR__, 4) . DIRECTORY_SEPARATOR . 'config' . DIRECTORY_SEPARATOR . '.env.example';
+        $path = ProjectPaths::config() . DIRECTORY_SEPARATOR . '.env.example';
         self::assertFileExists($path);
 
         $source = file_get_contents($path);
@@ -25,7 +26,7 @@ final class GmailConfigurationDocumentationTest extends TestCase
 
     public function testReadmeExplainsGmailAppPasswordAndRegistrationVerification(): void
     {
-        $source = file_get_contents(dirname(__DIR__, 4) . DIRECTORY_SEPARATOR . 'README.md');
+        $source = file_get_contents(ProjectPaths::root('README.md'));
         self::assertIsString($source);
         self::assertStringContainsString('Gmail', $source);
         self::assertStringContainsString('App Password', $source);

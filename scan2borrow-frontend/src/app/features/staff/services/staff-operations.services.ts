@@ -56,6 +56,9 @@ export class StaffDashboardService {
   notifications(): Promise<ApiPayload> {
     return this.api.get('/scan2borrow/api/staff/notifications', { action: 'pending_approvals' });
   }
+  returnApprovals(): Promise<ApiPayload> {
+    return this.api.get('/scan2borrow/api/staff/return-approvals', {});
+  }
 }
 
 @Injectable({ providedIn: 'root' })
@@ -64,23 +67,44 @@ export class InventoryService {
   listTitles(params: Record<string, string | number | boolean | null | undefined> = {}): Promise<ApiPayload> {
     return this.api.get('/scan2borrow/api/books', { action: 'list', ...params });
   }
-  createTitle(data: Record<string, unknown> = {}): Promise<ApiPayload> {
+  createTitle(data: FormData | Record<string, unknown> = {}): Promise<ApiPayload> {
+    if (data instanceof FormData) {
+      if (!data.has('action')) data.append('action', 'create_title');
+      return this.api.post('/scan2borrow/api/books', data);
+    }
     return this.api.post('/scan2borrow/api/books', { action: 'create_title', ...data });
   }
-  updateTitle(data: Record<string, unknown> = {}): Promise<ApiPayload> {
+  updateTitle(data: FormData | Record<string, unknown> = {}): Promise<ApiPayload> {
+    if (data instanceof FormData) {
+      if (!data.has('action')) data.append('action', 'update_title');
+      return this.api.post('/scan2borrow/api/books', data);
+    }
     return this.api.post('/scan2borrow/api/books', { action: 'update_title', ...data });
   }
   listCopies(titleId: number | string): Promise<ApiPayload> {
     return this.api.get('/scan2borrow/api/book-copies', { title_id: titleId });
   }
-  updateCopy(data: Record<string, unknown> = {}): Promise<ApiPayload> {
+  updateCopy(data: FormData | Record<string, unknown> = {}): Promise<ApiPayload> {
+    if (data instanceof FormData) {
+      if (!data.has('action')) data.append('action', 'update');
+      return this.api.post('/scan2borrow/api/book-copies', data);
+    }
     return this.api.post('/scan2borrow/api/book-copies', { action: 'update', ...data });
   }
   copyAction(action: string, ids: (number | string)[]): Promise<ApiPayload> {
-    return this.api.post('/scan2borrow/api/book-copies', { action, ids: ids.join(',') });
+    const body = new FormData();
+    body.append('action', action);
+    ids.forEach((id) => body.append('ids[]', String(id)));
+    return this.api.post('/scan2borrow/api/book-copies', body);
+  }
+  bulkTitleAction(action: 'archive' | 'restore' | 'delete', ids: (number | string)[]): Promise<ApiPayload> {
+    const body = new FormData();
+    body.append('action', action);
+    ids.forEach((id) => body.append('ids[]', String(id)));
+    return this.api.post('/scan2borrow/api/books', body);
   }
   archiveTitle(titleId: number | string): Promise<ApiPayload> {
-    return this.api.post('/scan2borrow/api/books', { action: 'archive', id: titleId });
+    return this.bulkTitleAction('archive', [titleId]);
   }
 }
 

@@ -583,6 +583,25 @@ html[data-theme='dark'] .circulation-approve:hover {
   background: #16a34a;
   border-color: #4ade80;
 }
+html[data-theme='dark'] .circulation-mode {
+  border-bottom-color: var(--border-strong);
+}
+html[data-theme='dark'] .circulation-mode__button {
+  color: var(--muted);
+}
+html[data-theme='dark'] .circulation-mode__button:hover {
+  color: var(--ink);
+}
+html[data-theme='dark'] .circulation-mode__button.is-active {
+  background: #0369a1;
+  color: #ffffff;
+}
+html[data-theme='dark'] .circulation-list-block {
+  border-top-color: var(--border-strong);
+}
+html[data-theme='dark'] .circulation-rule span:nth-child(3) {
+  background: #38bdf8;
+}
 
 /* Copy history & reports readability */
 html[data-theme='dark'] .copy-history-form input {

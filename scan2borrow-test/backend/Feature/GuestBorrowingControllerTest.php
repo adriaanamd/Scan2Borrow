@@ -15,6 +15,7 @@ use App\Modules\Guests\Domain\Ports\GuestBorrowingRepositoryInterface;
 use App\Modules\Guests\Domain\Ports\GuestPortalRepositoryInterface;
 use App\Modules\Guests\Domain\Ports\VisitorNotificationRepositoryInterface;
 use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
+use App\Shared\Application\Ports\TransactionManagerInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -69,6 +70,7 @@ final class GuestBorrowingControllerTest extends TestCase
     {
         $csrfToken = str_repeat('a', 64);
         $this->sessionStore->method('get')->willReturn($csrfToken);
+        $this->borrowingRepository->expects(self::once())->method('lockForBorrowing')->with(7, 12);
         $this->borrowingRepository->method('isBookAvailable')->willReturn(true);
         $this->borrowingRepository->method('activeCount')->willReturn(0);
         $this->borrowingRepository->method('createPending')->willReturn(['id' => 19, 'title' => 'Clean Code', 'due_date' => '2026-09-04']);
@@ -93,10 +95,17 @@ final class GuestBorrowingControllerTest extends TestCase
             public function current(): ?VisitorAccount { return $this->visitor; }
         };
 
+        $transactions = new class () implements TransactionManagerInterface {
+            public function transactional(callable $operation): mixed
+            {
+                return $operation();
+            }
+        };
+
         return new GuestBorrowingController(
             $identity,
             new GuestPortalService($this->portalRepository),
-            new GuestBorrowingService($this->borrowingRepository, $this->notificationRepository, 3),
+            new GuestBorrowingService($this->borrowingRepository, $this->notificationRepository, 3, $transactions),
             $csrf,
         );
     }

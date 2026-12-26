@@ -117,6 +117,7 @@ use App\Modules\Staff\Presentation\Routing\StaffRouteTable;
 use App\Shared\Application\Services\SystemClock;
 use App\Shared\Infrastructure\Database\DatabaseConfig;
 use App\Shared\Infrastructure\Database\PdoConnectionFactory;
+use App\Shared\Infrastructure\Database\PdoTransactionManager;
 use App\Shared\Presentation\Controllers\ApiDocumentationController;
 use App\Shared\Presentation\Controllers\PageController;
 use App\Shared\Presentation\Documentation\ApiEndpointCatalog;
@@ -252,7 +253,13 @@ final class ApplicationFactory
         $guestBorrowing = new GuestBorrowingController(
             $guestIdentity,
             new GuestPortalService(new PdoGuestPortalRepository($pdo)),
-            new GuestBorrowingService(new PdoGuestBorrowingRepository($pdo), new PdoVisitorNotificationRepository($pdo), 3, $contactNotifications),
+            new GuestBorrowingService(
+                new PdoGuestBorrowingRepository($pdo),
+                new PdoVisitorNotificationRepository($pdo),
+                3,
+                new PdoTransactionManager($pdo),
+                $contactNotifications,
+            ),
             $csrf,
         );
         $visitorDetails = new PdoVisitorDetailsRepository($pdo);

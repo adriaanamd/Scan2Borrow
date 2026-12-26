@@ -88,6 +88,7 @@ CREATE TABLE `users` (
     `password_hash` VARCHAR(255) DEFAULT NULL,   -- staff only; borrowers log in by barcode
     `photo`         MEDIUMTEXT   DEFAULT NULL,    -- ID photo stored as a base64 data URI
     `status`        ENUM('active','inactive') NOT NULL DEFAULT 'active',
+    `theme_preference` ENUM('light','dark') NOT NULL DEFAULT 'light',
     `borrowing_status` ENUM('active','inactive') NOT NULL DEFAULT 'active',
     `failed_attempts` INT NOT NULL DEFAULT 0,
     `locked_until` DATETIME DEFAULT NULL,
@@ -340,6 +341,7 @@ CREATE TABLE `visitors` (
     `verified_at` DATETIME NOT NULL,
     `registration_expires_at` DATE DEFAULT NULL,
     `account_status` ENUM('Active','Borrowing','Suspended','Expired') NOT NULL DEFAULT 'Active',
+    `theme_preference` ENUM('light','dark') NOT NULL DEFAULT 'light',
     `last_login_at` DATETIME DEFAULT NULL,
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     UNIQUE KEY `uq_visitor_id_barcode` (`id_barcode`),

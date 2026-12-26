@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="../../scan2borrow-backend/vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="../../scan2borrow-backend/vendor/autoload.php"
+         cacheDirectory="../../scan2borrow-backend/var/cache/phpunit"
+         colors="true"
+         failOnRisky="true"
+         failOnWarning="true">
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>Feature</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

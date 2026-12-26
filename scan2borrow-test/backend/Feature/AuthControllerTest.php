@@ -6,7 +6,7 @@ namespace Tests\Feature;
 
 use App\Modules\Identity\Application\Services\CsrfService;
 use App\Modules\Identity\Application\DTO\AuthenticationResult;
-use App\Modules\Identity\Application\Services\AuthenticationServiceInterface;
+use App\Modules\Identity\Application\Ports\AuthenticationServiceInterface;
 use App\Modules\Identity\Application\Services\SessionService;
 use App\Modules\Identity\Domain\Principal;
 use App\Modules\Identity\Domain\Role;

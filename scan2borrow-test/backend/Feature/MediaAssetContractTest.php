@@ -26,8 +26,7 @@ final class MediaAssetContractTest extends TestCase
     /** @dataProvider imageConsumerProvider */
     public function testImageConsumersUseTheSharedMediaResolver(string $script, string $page): void
     {
-        $root = ProjectPaths::root();
-        $scriptPath = $root . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $script);
+        $scriptPath = ProjectPaths::vanillaFrontend(str_replace('/', DIRECTORY_SEPARATOR, $script));
         $pageName = pathinfo($page, PATHINFO_FILENAME);
         $pagePath = FrontendPagePaths::path($pageName);
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ProjectPaths;
 
 final class SchemaContractTest extends TestCase
 {
@@ -81,7 +82,7 @@ final class SchemaContractTest extends TestCase
             'upgrade_return_approval.sql', 'upgrade_barcode_printing.sql', 'upgrade_copy_audit_trail.sql',
             'upgrade_profile_change_requests.sql', 'upgrade_approval_status_sync.sql', 'upgrade_search_recommendations.sql',
         ] as $filename) {
-            $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'sql' . DIRECTORY_SEPARATOR . $filename;
+            $path = ProjectPaths::sql() . DIRECTORY_SEPARATOR . $filename;
             self::assertFileExists($path, "Missing SQL migration or seed file: {$filename}");
             self::assertNotSame('', trim((string) file_get_contents($path)));
         }
@@ -133,7 +134,7 @@ final class SchemaContractTest extends TestCase
 
     private function readRoot(string $filename): string
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . $filename;
+        $path = ProjectPaths::root() . DIRECTORY_SEPARATOR . $filename;
         self::assertFileExists($path);
         $contents = file_get_contents($path);
         self::assertIsString($contents);
@@ -241,7 +242,7 @@ final class SchemaContractTest extends TestCase
 
     private function readSql(string $filename): string
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'sql' . DIRECTORY_SEPARATOR . $filename;
+        $path = ProjectPaths::sql() . DIRECTORY_SEPARATOR . $filename;
         self::assertFileExists($path);
         $contents = file_get_contents($path);
         self::assertIsString($contents);
@@ -251,7 +252,7 @@ final class SchemaContractTest extends TestCase
 
     private function readRootSql(string $filename): string
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . $filename;
+        $path = ProjectPaths::root() . DIRECTORY_SEPARATOR . $filename;
         self::assertFileExists($path);
         $contents = file_get_contents($path);
         self::assertIsString($contents);

@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ProjectPaths;
 
 final class SourceAccessTest extends TestCase
 {
     public function testApacheDeniesApplicationSourceDirectories(): void
     {
-        $htaccessPath = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . '.htaccess';
+        $htaccessPath = ProjectPaths::root('.htaccess');
         self::assertFileExists($htaccessPath);
 
         $rules = file_get_contents($htaccessPath);

@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ProjectPaths;
 
 final class TeacherBorrowHistoryRoutingTest extends TestCase
 {
     public function testTeacherPagesAreTeacherProtectedAndResolveToTeacherTemplates(): void
     {
-        $table = new \App\Shared\Presentation\Routing\PageRouteTable(dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend');
+        $table = new \App\Shared\Presentation\Routing\PageRouteTable(ProjectPaths::vanillaFrontend());
 
         self::assertSame(['teacher'], $table->forPath('/teacher/borrow')->allowedRoles());
         self::assertSame(['teacher'], $table->forPath('/teacher/history')->allowedRoles());
@@ -20,8 +21,8 @@ final class TeacherBorrowHistoryRoutingTest extends TestCase
 
     public function testTeacherApiAliasesReuseBorrowerHandlers(): void
     {
-        $bookRoutes = (string) file_get_contents(dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'src' . DIRECTORY_SEPARATOR . 'Modules' . DIRECTORY_SEPARATOR . 'Catalog' . DIRECTORY_SEPARATOR . 'Presentation' . DIRECTORY_SEPARATOR . 'Routing' . DIRECTORY_SEPARATOR . 'BookRouteTable.php');
-        $borrowerRoutes = (string) file_get_contents(dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'src' . DIRECTORY_SEPARATOR . 'Modules' . DIRECTORY_SEPARATOR . 'Circulation' . DIRECTORY_SEPARATOR . 'Presentation' . DIRECTORY_SEPARATOR . 'Routing' . DIRECTORY_SEPARATOR . 'BorrowerRouteTable.php');
+        $bookRoutes = (string) file_get_contents(ProjectPaths::backend('src') . DIRECTORY_SEPARATOR . 'Modules' . DIRECTORY_SEPARATOR . 'Catalog' . DIRECTORY_SEPARATOR . 'Presentation' . DIRECTORY_SEPARATOR . 'Routing' . DIRECTORY_SEPARATOR . 'BookRouteTable.php');
+        $borrowerRoutes = (string) file_get_contents(ProjectPaths::backend('src') . DIRECTORY_SEPARATOR . 'Modules' . DIRECTORY_SEPARATOR . 'Circulation' . DIRECTORY_SEPARATOR . 'Presentation' . DIRECTORY_SEPARATOR . 'Routing' . DIRECTORY_SEPARATOR . 'BorrowerRouteTable.php');
 
         self::assertStringContainsString("'/api/teacher/books'", $bookRoutes);
         self::assertStringContainsString("'/api/teacher/borrow/lookup'", $bookRoutes);

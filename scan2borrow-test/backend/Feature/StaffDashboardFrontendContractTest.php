@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ProjectPaths;
 
 final class StaffDashboardFrontendContractTest extends TestCase
 {
     public function testDashboardControllerRendersOverviewPayloadWithVanillaMethods(): void
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'dashboard' . DIRECTORY_SEPARATOR . 'staff-dashboard.page.js';
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'dashboard' . DIRECTORY_SEPARATOR . 'staff-dashboard.page.js';
         $source = (string) file_get_contents($path);
 
         foreach ([
@@ -42,7 +43,7 @@ final class StaffDashboardFrontendContractTest extends TestCase
 
     public function testTopBorrowersKeepsViewAllControlForShortRankings(): void
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'dashboard' . DIRECTORY_SEPARATOR . 'staff-dashboard.page.js';
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'dashboard' . DIRECTORY_SEPARATOR . 'staff-dashboard.page.js';
         $source = (string) file_get_contents($path);
 
         self::assertStringContainsString('toggle.hidden = !rows.length;', $source);
@@ -50,7 +51,7 @@ final class StaffDashboardFrontendContractTest extends TestCase
 
     public function testTopBorrowersViewAllOpensFullRankingModal(): void
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'dashboard' . DIRECTORY_SEPARATOR . 'staff-dashboard.page.js';
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'dashboard' . DIRECTORY_SEPARATOR . 'staff-dashboard.page.js';
         $source = (string) file_get_contents($path);
 
         self::assertStringContainsString('overview-borrowers-modal', $source);
@@ -60,7 +61,7 @@ final class StaffDashboardFrontendContractTest extends TestCase
 
     public function testPendingApprovalCountUpdatesTheVisibleDashboardControl(): void
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'dashboard' . DIRECTORY_SEPARATOR . 'staff-dashboard.page.js';
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'dashboard' . DIRECTORY_SEPARATOR . 'staff-dashboard.page.js';
         $source = (string) file_get_contents($path);
 
         self::assertStringContainsString('pending-approvals-count', $source);
@@ -69,7 +70,7 @@ final class StaffDashboardFrontendContractTest extends TestCase
 
     public function testFeatureOwnedStaffDashboardServicesPreservePollingAndApprovalBoundaries(): void
     {
-        $root = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff';
+        $root = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff';
         $dashboard = file_get_contents($root . DIRECTORY_SEPARATOR . 'services' . DIRECTORY_SEPARATOR . 'dashboard.service.js');
         $approval = file_get_contents($root . DIRECTORY_SEPARATOR . 'services' . DIRECTORY_SEPARATOR . 'approval.service.js');
         self::assertIsString($dashboard);
@@ -84,7 +85,7 @@ final class StaffDashboardFrontendContractTest extends TestCase
 
     public function testOverviewChartComponentPreservesNativeSvgBoundaries(): void
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'components' . DIRECTORY_SEPARATOR . 'overview-chart' . DIRECTORY_SEPARATOR . 'overview-chart.component.js';
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'components' . DIRECTORY_SEPARATOR . 'overview-chart' . DIRECTORY_SEPARATOR . 'overview-chart.component.js';
         $source = file_get_contents($path);
         self::assertIsString($source);
         foreach (['borrowing_activity', 'category_borrowing_activity', 'loan_status', 'top_borrowers', 'category_breakdown', 'top_genres', 'recent_activity', 'viewBox', 'conic-gradient'] as $marker) {
@@ -94,7 +95,7 @@ final class StaffDashboardFrontendContractTest extends TestCase
 
     public function testCanonicalStaffDashboardUsesFeatureOwnedController(): void
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'dashboard' . DIRECTORY_SEPARATOR . 'dashboard.html';
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'dashboard' . DIRECTORY_SEPARATOR . 'dashboard.html';
         self::assertFileExists($path);
         $html = file_get_contents($path);
         self::assertIsString($html);

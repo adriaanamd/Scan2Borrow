@@ -6,6 +6,7 @@ namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
 use Tests\Support\FrontendPagePaths;
+use Tests\Support\ProjectPaths;
 
 final class StaffDashboardMarkupTest extends TestCase
 {
@@ -63,7 +64,7 @@ final class StaffDashboardMarkupTest extends TestCase
 
     public function testCanonicalAdminStaffPageUsesFeatureEntry(): void
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'admin-staff' . DIRECTORY_SEPARATOR . 'admin-staff.html';
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'admin-staff' . DIRECTORY_SEPARATOR . 'admin-staff.html';
         self::assertFileExists($path);
         $html = file_get_contents($path);
         self::assertIsString($html);
@@ -78,7 +79,7 @@ final class StaffDashboardMarkupTest extends TestCase
             'class="alert alert-success d-none staff-management__feedback',
             'class="alert alert-danger d-none staff-management__feedback',
         ] as $marker) self::assertStringContainsString($marker, $html);
-        $page = file_get_contents(dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'admin-staff' . DIRECTORY_SEPARATOR . 'admin-staff.page.js');
+        $page = file_get_contents(ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'admin-staff' . DIRECTORY_SEPARATOR . 'admin-staff.page.js');
         self::assertIsString($page);
         self::assertStringContainsString('data-promote-user', $page);
     }
@@ -94,7 +95,7 @@ final class StaffDashboardMarkupTest extends TestCase
 
     private function styles(): string
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'css' . DIRECTORY_SEPARATOR . 'admin-overview.css';
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'css' . DIRECTORY_SEPARATOR . 'admin-overview.css';
         $source = file_get_contents($path);
         self::assertIsString($source);
 

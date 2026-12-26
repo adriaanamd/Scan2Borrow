@@ -15,6 +15,7 @@ use App\Modules\Preferences\Domain\ThemePreference;
 use App\Modules\Preferences\Presentation\Controllers\ThemePreferenceController;
 use App\Shared\Presentation\Requests\ServerRequest;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ProjectPaths;
 
 final class ThemePreferenceControllerTest extends TestCase
 {
@@ -162,7 +163,7 @@ final class ThemePreferenceControllerTest extends TestCase
 
     public function testSchemaFilesIncludeThemePreferenceColumns(): void
     {
-        $root = dirname(__DIR__, 3);
+        $root = ProjectPaths::root();
         $installSql = (string) file_get_contents($root . DIRECTORY_SEPARATOR . 'sql' . DIRECTORY_SEPARATOR . 'install.sql');
         $upgradeSql = (string) file_get_contents($root . DIRECTORY_SEPARATOR . 'sql' . DIRECTORY_SEPARATOR . 'upgrade_theme_preference.sql');
 

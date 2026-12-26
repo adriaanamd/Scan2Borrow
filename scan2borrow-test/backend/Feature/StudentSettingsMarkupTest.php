@@ -6,6 +6,7 @@ namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
 use Tests\Support\FrontendPagePaths;
+use Tests\Support\ProjectPaths;
 
 final class StudentSettingsMarkupTest extends TestCase
 {
@@ -20,7 +21,7 @@ final class StudentSettingsMarkupTest extends TestCase
         self::assertStringContainsString('id="student-settings-form"', $html);
         self::assertStringContainsString('frontend/features/student/pages/settings/student-settings.page.js', $html);
         self::assertStringContainsString('data-navbar-role="student"', $html);
-        $navbar = (string) file_get_contents(dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'js' . DIRECTORY_SEPARATOR . 'core' . DIRECTORY_SEPARATOR . 'app-navbar.js');
+        $navbar = (string) file_get_contents(ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'js' . DIRECTORY_SEPARATOR . 'core' . DIRECTORY_SEPARATOR . 'app-navbar.js');
         self::assertStringContainsString('/scan2borrow/student/settings', $navbar);
         self::assertStringNotContainsString('/scan2borrow/settings', $html);
         self::assertStringNotContainsString('/scan2borrow/guest/registration', $html);
@@ -31,7 +32,7 @@ final class StudentSettingsMarkupTest extends TestCase
         $path = FrontendPagePaths::path('student-search');
         self::assertFileExists($path);
         $html = (string) file_get_contents($path);
-        $navbar = (string) file_get_contents(dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'js' . DIRECTORY_SEPARATOR . 'core' . DIRECTORY_SEPARATOR . 'app-navbar.js');
+        $navbar = (string) file_get_contents(ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'js' . DIRECTORY_SEPARATOR . 'core' . DIRECTORY_SEPARATOR . 'app-navbar.js');
 
         self::assertStringContainsString('data-app-navbar', $html);
         self::assertStringContainsString('/scan2borrow/student/settings', $navbar);
@@ -40,7 +41,7 @@ final class StudentSettingsMarkupTest extends TestCase
 
     public function testCanonicalStudentSettingsUsesFeatureOwnedModule(): void
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'student' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'settings' . DIRECTORY_SEPARATOR . 'settings.html';
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'student' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'settings' . DIRECTORY_SEPARATOR . 'settings.html';
         self::assertFileExists($path);
         $html = file_get_contents($path);
         self::assertIsString($html);

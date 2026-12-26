@@ -6,6 +6,7 @@ namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
 use Tests\Support\FrontendPagePaths;
+use Tests\Support\ProjectPaths;
 
 final class StaffReportsContractTest extends TestCase
 {
@@ -43,7 +44,7 @@ final class StaffReportsContractTest extends TestCase
 
     public function testFeatureOwnedReportAndNotificationServicesPreserveContracts(): void
     {
-        $root = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'services';
+        $root = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'services';
         $report = file_get_contents($root . DIRECTORY_SEPARATOR . 'report.service.js');
         $notification = file_get_contents($root . DIRECTORY_SEPARATOR . 'notification.service.js');
         self::assertIsString($report);
@@ -58,7 +59,7 @@ final class StaffReportsContractTest extends TestCase
             ['reports/reports.html', 'staff-reports', 'reports/entry.js', ['staff-report-document', 'staff-report-table']],
             ['overdue/overdue.html', 'staff-overdue', 'overdue/entry.js', ['No overdue books', 'table']],
         ] as [$relativePath, $pageName, $entry, $markers]) {
-            $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
+            $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
             self::assertFileExists($path);
             $html = file_get_contents($path);
             self::assertIsString($html);
@@ -83,7 +84,7 @@ final class StaffReportsContractTest extends TestCase
 
     private function read(string $relativePath): string
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
+        $path = ProjectPaths::root(str_starts_with($relativePath, 'frontend/') ? 'scan2borrow-frontend-vanilla/' . substr($relativePath, 9) : $relativePath);
         $source = file_get_contents($path);
         self::assertIsString($source);
 

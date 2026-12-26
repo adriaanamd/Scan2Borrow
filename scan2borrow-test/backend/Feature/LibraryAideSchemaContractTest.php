@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ProjectPaths;
 
 final class LibraryAideSchemaContractTest extends TestCase
 {
@@ -43,7 +44,7 @@ final class LibraryAideSchemaContractTest extends TestCase
 
     private function readSql(string $filename): string
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'sql' . DIRECTORY_SEPARATOR . $filename;
+        $path = ProjectPaths::sql() . DIRECTORY_SEPARATOR . $filename;
         self::assertFileExists($path);
         $contents = file_get_contents($path);
         self::assertIsString($contents);

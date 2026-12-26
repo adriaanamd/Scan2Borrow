@@ -6,6 +6,7 @@ namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
 use Tests\Support\FrontendPagePaths;
+use Tests\Support\ProjectPaths;
 
 final class GuestMarkupParityTest extends TestCase
 {
@@ -46,7 +47,7 @@ final class GuestMarkupParityTest extends TestCase
             'features/guest/pages/borrow-request/guest-borrow-request.page.js',
             'features/guest/pages/return/guest-return.page.js',
         ] as $relativePath) {
-            $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
+            $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
             self::assertFileExists($path, "Missing guest controller {$relativePath}");
             $script = file_get_contents($path);
             self::assertIsString($script);
@@ -59,7 +60,7 @@ final class GuestMarkupParityTest extends TestCase
         $registration = file_get_contents(FrontendPagePaths::path('guest-registration'));
         self::assertIsString($registration);
         $controller = file_get_contents(
-            dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'auth' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'guest-registration' . DIRECTORY_SEPARATOR . 'guest-registration.page.js',
+            ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'auth' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'guest-registration' . DIRECTORY_SEPARATOR . 'guest-registration.page.js',
         );
         self::assertIsString($controller);
 
@@ -80,7 +81,7 @@ final class GuestMarkupParityTest extends TestCase
 
     public function testCanonicalGuestRegistrationFeatureControllerPreservesBoundaries(): void
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'auth' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'guest-registration' . DIRECTORY_SEPARATOR . 'guest-registration.page.js';
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'auth' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'guest-registration' . DIRECTORY_SEPARATOR . 'guest-registration.page.js';
         self::assertFileExists($path);
         $script = file_get_contents($path);
         self::assertIsString($script);
@@ -91,7 +92,7 @@ final class GuestMarkupParityTest extends TestCase
 
     public function testGuestBrowseControllerPreservesBookRequestAction(): void
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'guest' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'browse' . DIRECTORY_SEPARATOR . 'guest-browse.page.js';
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'guest' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'browse' . DIRECTORY_SEPARATOR . 'guest-browse.page.js';
         self::assertFileExists($path);
         $script = file_get_contents($path);
         self::assertIsString($script);
@@ -100,7 +101,7 @@ final class GuestMarkupParityTest extends TestCase
 
     public function testGuestHistoryControllerPreservesReturnVerificationState(): void
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'guest' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'history' . DIRECTORY_SEPARATOR . 'guest-history.page.js';
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'guest' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'history' . DIRECTORY_SEPARATOR . 'guest-history.page.js';
         self::assertFileExists($path);
         $script = file_get_contents($path);
         self::assertIsString($script);
@@ -115,7 +116,7 @@ final class GuestMarkupParityTest extends TestCase
             ['auth/pages/profile-otp/profile-otp.html', 'profile-otp', 'auth/pages/profile-otp/entry.js', ['Verify New Mobile Number', 'id="profile-otp-form"', 'Verify &amp; Save']],
         ];
         foreach ($pages as [$relativePath, $pageName, $entry, $markers]) {
-            $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
+            $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
             self::assertFileExists($path);
             $html = file_get_contents($path);
             self::assertIsString($html);
@@ -133,7 +134,7 @@ final class GuestMarkupParityTest extends TestCase
             ['browse/browse.html', 'guest-browse', 'guest-browse.page.js', ['Browse Books', 'name="q"', 'name="category"']],
             ['borrowed/borrowed.html', 'guest-borrowed', 'guest-borrowed.page.js', ['Borrowed Books', 'currently borrowed books']],
         ] as [$relativePath, $pageName, $module, $markers]) {
-            $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'guest' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
+            $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'guest' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
             self::assertFileExists($path);
             $html = file_get_contents($path);
             self::assertIsString($html);
@@ -151,7 +152,7 @@ final class GuestMarkupParityTest extends TestCase
             ['history/history.html', 'guest-history', 'guest-history.page.js', ['Borrowing History', 'name="status"', 'name="from"', 'name="to"']],
             ['borrow-request/borrow-request.html', 'guest-borrow-request', 'guest-borrow-request.page.js', ['Borrow Request', 'id="captureGuideModal"', 'id="government_id_barcode"', 'id="verification_photo"', 'Submit Request']],
         ] as [$relativePath, $pageName, $module, $markers]) {
-            $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'guest' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
+            $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'guest' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
             self::assertFileExists($path);
             $html = file_get_contents($path);
             self::assertIsString($html);
@@ -169,7 +170,7 @@ final class GuestMarkupParityTest extends TestCase
             ['return/return.html', 'guest-return', 'guest-return.page.js', ['Return a Book', 'name="book_barcode"', 'id="return_photo"', 'Submit Return']],
             ['pass/pass.html', 'guest-pass', 'guest-pass.page.js', ['Registered Government ID', 'id="id-barcode"', 'Verified Government ID', 'window.print()']],
         ] as [$relativePath, $pageName, $module, $markers]) {
-            $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'guest' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
+            $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'guest' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
             self::assertFileExists($path);
             $html = file_get_contents($path);
             self::assertIsString($html);

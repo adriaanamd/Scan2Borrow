@@ -6,6 +6,7 @@ namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
 use Tests\Support\FrontendPagePaths;
+use Tests\Support\ProjectPaths;
 
 final class RoleNavbarContractTest extends TestCase
 {
@@ -23,7 +24,7 @@ final class RoleNavbarContractTest extends TestCase
 
     public function testNavbarSwitchOwnsEachRoleNavigation(): void
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'js' . DIRECTORY_SEPARATOR . 'core' . DIRECTORY_SEPARATOR . 'app-navbar.js';
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'js' . DIRECTORY_SEPARATOR . 'core' . DIRECTORY_SEPARATOR . 'app-navbar.js';
         $source = (string) file_get_contents($path);
 
         self::assertStringContainsString('class AppNavbar', $source);
@@ -38,7 +39,7 @@ final class RoleNavbarContractTest extends TestCase
 
     public function testIconSystemReprocessesDynamicallyRenderedNavbarContent(): void
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'js' . DIRECTORY_SEPARATOR . 'core' . DIRECTORY_SEPARATOR . 'icons.js';
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'js' . DIRECTORY_SEPARATOR . 'core' . DIRECTORY_SEPARATOR . 'icons.js';
         $source = (string) file_get_contents($path);
 
         self::assertSame(2, substr_count($source, 'this.replaceNavigationIcons();'));

@@ -7,12 +7,13 @@ namespace Tests\Feature;
 use App\Shared\Presentation\Routing\PageRouteTable;
 use App\Modules\Identity\Domain\StaffAccessProfile;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ProjectPaths;
 
 final class PageRouteTableTest extends TestCase
 {
     public function testDefinesPublicAndProtectedPagePolicies(): void
     {
-        $table = new PageRouteTable(dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend');
+        $table = new PageRouteTable(ProjectPaths::vanillaFrontend());
 
         self::assertTrue($table->forPath('/login')->isPublic());
         self::assertSame([], $table->forPath('/login')->allowedRoles());
@@ -40,7 +41,7 @@ final class PageRouteTableTest extends TestCase
 
     public function testEveryPageRouteResolvesToFeatureOwnedTemplate(): void
     {
-        $table = new PageRouteTable(dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend');
+        $table = new PageRouteTable(ProjectPaths::vanillaFrontend());
         foreach (['/login', '/register', '/verify-otp', '/student/dashboard', '/student/search', '/student/activity', '/teacher/dashboard', '/teacher/borrow', '/teacher/history', '/teacher/activity', '/staff/dashboard', '/staff/books', '/staff/copy-history', '/staff/circulation', '/staff/barcodes/print', '/guest/dashboard', '/guest/registration', '/guest/receipt', '/admin/api-docs'] as $path) {
             $template = $table->forPath($path)->templatePath();
             self::assertStringContainsString(DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR, $template, $path);

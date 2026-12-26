@@ -8,6 +8,7 @@ use App\Modules\Guests\Application\Services\GuestPortalService;
 use App\Modules\Guests\Domain\Ports\GuestPortalRepositoryInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ProjectPaths;
 
 final class GuestPortalContractTest extends TestCase
 {
@@ -64,7 +65,7 @@ final class GuestPortalContractTest extends TestCase
             ['dashboard/dashboard.html', 'guest-dashboard', ['visitor-name', 'visit-history', 'security-log']],
             ['profile/profile.html', 'guest-profile', ['guest-profile-form', 'purpose_other', 'Save Changes']],
         ] as [$relativePath, $pageName, $markers]) {
-            $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'guest' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
+            $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'guest' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
             self::assertFileExists($path);
             $html = file_get_contents($path);
             self::assertIsString($html);
@@ -77,7 +78,7 @@ final class GuestPortalContractTest extends TestCase
 
     public function testCanonicalGuestReceiptTemplateUsesFeatureServicePage(): void
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'guest' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'receipt' . DIRECTORY_SEPARATOR . 'receipt.html';
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'guest' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'receipt' . DIRECTORY_SEPARATOR . 'receipt.html';
         self::assertFileExists($path);
         $html = file_get_contents($path);
         self::assertIsString($html);

@@ -6,12 +6,13 @@ namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
 use Tests\Support\FrontendPagePaths;
+use Tests\Support\ProjectPaths;
 
 final class GuestInteractionParityTest extends TestCase
 {
     private function script(string $relativePath): string
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
         self::assertFileExists($path);
         $contents = file_get_contents($path);
         self::assertIsString($contents);
@@ -45,7 +46,7 @@ final class GuestInteractionParityTest extends TestCase
 
     public function testCanonicalOtpPagesKeepSeparateFormAndRedirectContracts(): void
     {
-        $base = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'auth' . DIRECTORY_SEPARATOR . 'pages';
+        $base = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'auth' . DIRECTORY_SEPARATOR . 'pages';
         $guest = file_get_contents($base . DIRECTORY_SEPARATOR . 'guest-otp' . DIRECTORY_SEPARATOR . 'guest-otp.page.js');
         $profile = file_get_contents($base . DIRECTORY_SEPARATOR . 'profile-otp' . DIRECTORY_SEPARATOR . 'profile-otp.page.js');
         self::assertIsString($guest);

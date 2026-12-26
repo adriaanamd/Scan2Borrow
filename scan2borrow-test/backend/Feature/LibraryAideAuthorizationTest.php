@@ -30,6 +30,7 @@ use App\Modules\Courses\Domain\Ports\CourseRepositoryInterface;
 use App\Modules\Staff\Domain\Ports\StaffRepositoryInterface;
 use App\Modules\Identity\Domain\Ports\SessionStoreInterface;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ProjectPaths;
 
 final class LibraryAideAuthorizationTest extends TestCase
 {
@@ -92,7 +93,7 @@ final class LibraryAideAuthorizationTest extends TestCase
             new AuthorizationMiddleware($authorization, $access),
             $access,
         );
-        $table = new PageRouteTable(dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend');
+        $table = new PageRouteTable(ProjectPaths::vanillaFrontend());
 
         foreach ([
             '/staff/aide/dashboard',

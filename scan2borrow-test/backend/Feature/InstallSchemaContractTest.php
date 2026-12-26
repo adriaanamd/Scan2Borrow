@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ProjectPaths;
 
 final class InstallSchemaContractTest extends TestCase
 {
@@ -88,7 +89,7 @@ final class InstallSchemaContractTest extends TestCase
 
     public function testFreshInstallDocumentationPointsToTheCanonicalInstaller(): void
     {
-        $readme = file_get_contents(dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'README.md');
+        $readme = file_get_contents(ProjectPaths::root('README.md'));
         self::assertIsString($readme);
         self::assertStringContainsString('sql/install.sql', $readme);
         self::assertStringContainsString('existing database', strtolower($readme));
@@ -97,7 +98,7 @@ final class InstallSchemaContractTest extends TestCase
 
     public function testCourseUpgradeMigrationIsIdempotentAndSeedsTheCatalog(): void
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'sql' . DIRECTORY_SEPARATOR . 'upgrade_courses.sql';
+        $path = ProjectPaths::sql() . DIRECTORY_SEPARATOR . 'upgrade_courses.sql';
         self::assertFileExists($path);
         $sql = file_get_contents($path);
         self::assertIsString($sql);
@@ -117,7 +118,7 @@ final class InstallSchemaContractTest extends TestCase
 
     private function readInstallSql(): string
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'sql' . DIRECTORY_SEPARATOR . 'install.sql';
+        $path = ProjectPaths::sql() . DIRECTORY_SEPARATOR . 'install.sql';
         self::assertFileExists($path);
         $sql = file_get_contents($path);
         self::assertIsString($sql);

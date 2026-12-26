@@ -6,12 +6,13 @@ namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
 use Tests\Support\FrontendPagePaths;
+use Tests\Support\ProjectPaths;
 
 final class MediaAssetContractTest extends TestCase
 {
     public function testVanillaMediaResolverNormalizesStoredUploadPaths(): void
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'js' . DIRECTORY_SEPARATOR . 'core' . DIRECTORY_SEPARATOR . 'media.js';
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'js' . DIRECTORY_SEPARATOR . 'core' . DIRECTORY_SEPARATOR . 'media.js';
         self::assertFileExists($path);
 
         $source = (string) file_get_contents($path);
@@ -25,7 +26,7 @@ final class MediaAssetContractTest extends TestCase
     /** @dataProvider imageConsumerProvider */
     public function testImageConsumersUseTheSharedMediaResolver(string $script, string $page): void
     {
-        $root = dirname(__DIR__, 3);
+        $root = ProjectPaths::root();
         $scriptPath = $root . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $script);
         $pageName = pathinfo($page, PATHINFO_FILENAME);
         $pagePath = FrontendPagePaths::path($pageName);

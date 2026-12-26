@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ProjectPaths;
 
 final class InventoryBrowserParityTest extends TestCase
 {
@@ -31,7 +32,7 @@ final class InventoryBrowserParityTest extends TestCase
 
     public function testInventoryControllerKeepsBrowserInteractionHooks(): void
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'inventory' . DIRECTORY_SEPARATOR . 'inventory.page.js';
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'inventory' . DIRECTORY_SEPARATOR . 'inventory.page.js';
         self::assertFileExists($path);
         $script = file_get_contents($path);
         self::assertIsString($script);
@@ -46,7 +47,7 @@ final class InventoryBrowserParityTest extends TestCase
 
     public function testInventoryRendererUsesTitleQuantitiesAndCopyActions(): void
     {
-        $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'inventory' . DIRECTORY_SEPARATOR . 'inventory.page.js';
+        $path = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff' . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'inventory' . DIRECTORY_SEPARATOR . 'inventory.page.js';
         $script = file_get_contents($path);
         self::assertIsString($script);
 
@@ -67,7 +68,7 @@ final class InventoryBrowserParityTest extends TestCase
 
     public function testFeatureOwnedInventoryBoundariesExposeServiceAndDrawerContracts(): void
     {
-        $root = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff';
+        $root = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff';
         $service = file_get_contents($root . DIRECTORY_SEPARATOR . 'services' . DIRECTORY_SEPARATOR . 'inventory.service.js');
         $drawer = file_get_contents($root . DIRECTORY_SEPARATOR . 'components' . DIRECTORY_SEPARATOR . 'book-drawer' . DIRECTORY_SEPARATOR . 'book-drawer.component.js');
         self::assertIsString($service);
@@ -82,7 +83,7 @@ final class InventoryBrowserParityTest extends TestCase
 
     public function testCopyPanelAndTitleActionsArePresentInInventoryPage(): void
     {
-        $root = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff';
+        $root = ProjectPaths::vanillaFrontend() . DIRECTORY_SEPARATOR . 'features' . DIRECTORY_SEPARATOR . 'staff';
         $markup = file_get_contents($root . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'inventory' . DIRECTORY_SEPARATOR . 'inventory.html');
         $panel = file_get_contents($root . DIRECTORY_SEPARATOR . 'components' . DIRECTORY_SEPARATOR . 'copy-panel' . DIRECTORY_SEPARATOR . 'copy-panel.component.js');
         self::assertIsString($markup);

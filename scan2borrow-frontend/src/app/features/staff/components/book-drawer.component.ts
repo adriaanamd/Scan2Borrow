@@ -1,4 +1,4 @@
-import { Component, effect, inject, input, output, signal } from '@angular/core';
+import { Component, effect, HostListener, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { resolveMediaUrl } from '../../../core/utils/media';
 import { BookTitleSummary } from '../../student/models/student.models';
@@ -7,28 +7,109 @@ import { InventoryService } from '../services/staff-operations.services';
 @Component({
   selector: 'app-book-drawer',
   imports: [FormsModule],
+  styles: [`
+    .inv-drawer-backdrop {
+      background: rgba(16, 47, 82, 0.45);
+      inset: 0;
+      position: fixed;
+      z-index: 1050;
+    }
+
+    .inv-drawer {
+      background: #fff;
+      bottom: 0;
+      box-shadow: -12px 0 36px rgba(16, 47, 82, 0.22);
+      display: flex;
+      flex-direction: column;
+      max-width: 520px;
+      position: fixed;
+      right: 0;
+      top: 0;
+      width: 100%;
+      z-index: 1060;
+    }
+
+    .inv-drawer__header {
+      align-items: flex-start;
+      background: var(--navy);
+      border-bottom: 4px solid var(--accent);
+      color: #fff;
+      display: flex;
+      gap: 1rem;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+    }
+
+    .inv-drawer__eyebrow {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .inv-drawer__title {
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0.15rem 0 0;
+    }
+
+    .inv-drawer__body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 1.25rem;
+    }
+
+    .inv-drawer__footer {
+      align-items: center;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 0.5rem;
+      justify-content: space-between;
+      padding: 0.85rem 1.25rem;
+    }
+
+    @media (max-width: 575.98px) {
+      .inv-drawer {
+        max-width: 100%;
+      }
+    }
+  `],
   template: `
     @if (isVisible()) {
+      <div
+        class="inv-drawer-backdrop"
+        data-book-drawer-backdrop
+        aria-hidden="true"
+        (click)="closed.emit()"
+      ></div>
+
       <aside
-        class="offcanvas offcanvas-end show d-block shadow"
-        style="width: min(500px, 100vw);"
+        class="inv-drawer"
+        data-book-drawer
         tabindex="-1"
         role="dialog"
         aria-modal="true"
         aria-labelledby="book-drawer-title"
       >
-        <div class="offcanvas-header border-bottom">
-          <h5 class="offcanvas-title" id="book-drawer-title">
-            {{ book() ? 'Edit Book' : 'Add New Book' }}
-          </h5>
-          <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
-        </div>
-        <div class="offcanvas-body">
-          @if (error()) {
-            <div class="alert alert-danger py-2 small" role="alert">{{ error() }}</div>
-          }
+        <header class="inv-drawer__header">
+          <div style="min-width: 0;">
+            <span class="inv-drawer__eyebrow">Catalog Title</span>
+            <h5 class="inv-drawer__title" id="book-drawer-title">
+              {{ book() ? 'Edit Book' : 'Add New Book' }}
+            </h5>
+          </div>
+          <button type="button" class="btn-close btn-close-white flex-shrink-0" aria-label="Close" (click)="closed.emit()"></button>
+        </header>
 
-          <form (ngSubmit)="submit()">
+        <form class="d-flex flex-column flex-grow-1" style="min-height: 0;" (ngSubmit)="submit()">
+          <div class="inv-drawer__body">
+            @if (error()) {
+              <div class="alert alert-danger py-2 small" role="alert">{{ error() }}</div>
+            }
+
             <div class="row g-2">
               <div class="col-12">
                 <label class="form-label small fw-semibold" for="bd-title">Title *</label>
@@ -100,9 +181,11 @@ import { InventoryService } from '../services/staff-operations.services';
                 }
               </div>
             </div>
+          </div>
 
-            <div class="d-flex gap-2 mt-4">
-              <button type="submit" class="btn btn-primary btn-sm flex-fill" [disabled]="saving()">
+          <footer class="inv-drawer__footer">
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary btn-sm" [disabled]="saving()">
                 {{ saving() ? 'Saving...' : (book() ? 'Save Changes' : 'Create Book') }}
               </button>
               @if (book(); as b) {
@@ -111,8 +194,9 @@ import { InventoryService } from '../services/staff-operations.services';
                 </button>
               }
             </div>
-          </form>
-        </div>
+            <button type="button" class="btn btn-light btn-sm" (click)="closed.emit()">Cancel</button>
+          </footer>
+        </form>
       </aside>
     }
   `,
@@ -132,6 +216,13 @@ export class BookDrawerComponent {
   private coverFile: File | null = null;
 
   form = this.emptyForm();
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.isVisible()) {
+      this.closed.emit();
+    }
+  }
 
   isVisible(): boolean {
     const explicit = this.open();

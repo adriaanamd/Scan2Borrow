@@ -445,11 +445,13 @@ export class StaffInventoryComponent implements OnInit {
   }
 
   openAddDrawer(): void {
+    this.closeCopies();
     this.selectedBook.set(null);
     this.drawerOpen.set(true);
   }
 
   openEditDrawer(book: BookTitleSummary): void {
+    this.closeCopies();
     this.selectedBook.set(book);
     this.drawerOpen.set(true);
   }
@@ -511,8 +513,10 @@ export class StaffInventoryComponent implements OnInit {
   }
 
   async viewCopies(titleId: number, titleName = ''): Promise<void> {
+    const resolvedTitle = titleName || this.selectedBook()?.title || this.books().find((b) => this.titleIdOf(b) === titleId)?.title || '';
+    this.closeDrawer();
     this.copiesTitleId.set(titleId);
-    if (titleName) this.copiesTitleName.set(titleName);
+    if (resolvedTitle) this.copiesTitleName.set(resolvedTitle);
     try {
       const response = await this.service.listCopies(titleId);
       const rawData = response.data as unknown;

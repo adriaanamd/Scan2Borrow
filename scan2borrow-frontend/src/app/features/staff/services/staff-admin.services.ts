@@ -1,6 +1,20 @@
 import { inject, Injectable } from '@angular/core';
-import { ApiClient } from '../../../core/api/api-client';
+import { API_FETCH_IMPL, ApiClient } from '../../../core/api/api-client';
 import { ApiPayload } from '../../../core/api/api-error';
+import {
+  ApiDocsCatalogPayload,
+  ApiEndpointItem,
+  ApiExecutionResult,
+} from '../models/api-docs.models';
+import {
+  buildFormBodyEntries,
+  buildQueryString,
+  formatResponseBody,
+  isMutatingMethod,
+  normalizeMethod,
+  parseParameters,
+  resolveRequestUrl,
+} from '../pages/api-docs/api-docs.utils';
 
 @Injectable({ providedIn: 'root' })
 export class AdminStaffService {
@@ -133,5 +147,95 @@ export class StaffReportService {
     if (to) query.set('to', to);
     if (category) query.set('category', category);
     return `/scan2borrow/staff/reports?${query}`;
+  }
+}
+
+@Injectable({ providedIn: 'root' })
+export class ApiDocsService {
+  private readonly api = inject(ApiClient);
+  private readonly fetchImpl = inject(API_FETCH_IMPL);
+
+  load(): Promise<ApiPayload<ApiDocsCatalogPayload>> {
+    return this.api.get<ApiDocsCatalogPayload>('/scan2borrow/api/admin/api-docs', {});
+  }
+
+  csrfToken(): string {
+    return typeof this.api.csrf === 'function' ? this.api.csrf() : '';
+  }
+
+  async execute(
+    endpoint: ApiEndpointItem,
+    serverBaseUrl: string,
+    values: Record<string, string> = {},
+  ): Promise<ApiExecutionResult> {
+    const method = normalizeMethod(endpoint.method);
+    const params = parseParameters(endpoint.parameters);
+    const baseUrl = resolveRequestUrl(serverBaseUrl, endpoint.path);
+    const qs = buildQueryString(params, values);
+    const url = qs ? `${baseUrl}?${qs}` : baseUrl;
+
+    const headers: Record<string, string> = {
+      Accept: 'application/json',
+      'X-Requested-With': 'fetch',
+    };
+
+    let body: BodyInit | null = null;
+    if (isMutatingMethod(method)) {
+      const formParams = new URLSearchParams();
+      for (const [key, value] of buildFormBodyEntries(params, values, this.csrfToken())) {
+        formParams.append(key, value);
+      }
+      headers['Content-Type'] = 'application/x-www-form-urlencoded';
+      body = formParams;
+    }
+
+    const started = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    try {
+      const response = await this.fetchImpl(url, {
+        method,
+        headers,
+        body,
+        credentials: 'same-origin',
+      });
+      const finished = typeof performance !== 'undefined' ? performance.now() : Date.now();
+      const durationMs = Math.max(0, Math.round(finished - started));
+      const contentType = response.headers?.get?.('content-type') || '';
+      const responseHeaders: Array<{ key: string; value: string }> = [];
+      response.headers?.forEach?.((value, key) => {
+        responseHeaders.push({ key, value });
+      });
+      const rawBody = typeof response.text === 'function' ? await response.text() : '';
+      const { formatted, isJson } = formatResponseBody(rawBody, contentType);
+
+      return {
+        method,
+        url,
+        status: response.status,
+        statusText: response.statusText || (response.ok ? 'OK' : 'Error'),
+        durationMs,
+        contentType,
+        headers: responseHeaders,
+        body: rawBody,
+        formattedBody: formatted,
+        isJson,
+        ok: response.ok,
+      };
+    } catch (error) {
+      const finished = typeof performance !== 'undefined' ? performance.now() : Date.now();
+      return {
+        method,
+        url,
+        status: 0,
+        statusText: 'Network Error',
+        durationMs: Math.max(0, Math.round(finished - started)),
+        contentType: '',
+        headers: [],
+        body: '',
+        formattedBody: '',
+        isJson: false,
+        ok: false,
+        networkError: error instanceof Error ? error.message : 'Unable to reach server.',
+      };
+    }
   }
 }

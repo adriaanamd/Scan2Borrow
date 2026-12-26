@@ -6,11 +6,26 @@ import { StaffOverdueService } from '../../services/staff-admin.services';
 import { OverdueComponent } from './overdue.component';
 
 describe('OverdueComponent', () => {
-  it('loads and displays overdue loans with peso fines', async () => {
+  it('loads and displays live overdue loans with borrower, days late, quantity, totals, and notify link', async () => {
     const mock = {
       load: vi.fn().mockResolvedValue({
         ok: true,
-        data: { overdue: [{ id: 9, borrower_name: 'Ana Reyes', title: 'Biology', due_date: '2026-12-01', fine_amount: 45 }] },
+        data: {
+          overdue: [
+            {
+              id: 9,
+              user_id: 42,
+              borrower: 'Ana Reyes',
+              id_barcode: 'STU-042',
+              title: 'Biology',
+              quantity: 2,
+              due_date: '2026-12-01',
+              days_late: 5,
+              fine_amount: 45,
+            },
+          ],
+          total_fine: 45,
+        },
       }),
     };
     await TestBed.configureTestingModule({
@@ -28,9 +43,14 @@ describe('OverdueComponent', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    const text = (fixture.nativeElement as HTMLElement).textContent || '';
+    const el = fixture.nativeElement as HTMLElement;
+    const text = el.textContent || '';
     expect(text).toContain('Ana Reyes');
+    expect(text).toContain('STU-042');
+    expect(text).toContain('5 day(s)');
     expect(text).toContain('\u20B145.00');
-    expect((fixture.nativeElement as HTMLElement).querySelector('app-status-badge .inst-badge--danger')).toBeTruthy();
+    expect(fixture.componentInstance.totalOverdueBooks()).toBe(2);
+    expect(el.querySelector('app-status-badge .inst-badge--danger')).toBeTruthy();
+    expect(el.querySelector('a[href*="/staff/notify"]')?.getAttribute('href')).toContain('id=42');
   });
 });

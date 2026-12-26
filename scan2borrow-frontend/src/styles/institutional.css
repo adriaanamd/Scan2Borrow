@@ -308,3 +308,106 @@ app-barcode {
   margin: 0 auto;
   max-width: 100%;
 }
+
+/* Account-persisted theme toggle card */
+.theme-pref-card {
+  height: auto;
+  padding: 20px 24px;
+}
+.theme-pref-card__row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  justify-content: space-between;
+}
+.theme-pref-card__copy {
+  align-items: flex-start;
+  display: flex;
+  flex: 1 1 280px;
+  gap: 14px;
+  min-width: 0;
+}
+.theme-pref-card__icon {
+  align-items: center;
+  background: var(--sky);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  display: inline-flex;
+  flex: 0 0 40px;
+  height: 40px;
+  justify-content: center;
+  margin-top: 2px;
+  width: 40px;
+}
+.theme-pref-card__eyebrow {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.theme-pref-card__title {
+  color: var(--navy);
+  font-size: 1.05rem;
+  font-weight: 760;
+  margin: 2px 0 4px;
+}
+.theme-pref-card__desc {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+.theme-switch {
+  align-items: center;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--navy);
+  cursor: pointer;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 0.84rem;
+  font-weight: 700;
+  gap: 10px;
+  min-height: 42px;
+  padding: 6px 14px 6px 8px;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.theme-switch:hover:not(:disabled) {
+  background: var(--sky);
+  border-color: var(--primary);
+}
+.theme-switch:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+.theme-switch__track {
+  background: #cbd5e1;
+  border-radius: 999px;
+  display: inline-flex;
+  height: 24px;
+  padding: 3px;
+  position: relative;
+  transition: background-color 0.18s ease;
+  width: 44px;
+}
+.theme-switch__thumb {
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+  height: 18px;
+  transition: transform 0.18s ease;
+  width: 18px;
+}
+.theme-switch.is-dark .theme-switch__track {
+  background: var(--accent);
+}
+.theme-switch.is-dark .theme-switch__thumb {
+  transform: translateX(20px);
+}
+.theme-switch__label {
+  min-width: 28px;
+  text-align: left;
+}

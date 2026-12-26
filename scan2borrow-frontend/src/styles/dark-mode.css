@@ -551,10 +551,14 @@ html[data-theme='dark'] .circulation-badge--neutral {
 /* Borrower dashboards (student & teacher) */
 html[data-theme='dark'] .borrower-dashboard--student,
 html[data-theme='dark'] .borrower-dashboard--teacher {
-  --borrower-surface: #152137;
+  --borrower-surface: var(--app-bg);
   --borrower-panel: #111b2e;
   --borrower-accent: #38bdf8;
   --borrower-deep: #eef3f9;
+}
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__table .table thead th,
+html[data-theme='dark'] .borrower-dashboard--teacher .teacher-dashboard__cart {
+  background: #152137;
 }
 html[data-theme='dark'] .borrower-dashboard--student .student-dashboard__panel,
 html[data-theme='dark'] .borrower-dashboard--student .student-dashboard__stat,

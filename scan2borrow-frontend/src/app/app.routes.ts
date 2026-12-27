@@ -294,7 +294,7 @@ export const routes: Routes = [
     path: 'admin/api-docs',
     canActivate: [systemAdminGuard],
     loadComponent: () => import('./features/staff/pages/api-docs/api-docs.component').then((m) => m.ApiDocsComponent),
-    title: 'API Docs | Scan2Borrow',
+    title: 'Developer | Scan2Borrow',
   },
 
   { path: '**', redirectTo: 'login' },

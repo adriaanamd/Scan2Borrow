@@ -118,7 +118,7 @@ export class AppNavbarComponent {
         { path: '/admin/staff', label: 'Staff', icon: 'staff' },
       ];
       if (role === 'admin') {
-        list.push({ path: '/admin/api-docs', label: 'API Docs', icon: 'docs' });
+        list.push({ path: '/admin/api-docs', label: 'Developer', icon: 'docs' });
       }
       list.push({ path: '/staff/settings', label: 'Settings', icon: 'settings' });
       return list;

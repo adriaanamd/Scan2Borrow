@@ -692,6 +692,19 @@ export async function installMockBackend(page: Page, initial?: MockBackendState)
         if (book.available_quantity < 1) {
           return fulfillJson(route, 422, { ok: false, errors: ['No available copies.'] });
         }
+        const activeCount = state.loans.filter(
+          (l) => l.user_id === user.id && (l.status === 'Pending' || l.status === 'Borrowed' || l.status === 'Overdue'),
+        ).length;
+        if (activeCount >= 3) {
+          return fulfillJson(route, 422, { ok: false, errors: ['Borrowing limit of 3 active books reached.'] });
+        }
+        if (
+          state.loans.some(
+            (l) => l.user_id === user.id && l.book_id === book.id && (l.status === 'Pending' || l.status === 'Borrowed' || l.status === 'Overdue'),
+          )
+        ) {
+          return fulfillJson(route, 422, { ok: false, errors: ['You already have an active or pending request for this book.'] });
+        }
         const today = todayIso();
         const loan: MockLoan = {
           id: state.nextId.loan++,
@@ -748,6 +761,13 @@ export async function installMockBackend(page: Page, initial?: MockBackendState)
         const titleId = Number(body.get('title_id'));
         const book = state.books.find((b) => b.id === titleId);
         if (!book) return fulfillJson(route, 404, { ok: false, errors: ['Book not found.'] });
+        if (
+          state.holds.some(
+            (h) => h.title_id === titleId && h.user_id === user.id && (h.status === 'queued' || h.status === 'offered' || h.status === 'claimed'),
+          )
+        ) {
+          return fulfillJson(route, 422, { ok: false, errors: ['You are already in the hold queue for this title.'] });
+        }
         const queuePos =
           state.holds.filter((h) => h.title_id === titleId && h.status === 'queued').length + 1;
         const hold: MockHold = {
@@ -1102,6 +1122,12 @@ export async function installMockBackend(page: Page, initial?: MockBackendState)
         }
         if (parsed.format !== 'scan2borrow-backup' || parsed.version !== 1 || !parsed.tables || !parsed.checksum) {
           return fulfillJson(route, 422, { ok: false, errors: ['Unrecognized or invalid backup format.'] });
+        }
+        const allowedTables = new Set(['courses', 'users', 'books', 'borrowing']);
+        for (const table of Object.keys(parsed.tables)) {
+          if (!allowedTables.has(table)) {
+            return fulfillJson(route, 422, { ok: false, errors: [`Backup contains disallowed table: ${table}`] });
+          }
         }
         const computed = createHash('sha256').update(JSON.stringify(parsed.tables)).digest('hex');
         if (computed !== parsed.checksum) {

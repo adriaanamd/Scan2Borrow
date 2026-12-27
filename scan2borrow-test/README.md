@@ -16,6 +16,7 @@ scan2borrow-test/
 │   ├── features/         # Role-grouped page, component, and service specs (auth, guest, staff, student, teacher)
 │   └── shared/           # Shared UI components and utility specs
 ├── frontend-vanilla/     # Legacy vanilla JS Node.js tests (node --test)
+├── e2e/                  # Playwright browser E2E specs (TC-01 to TC-10)
 └── browser/              # HTTP/browser smoke and parity scripts (PowerShell)
 ```
 
@@ -29,6 +30,9 @@ npm run test:frontend
 
 # Legacy vanilla frontend tests (Node built-in test runner)
 npm run test:frontend-vanilla
+
+# Browser E2E tests (Playwright + stateful mock backend by default; set E2E_LIVE=1 for Apache/PHP/MySQL)
+npm run test:e2e
 
 # Backend tests (PHPUnit) & static analysis (PHPStan level 9)
 composer --working-dir=scan2borrow-backend run test

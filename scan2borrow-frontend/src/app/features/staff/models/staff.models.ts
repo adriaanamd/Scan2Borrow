@@ -352,3 +352,23 @@ export interface CirculationHandoff {
   borrowerBarcode: string;
   copyBarcodes: string[];
 }
+
+export interface BackupRecordRow {
+  id: string;
+  filename: string;
+  created_at: string;
+  created_by: number;
+  size_bytes: number;
+  checksum: string;
+  total_rows: number;
+  table_count: number;
+  row_counts?: Record<string, number>;
+}
+
+export interface BackupRestoreResult {
+  restored_tables: number;
+  restored_rows: number;
+  row_counts: Record<string, number>;
+  checksum: string;
+  verified: boolean;
+}

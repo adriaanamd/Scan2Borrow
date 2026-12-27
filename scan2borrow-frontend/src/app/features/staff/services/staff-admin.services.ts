@@ -34,6 +34,31 @@ export class AdminStaffService {
 }
 
 @Injectable({ providedIn: 'root' })
+export class AdminBackupService {
+  private readonly api = inject(ApiClient);
+
+  list(): Promise<ApiPayload> {
+    return this.api.get('/scan2borrow/api/admin/backups', {});
+  }
+
+  create(): Promise<ApiPayload> {
+    return this.api.post('/scan2borrow/api/admin/backups', {});
+  }
+
+  downloadUrl(id: string): string {
+    return `/scan2borrow/api/admin/backups/download?${new URLSearchParams({ id })}`;
+  }
+
+  restoreById(id: string): Promise<ApiPayload> {
+    return this.api.post('/scan2borrow/api/admin/backups/restore', { id });
+  }
+
+  restoreFromJson(backupJson: string): Promise<ApiPayload> {
+    return this.api.post('/scan2borrow/api/admin/backups/restore', { backup_json: backupJson });
+  }
+}
+
+@Injectable({ providedIn: 'root' })
 export class ProfileChangeRequestService {
   private readonly api = inject(ApiClient);
   list(): Promise<ApiPayload> {

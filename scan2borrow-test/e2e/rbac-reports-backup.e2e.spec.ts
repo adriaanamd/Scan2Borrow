@@ -98,11 +98,66 @@ test.describe('RBAC, Reports & Backup/Restore (TC-08, TC-09, TC-10)', () => {
     expect(download.suggestedFilename()).toMatch(/\.csv$/i);
   });
 
-  test.fixme(
-    'TC-10: Backup and restore — NOT IMPLEMENTED in Scan2Borrow (only catalog/copy archive & restore exists; no database backup/restore feature)',
-    async ({ page }) => {
-      await page.goto('/admin/staff');
-      // Implement once database backup/restore UI and API endpoints are added.
-    },
-  );
+  test('TC-10: Backup and restore — a valid backup can be created, downloaded, restored, and verified', async ({ page }) => {
+    const state = E2E_IS_LIVE ? null : await installMockBackend(page);
+
+    await loginAsStaff(
+      page,
+      process.env.E2E_ADMIN_BARCODE || 'ADMIN001',
+      process.env.E2E_ADMIN_PASSWORD || 'admin123',
+    );
+    await page.goto('/admin/staff');
+
+    // Open Backup & Restore tab and create a snapshot
+    await page.locator('#tab-backup-restore').click();
+    await expect(page.locator('#backup-restore-panel')).toBeVisible();
+    await page.locator('#btn-create-backup').click();
+
+    await expect(page.locator('#backups-table tbody tr').first()).toContainText(/backup-.*\.json/i);
+
+    // Download the created backup file and confirm it's a valid archive
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('#backups-table').getByRole('link', { name: 'Download' }).first().click(),
+    ]);
+    expect(download.suggestedFilename()).toMatch(/\.json$/i);
+
+    // Mutate data via College Settings tab after taking the backup
+    await page.getByRole('tab', { name: 'College Settings' }).click();
+    await page.locator('#course-name').fill('TEMP-COURSE-TO-ROLLBACK');
+    await page.locator('#course-form button[type="submit"]').click();
+    await expect(page.locator('#courses-body')).toContainText('TEMP-COURSE-TO-ROLLBACK');
+
+    // Restore the backup and verify integrity + rolled-back state
+    await page.locator('#tab-backup-restore').click();
+    await page.locator('#backups-table').getByRole('button', { name: 'Restore' }).first().click();
+
+    await expect(page.locator('#backup-restore-verification')).toContainText('Restore verified');
+    await expect(page.locator('#backup-verified-checksum')).toHaveText(/^[a-f0-9]{64}$/);
+
+    // Verify mutated course was rolled back to the snapshot state
+    await page.getByRole('tab', { name: 'College Settings' }).click();
+    await expect(page.locator('#courses-body')).not.toContainText('TEMP-COURSE-TO-ROLLBACK');
+
+    if (state) {
+      expect(state.courses).not.toContain('TEMP-COURSE-TO-ROLLBACK');
+    }
+
+    // Verify tampered backup payload is rejected cleanly
+    await page.locator('#tab-backup-restore').click();
+    await page.locator('#backup-upload-input').setInputFiles({
+      name: 'tampered.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(
+        JSON.stringify({
+          format: 'scan2borrow-backup',
+          version: 1,
+          checksum: '0'.repeat(64),
+          tables: { courses: [{ id: 1, name: 'TAMPERED' }] },
+        }),
+      ),
+    });
+    await page.locator('#btn-restore-upload').click();
+    await expect(page.getByRole('status').first()).toContainText(/checksum mismatch/i);
+  });
 });

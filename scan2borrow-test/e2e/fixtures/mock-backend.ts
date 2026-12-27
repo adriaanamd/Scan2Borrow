@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import type { Page, Route } from '@playwright/test';
 
 export const E2E_IS_LIVE = process.env.E2E_LIVE === '1';
@@ -84,6 +85,19 @@ export interface MockRenewal {
   status: 'pending' | 'approved' | 'rejected';
 }
 
+export interface MockBackupEntry {
+  id: string;
+  filename: string;
+  created_at: string;
+  created_by: number;
+  size_bytes: number;
+  checksum: string;
+  total_rows: number;
+  table_count: number;
+  row_counts: Record<string, number>;
+  raw_json: string;
+}
+
 export interface MockBackendState {
   currentUser: MockUser | null;
   pendingRegistration: (Omit<MockUser, 'id'> & { otp: string; channel: string }) | null;
@@ -93,12 +107,14 @@ export interface MockBackendState {
   loans: MockLoan[];
   holds: MockHold[];
   renewals: MockRenewal[];
+  backups: MockBackupEntry[];
   searchHistory: string[];
   nextId: {
     user: number;
     loan: number;
     hold: number;
     renewal: number;
+    backup: number;
   };
 }
 
@@ -273,8 +289,9 @@ export function createSeedState(): MockBackendState {
     ],
     holds: [],
     renewals: [],
+    backups: [],
     searchHistory: [],
-    nextId: { user: 10, loan: 200, hold: 1, renewal: 1 },
+    nextId: { user: 10, loan: 200, hold: 1, renewal: 1, backup: 1 },
   };
 }
 
@@ -979,10 +996,143 @@ export async function installMockBackend(page: Page, initial?: MockBackendState)
       if (pathname === '/scan2borrow/api/admin/profile-change-requests') {
         return fulfillJson(route, 200, { ok: true, data: { requests: [] } });
       }
-      if (pathname === '/scan2borrow/api/admin/courses') {
+      if (pathname === '/scan2borrow/api/admin/courses' && method === 'GET') {
         return fulfillJson(route, 200, {
           ok: true,
           data: { courses: state.courses.map((name, i) => ({ id: i + 1, name })) },
+        });
+      }
+      if (pathname === '/scan2borrow/api/admin/courses' && method === 'POST') {
+        const name = (body.get('name') || '').trim();
+        if (!name) {
+          return fulfillJson(route, 422, { ok: false, errors: ['Course name is required.'] });
+        }
+        state.courses.push(name);
+        return fulfillJson(route, 201, {
+          ok: true,
+          message: 'Course added successfully.',
+          data: { course: { id: state.courses.length, name } },
+        });
+      }
+      if (pathname === '/scan2borrow/api/admin/backups' && method === 'GET') {
+        return fulfillJson(route, 200, {
+          ok: true,
+          data: {
+            backups: state.backups.map(({ raw_json: _raw, ...meta }) => meta),
+          },
+        });
+      }
+      if (pathname === '/scan2borrow/api/admin/backups' && method === 'POST') {
+        const tables = {
+          courses: state.courses.map((name, i) => ({ id: i + 1, name })),
+          users: state.users.map((u) => ({ ...u })),
+          books: state.books.map((b) => ({ ...b })),
+          borrowing: state.loans.map((l) => ({ ...l })),
+        };
+        const checksum = createHash('sha256')
+          .update(JSON.stringify(tables))
+          .digest('hex');
+        const id = `backup-20261227-120000-${String(state.nextId.backup++).padStart(8, '0')}`;
+        const rowCounts = {
+          courses: tables.courses.length,
+          users: tables.users.length,
+          books: tables.books.length,
+          borrowing: tables.borrowing.length,
+        };
+        const rawJson = JSON.stringify({
+          format: 'scan2borrow-backup',
+          version: 1,
+          id,
+          created_at: new Date().toISOString(),
+          created_by: state.currentUser?.id ?? 0,
+          checksum,
+          row_counts: rowCounts,
+          tables,
+        });
+        const entry: MockBackupEntry = {
+          id,
+          filename: `${id}.json`,
+          created_at: new Date().toISOString(),
+          created_by: state.currentUser?.id ?? 0,
+          size_bytes: Buffer.byteLength(rawJson, 'utf8'),
+          checksum,
+          total_rows: Object.values(rowCounts).reduce((a, b) => a + b, 0),
+          table_count: Object.keys(rowCounts).length,
+          row_counts: rowCounts,
+          raw_json: rawJson,
+        };
+        state.backups.unshift(entry);
+        const { raw_json: _raw, ...meta } = entry;
+        return fulfillJson(route, 201, {
+          ok: true,
+          message: 'Backup created successfully.',
+          data: { backup: meta },
+        });
+      }
+      if (pathname === '/scan2borrow/api/admin/backups/download' && method === 'GET') {
+        const id = url.searchParams.get('id') || '';
+        const entry = state.backups.find((b) => b.id === id);
+        if (!entry) {
+          return fulfillJson(route, 404, { ok: false, errors: ['Backup file not found.'] });
+        }
+        return route.fulfill({
+          status: 200,
+          headers: {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Content-Disposition': `attachment; filename="${entry.filename}"`,
+            'X-Backup-Checksum': entry.checksum,
+          },
+          body: entry.raw_json,
+        });
+      }
+      if (pathname === '/scan2borrow/api/admin/backups/restore' && method === 'POST') {
+        const id = (body.get('id') || '').trim();
+        const uploaded = (body.get('backup_json') || '').trim();
+        const raw = id
+          ? state.backups.find((b) => b.id === id)?.raw_json
+          : uploaded;
+        if (!raw) {
+          return fulfillJson(route, 404, { ok: false, errors: ['Backup file not found.'] });
+        }
+        let parsed: { format?: string; version?: number; checksum?: string; tables?: Record<string, Array<Record<string, unknown>>> };
+        try {
+          parsed = JSON.parse(raw);
+        } catch {
+          return fulfillJson(route, 422, { ok: false, errors: ['Backup file is not valid JSON.'] });
+        }
+        if (parsed.format !== 'scan2borrow-backup' || parsed.version !== 1 || !parsed.tables || !parsed.checksum) {
+          return fulfillJson(route, 422, { ok: false, errors: ['Unrecognized or invalid backup format.'] });
+        }
+        const computed = createHash('sha256').update(JSON.stringify(parsed.tables)).digest('hex');
+        if (computed !== parsed.checksum) {
+          return fulfillJson(route, 422, { ok: false, errors: ['Backup integrity check failed (checksum mismatch).'] });
+        }
+        if (Array.isArray(parsed.tables.courses)) {
+          state.courses = parsed.tables.courses.map((c) => String(c.name ?? ''));
+        }
+        if (Array.isArray(parsed.tables.users)) {
+          state.users = parsed.tables.users as unknown as MockUser[];
+        }
+        if (Array.isArray(parsed.tables.books)) {
+          state.books = parsed.tables.books as unknown as MockBook[];
+        }
+        if (Array.isArray(parsed.tables.borrowing)) {
+          state.loans = parsed.tables.borrowing as unknown as MockLoan[];
+        }
+        const rowCounts: Record<string, number> = {};
+        for (const [table, rows] of Object.entries(parsed.tables)) {
+          rowCounts[table] = rows.length;
+        }
+        return fulfillJson(route, 200, {
+          ok: true,
+          message: 'Backup restored and verified successfully.',
+          data: {
+            restored_tables: Object.keys(rowCounts).length,
+            restored_rows: Object.values(rowCounts).reduce((a, b) => a + b, 0),
+            row_counts: rowCounts,
+            checksum: parsed.checksum,
+            verified: true,
+          },
         });
       }
       if (pathname === '/scan2borrow/api/admin/api-docs') {

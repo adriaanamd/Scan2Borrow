@@ -90,6 +90,10 @@ final class ApiEndpointCatalog
                 $this->endpoint('POST', '/api/admin/staff-action', 'Admin', 'Manage a staff account', 'Promotes, demotes, resets, or toggles a staff account.', 'Admin only', ['Body: action, user_id, role, password, csrf'], 'JSON account-management result.'),
                 $this->endpoint('POST', '/api/staff/notifications/viewed', 'Staff', 'Mark a notification viewed', 'Marks a staff notification as read.', 'Admin or librarian', ['Body: notification_id, notification_type, csrf'], 'JSON update result.'),
 
+                $this->endpoint('GET', '/api/admin/backups', 'Admin', 'List database backups', 'Returns metadata and SHA-256 checksums for stored Scan2Borrow database snapshots.', 'Admin only', [], 'JSON list of backup records.'),
+                $this->endpoint('POST', '/api/admin/backups', 'Admin', 'Create a database backup', 'Creates a checksum-verified JSON snapshot of Scan2Borrow-owned database tables.', 'Admin only', ['Body: csrf'], 'JSON backup metadata and checksum.'),
+                $this->endpoint('GET', '/api/admin/backups/download', 'Admin', 'Download a database backup', 'Downloads the stored JSON backup snapshot with its SHA-256 checksum header.', 'Admin only', ['Query: id'], 'JSON backup file attachment.'),
+                $this->endpoint('POST', '/api/admin/backups/restore', 'Admin', 'Restore and verify a database backup', 'Validates format, version, table allowlist, and SHA-256 checksum before restoring inside a transaction and verifying row counts.', 'Admin only', ['Body: id or backup_json, csrf'], 'JSON restore verification summary.'),
                 $this->endpoint('GET', '/api/admin/api-docs', 'Documentation', 'Read the API documentation catalog', 'Returns this Swagger-style endpoint catalog for the admin documentation page.', 'Admin only', [], 'JSON OpenAPI-style catalog payload.'),
             ],
         ));

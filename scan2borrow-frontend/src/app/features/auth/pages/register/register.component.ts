@@ -230,6 +230,7 @@ export class RegisterComponent implements OnInit {
   private readonly router = inject(Router);
 
   readonly step = signal<RegistrationStep>('role');
+  readonly selectedRole = signal('');
   readonly courses = signal<string[]>([]);
   readonly errorMessage = signal('');
   readonly submitting = signal(false);
@@ -251,13 +252,18 @@ export class RegisterComponent implements OnInit {
   };
 
   readonly selectedRoleLabel = computed(() =>
-    this.form.role === 'student' ? 'Student' : this.form.role === 'teacher' ? 'Teacher' : 'Select a role',
+    this.selectedRole() === 'student'
+      ? 'Student'
+      : this.selectedRole() === 'teacher'
+        ? 'Teacher'
+        : 'Select a role',
   );
 
   ngOnInit(): void {
     const preselected = this.route.snapshot.queryParamMap.get('role');
     if (preselected === 'student' || preselected === 'teacher') {
       this.form.role = preselected;
+      this.selectedRole.set(preselected);
       this.step.set('details');
     }
     void this.loadCourses();
@@ -278,6 +284,7 @@ export class RegisterComponent implements OnInit {
 
   selectRole(role: 'student' | 'teacher'): void {
     this.form.role = role;
+    this.selectedRole.set(role);
     this.errorMessage.set('');
   }
 

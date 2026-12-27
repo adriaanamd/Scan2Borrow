@@ -9,7 +9,11 @@ import {
   AuthFilterLevel,
   HttpMethod,
 } from '../../models/api-docs.models';
-import { ApiDocsService } from '../../services/staff-admin.services';
+import {
+  BackupRecordRow,
+  BackupRestoreResult,
+} from '../../models/staff.models';
+import { AdminBackupService, ApiDocsService } from '../../services/staff-admin.services';
 import { ApiDocsAuthorizeModalComponent } from './api-docs-authorize-modal.component';
 import { ApiDocsModelsComponent } from './api-docs-models.component';
 import { ApiDocsOperationComponent } from './api-docs-operation.component';
@@ -33,8 +37,34 @@ import {
     ApiDocsModelsComponent,
   ],
   template: `
-    <app-shell title="API Docs" role="admin" accessProfile="system_admin">
+    <app-shell title="Developer" role="admin" accessProfile="system_admin">
       <div class="api-docs-page swagger-ui-shell" data-page="admin-api-docs">
+        <div class="staff-management__tabs mb-3" role="tablist" aria-label="Developer tools">
+          <button
+            type="button"
+            id="tab-api-docs"
+            class="staff-management__tab"
+            [class.is-active]="activeTab() === 'api-docs'"
+            [attr.aria-selected]="activeTab() === 'api-docs'"
+            role="tab"
+            (click)="activeTab.set('api-docs')"
+          >
+            API Docs
+          </button>
+          <button
+            type="button"
+            id="tab-backup-restore"
+            class="staff-management__tab"
+            [class.is-active]="activeTab() === 'backup-restore'"
+            [attr.aria-selected]="activeTab() === 'backup-restore'"
+            role="tab"
+            (click)="openBackupTab()"
+          >
+            Backup &amp; Restore
+          </button>
+        </div>
+
+        @if (activeTab() === 'api-docs') {
         <!-- Swagger Info Hero -->
         <header class="swagger-hero">
           <div class="swagger-hero__top">
@@ -325,13 +355,145 @@ import {
           [csrfToken]="csrfToken()"
           (closed)="authModalOpen.set(false)"
         />
+        } @else {
+          <section class="table-card mb-4 staff-management__section" id="backup-restore-panel">
+            <div class="staff-management__section-heading">
+              <div>
+                <div class="section-title mb-1"><span class="dot"></span> Database Backup &amp; Restore</div>
+                <p class="staff-management__section-description mb-0">
+                  Create integrity-verified JSON snapshots, download archives, or restore and verify a previous backup.
+                </p>
+              </div>
+              <button
+                type="button"
+                id="btn-create-backup"
+                class="btn btn-primary"
+                [disabled]="backupBusy()"
+                (click)="createBackup()"
+              >
+                {{ backupBusy() ? 'Working…' : 'Create Backup' }}
+              </button>
+            </div>
+
+            @if (backupFeedback()) {
+              <div
+                class="alert mb-3"
+                [class.alert-success]="!backupFeedbackIsError()"
+                [class.alert-danger]="backupFeedbackIsError()"
+                role="status"
+              >
+                {{ backupFeedback() }}
+              </div>
+            }
+
+            @if (lastRestoreResult(); as result) {
+              <div
+                id="backup-restore-verification"
+                class="alert mb-3"
+                [class.alert-success]="result.verified"
+                [class.alert-warning]="!result.verified"
+                role="region"
+                aria-label="Restore verification summary"
+              >
+                <strong>{{ result.verified ? 'Restore verified' : 'Verification mismatch' }}</strong>
+                &mdash; Restored {{ result.restored_rows }} rows across {{ result.restored_tables }} tables.
+                <div class="small mt-1">
+                  Checksum: <code id="backup-verified-checksum">{{ result.checksum }}</code>
+                </div>
+              </div>
+            }
+
+            <div class="table-responsive mb-4">
+              <table id="backups-table" class="table table-hover align-middle staff-management__table">
+                <thead>
+                  <tr>
+                    <th>Backup File</th>
+                    <th>Created</th>
+                    <th>Tables</th>
+                    <th>Rows</th>
+                    <th>Checksum (SHA-256)</th>
+                    <th class="text-end">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @if (backups().length === 0) {
+                    <tr><td colspan="6" class="text-center text-muted py-4">No backups created yet.</td></tr>
+                  } @else {
+                    @for (backup of backups(); track backup.id) {
+                      <tr>
+                        <td><code>{{ backup.filename }}</code></td>
+                        <td class="text-muted small">{{ backup.created_at }}</td>
+                        <td>{{ backup.table_count }}</td>
+                        <td>{{ backup.total_rows }}</td>
+                        <td><code [title]="backup.checksum">{{ shortChecksum(backup.checksum) }}</code></td>
+                        <td class="text-end">
+                          <div class="d-inline-flex gap-2">
+                            <a
+                              class="btn btn-outline-secondary btn-sm"
+                              [href]="backupDownloadUrl(backup.id)"
+                            >
+                              Download
+                            </a>
+                            <button
+                              type="button"
+                              class="btn btn-outline-primary btn-sm"
+                              [disabled]="backupBusy()"
+                              (click)="restoreBackup(backup.id)"
+                            >
+                              Restore
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    }
+                  }
+                </tbody>
+              </table>
+            </div>
+
+            <div class="border-top pt-3">
+              <label class="form-label fw-semibold" for="backup-upload-input">Restore from backup file (.json)</label>
+              <div class="d-flex gap-2 flex-wrap align-items-center">
+                <input
+                  id="backup-upload-input"
+                  type="file"
+                  accept="application/json,.json"
+                  class="form-control"
+                  style="max-width: 24rem;"
+                  (change)="onBackupFileSelected($event)"
+                />
+                <button
+                  type="button"
+                  id="btn-restore-upload"
+                  class="btn btn-accent"
+                  [disabled]="!uploadedBackupJson() || backupBusy()"
+                  (click)="restoreUploadedBackup()"
+                >
+                  Restore Uploaded File
+                </button>
+              </div>
+              <div class="form-text">
+                Uploaded backups are verified against the Scan2Borrow schema, table allowlist, and SHA-256 checksum before restoring.
+              </div>
+            </div>
+          </section>
+        }
       </div>
     </app-shell>
   `,
 })
 export class ApiDocsComponent implements OnInit {
   private readonly apiDocsService = inject(ApiDocsService);
+  private readonly backupService = inject(AdminBackupService);
   private readonly session = inject(SessionService);
+
+  readonly activeTab = signal<'api-docs' | 'backup-restore'>('api-docs');
+  readonly backups = signal<BackupRecordRow[]>([]);
+  readonly backupBusy = signal(false);
+  readonly uploadedBackupJson = signal('');
+  readonly lastRestoreResult = signal<BackupRestoreResult | null>(null);
+  readonly backupFeedback = signal('');
+  readonly backupFeedbackIsError = signal(false);
 
   readonly servers: ApiServerOption[] = defaultServerOptions();
 
@@ -546,5 +708,97 @@ export class ApiDocsComponent implements OnInit {
     link.download = 'scan2borrow-openapi-3.0.3.json';
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  openBackupTab(): void {
+    this.activeTab.set('backup-restore');
+    void this.loadBackups();
+  }
+
+  async loadBackups(): Promise<void> {
+    try {
+      const response = await this.backupService.list();
+      const data = (response.data || {}) as { backups?: BackupRecordRow[] };
+      this.backups.set(Array.isArray(data.backups) ? data.backups : []);
+    } catch (error) {
+      this.setBackupFeedback(error instanceof Error ? error.message : 'Could not load backups.', true);
+    }
+  }
+
+  async createBackup(): Promise<void> {
+    this.backupBusy.set(true);
+    try {
+      const response = await this.backupService.create();
+      this.setBackupFeedback(response.message || 'Backup created successfully.', false);
+      await this.loadBackups();
+    } catch (error) {
+      this.setBackupFeedback(error instanceof Error ? error.message : 'Could not create backup.', true);
+    } finally {
+      this.backupBusy.set(false);
+    }
+  }
+
+  async restoreBackup(id: string): Promise<void> {
+    this.backupBusy.set(true);
+    try {
+      const response = await this.backupService.restoreById(id);
+      const data = (response.data || null) as BackupRestoreResult | null;
+      this.lastRestoreResult.set(data);
+      this.setBackupFeedback(response.message || 'Backup restored and verified.', !data?.verified);
+      await this.loadBackups();
+    } catch (error) {
+      this.setBackupFeedback(error instanceof Error ? error.message : 'Could not restore backup.', true);
+    } finally {
+      this.backupBusy.set(false);
+    }
+  }
+
+  onBackupFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) {
+      this.uploadedBackupJson.set('');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      this.uploadedBackupJson.set(typeof reader.result === 'string' ? reader.result : '');
+    };
+    reader.onerror = () => {
+      this.uploadedBackupJson.set('');
+      this.setBackupFeedback('Unable to read the selected backup file.', true);
+    };
+    reader.readAsText(file);
+  }
+
+  async restoreUploadedBackup(): Promise<void> {
+    const json = this.uploadedBackupJson().trim();
+    if (!json) return;
+    this.backupBusy.set(true);
+    try {
+      const response = await this.backupService.restoreFromJson(json);
+      const data = (response.data || null) as BackupRestoreResult | null;
+      this.lastRestoreResult.set(data);
+      this.uploadedBackupJson.set('');
+      this.setBackupFeedback(response.message || 'Backup restored and verified.', !data?.verified);
+      await this.loadBackups();
+    } catch (error) {
+      this.setBackupFeedback(error instanceof Error ? error.message : 'Could not restore uploaded backup.', true);
+    } finally {
+      this.backupBusy.set(false);
+    }
+  }
+
+  backupDownloadUrl(id: string): string {
+    return this.backupService.downloadUrl(id);
+  }
+
+  shortChecksum(checksum: string): string {
+    return checksum.length > 16 ? `${checksum.slice(0, 12)}…` : checksum;
+  }
+
+  private setBackupFeedback(message: string, isError: boolean): void {
+    this.backupFeedback.set(message);
+    this.backupFeedbackIsError.set(isError);
   }
 }

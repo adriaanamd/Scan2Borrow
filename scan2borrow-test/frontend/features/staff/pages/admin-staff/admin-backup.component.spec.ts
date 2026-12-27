@@ -2,15 +2,14 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { ApiClient } from '@app/core/api/api-client';
 import { SessionService } from '@app/core/auth/session.service';
+import { ApiDocsComponent } from '@app/features/staff/pages/api-docs/api-docs.component';
 import {
   AdminBackupService,
-  AdminStaffService,
-  ProfileChangeRequestService,
+  ApiDocsService,
 } from '@app/features/staff/services/staff-admin.services';
-import { AdminStaffComponent } from '@app/features/staff/pages/admin-staff/admin-staff.component';
 
-describe('AdminStaffComponent Backup & Restore tab', () => {
-  it('lists, creates, downloads, restores, and displays verification summary', async () => {
+describe('ApiDocsComponent (Developer page) Backup & Restore tab', () => {
+  it('shows separate API Docs and Backup & Restore tabs and supports full backup lifecycle', async () => {
     const sampleBackup = {
       id: 'backup-20261227-120000-abcd1234',
       filename: 'backup-20261227-120000-abcd1234.json',
@@ -40,24 +39,36 @@ describe('AdminStaffComponent Backup & Restore tab', () => {
       restoreFromJson: vi.fn(),
     };
 
+    const apiDocsMock = {
+      load: vi.fn().mockResolvedValue({ ok: true, data: { openapi: '3.0.3', title: 'Scan2Borrow API', endpoints: [] } }),
+      csrfToken: () => 'csrf-123',
+      execute: vi.fn(),
+    };
+
     await TestBed.configureTestingModule({
-      imports: [AdminStaffComponent],
+      imports: [ApiDocsComponent],
       providers: [
         provideRouter([]),
-        { provide: AdminStaffService, useValue: { list: vi.fn().mockResolvedValue({ ok: true, data: {} }), courses: vi.fn().mockResolvedValue({ ok: true, data: {} }) } },
-        { provide: ProfileChangeRequestService, useValue: { list: vi.fn().mockResolvedValue({ ok: true, data: {} }) } },
+        { provide: ApiDocsService, useValue: apiDocsMock },
         { provide: AdminBackupService, useValue: backupMock },
         { provide: ApiClient, useValue: { get: vi.fn(), post: vi.fn() } },
         { provide: SessionService, useValue: { identity: () => ({ role: 'admin', name: 'Admin', access_profile: 'system_admin' }) } },
       ],
     }).compileComponents();
 
-    const fixture = TestBed.createComponent(AdminStaffComponent);
+    const fixture = TestBed.createComponent(ApiDocsComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('#tab-api-docs')?.textContent).toContain('API Docs');
+    expect(el.querySelector('#tab-backup-restore')?.textContent).toContain('Backup & Restore');
+
     fixture.componentInstance.openBackupTab();
     await fixture.componentInstance.loadBackups();
     fixture.detectChanges();
 
-    const el = fixture.nativeElement as HTMLElement;
     expect(el.textContent).toContain('Database Backup & Restore');
     expect(el.textContent).toContain(sampleBackup.filename);
     expect(backupMock.downloadUrl).toHaveBeenCalledWith(sampleBackup.id);

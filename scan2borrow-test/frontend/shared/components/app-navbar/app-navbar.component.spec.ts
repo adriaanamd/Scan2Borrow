@@ -49,12 +49,12 @@ describe('AppNavbarComponent', () => {
     fixture.componentRef.setInput('role', 'admin');
     fixture.componentRef.setInput('accessProfile', 'system_admin');
     fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('API Docs');
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Developer');
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Guest Requests');
 
     fixture.componentRef.setInput('role', 'librarian');
     fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('API Docs');
+    expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('Developer');
 
     fixture.componentRef.setInput('role', 'admin');
     fixture.componentRef.setInput('accessProfile', 'library_aide');

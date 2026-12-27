@@ -8,6 +8,10 @@ use App\Modules\Audit\Application\Services\CopyHistoryService;
 use App\Modules\Audit\Infrastructure\Persistence\PdoAuditEventRepository;
 use App\Modules\Audit\Presentation\Controllers\CopyHistoryController;
 use App\Modules\Audit\Presentation\Routing\CopyHistoryRouteTable;
+use App\Modules\Backup\Application\Services\BackupService;
+use App\Modules\Backup\Infrastructure\Persistence\PdoDatabaseBackupAdapter;
+use App\Modules\Backup\Presentation\Controllers\BackupController;
+use App\Modules\Backup\Presentation\Routing\BackupRouteTable;
 use App\Modules\Catalog\Application\Services\BarcodePrintService;
 use App\Modules\Catalog\Application\Services\BookArchiveService;
 use App\Modules\Catalog\Application\Services\BookMutationService;
@@ -306,6 +310,15 @@ final class ApplicationFactory
             $accessPolicy,
         );
         $apiDocumentationController = new ApiDocumentationController($sessions, new ApiEndpointCatalog(), $accessPolicy);
+        $backupController = new BackupController(
+            $sessions,
+            $csrf,
+            new BackupService(new PdoDatabaseBackupAdapter(
+                $pdo,
+                dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'var' . DIRECTORY_SEPARATOR . 'backups',
+            )),
+            $accessPolicy,
+        );
         $apiRouter = new Router(array_merge(
             (new AuthRouteTable())->routes($authController),
             (new ThemePreferenceRouteTable())->routes($themePreferenceController),
@@ -325,6 +338,7 @@ final class ApplicationFactory
             (new StaffRenewalRouteTable())->routes($staffRenewalController),
             (new GuestRouteTable())->routes($guestBorrowing, $guestDetails, $guestAuth),
             (new CourseRouteTable())->routes($courseController),
+            (new BackupRouteTable())->routes($backupController),
             (new StaffRouteTable())->routes($staffController, $apiDocumentationController),
         ));
         $policy = new AuthorizationPolicy();

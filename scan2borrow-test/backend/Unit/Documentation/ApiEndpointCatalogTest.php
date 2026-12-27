@@ -35,6 +35,10 @@ final class ApiEndpointCatalogTest extends TestCase
         self::assertContains('GET /api/staff/book-report', $paths);
         self::assertContains('GET /api/student/recommendations', $paths);
         self::assertContains('POST /api/teacher/search-history', $paths);
+        self::assertContains('GET /api/admin/backups', $paths);
+        self::assertContains('POST /api/admin/backups', $paths);
+        self::assertContains('GET /api/admin/backups/download', $paths);
+        self::assertContains('POST /api/admin/backups/restore', $paths);
     }
 
     public function testCatalogEntriesContainSwaggerOperationFields(): void

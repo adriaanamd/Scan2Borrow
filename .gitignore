@@ -12,3 +12,6 @@ scan2borrow-backend/vendor/
 scan2borrow-backend/composer.phar
 scan2borrow-backend/var/
 scan2borrow-backend/.phpunit.result.cache
+node_modules/
+scan2borrow-test/e2e/report/
+test-results/
